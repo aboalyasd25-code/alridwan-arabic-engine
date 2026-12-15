@@ -1,0 +1,2247 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الرضوان لقواعد العربية</title>
+<style>
+:root{--bg:#F2F5F4;--surface:#FFF;--surface2:#E7EEEC;--fg:#112220;--muted:#566A67;--line:#C9D5D2;--accent:#0B6B66;--accent-fg:#fff;--noun:#0B6B66;--verb:#3B4BA8;--part:#96580F;--danger:#A3301F;
+--ui:"Segoe UI","Noto Sans Arabic","Noto Naskh Arabic",Tahoma,Arial,sans-serif;--text:"Amiri","Traditional Arabic","Noto Naskh Arabic","Scheherazade New","Times New Roman",serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0D1615;--surface:#142120;--surface2:#1B2D2B;--fg:#E6EFEC;--muted:#93A8A4;--line:#2B4340;--accent:#4FC1B8;--accent-fg:#06201E;--noun:#4FC1B8;--verb:#9AA8F5;--part:#E0A55B;--danger:#F08A78;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0D1615;--surface:#142120;--surface2:#1B2D2B;--fg:#E6EFEC;--muted:#93A8A4;--line:#2B4340;--accent:#4FC1B8;--accent-fg:#06201E;--noun:#4FC1B8;--verb:#9AA8F5;--part:#E0A55B;--danger:#F08A78;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--ui);font-size:16px;line-height:1.75;padding:20px max(16px,env(safe-area-inset-right)) 48px max(16px,env(safe-area-inset-left))}
+.wrap{max-width:900px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font-family:var(--text);font-size:2.4rem;margin:0;line-height:1.2}
+.tag{color:var(--muted);margin:0;font-size:.95rem}
+button,textarea,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:14px}
+.tabs{display:flex;gap:4px;background:var(--surface2);padding:4px;border-radius:8px;flex-wrap:wrap}
+.tab{flex:1 1 130px;border:0;background:transparent;padding:8px 12px;border-radius:6px;color:var(--muted);font-weight:600}
+.tab[aria-selected=true]{background:var(--surface);color:var(--fg);box-shadow:0 1px 2px rgba(0,0,0,.15)}
+textarea,input[type=text],select{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 14px}
+textarea{min-height:90px;resize:vertical;font-family:var(--text);font-size:1.5rem;line-height:1.8}
+input.big{font-family:var(--text);font-size:1.5rem}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.opts{display:flex;gap:8px 18px;flex-wrap:wrap;align-items:center;color:var(--muted);font-size:.92rem}
+.opts label{display:inline-flex;gap:6px;align-items:center;cursor:pointer}
+.opts select{width:auto;padding:2px 8px}
+.btn{background:var(--accent);color:var(--accent-fg);border:0;border-radius:8px;padding:10px 26px;font-weight:700}
+.btn.ghost{background:transparent;color:var(--fg);border:1px solid var(--line);font-weight:500;padding:6px 14px}
+.btn.small{padding:3px 12px;font-size:.88rem}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:2px 14px;font-family:var(--text);font-size:1.12rem;line-height:1.6}
+.chip:hover,.chip[aria-pressed=true]{border-color:var(--accent)}
+.chip[aria-pressed=true]{background:var(--surface2)}
+.lbl{font-size:.82rem;color:var(--muted);margin:2px 0 -6px}
+.sentblock{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.strip{display:flex;flex-wrap:wrap;gap:8px 14px}
+.wbtn{background:transparent;border:0;border-bottom:3px solid var(--noun);padding:0 4px;font-family:var(--text);font-size:2rem;line-height:1.5}
+.wbtn.verb{border-color:var(--verb)}.wbtn.part{border-color:var(--part)}.wbtn:hover{background:var(--surface2)}
+.legend{display:flex;gap:16px;font-size:.85rem;color:var(--muted)}
+.legend span::before{content:"";display:inline-block;width:16px;height:3px;margin-inline-end:6px;vertical-align:middle;background:var(--noun)}
+.legend .v::before{background:var(--verb)}.legend .p::before{background:var(--part)}
+.meta{color:var(--muted);margin:0}
+.cards{display:flex;flex-direction:column;gap:12px}
+.wcard{background:var(--surface);border:1px solid var(--line);border-inline-start:4px solid var(--noun);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.wcard.verb{border-inline-start-color:var(--verb)}.wcard.part{border-inline-start-color:var(--part)}.wcard.flash{outline:2px solid var(--accent)}
+.whead{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.wnum{color:var(--muted);font-size:.85rem}.wword{font-family:var(--text);font-size:1.9rem;font-weight:700;line-height:1.4}.wsub{color:var(--muted);font-size:.92rem}
+dl.facts{display:grid;grid-template-columns:max-content 1fr;gap:4px 16px;margin:0}
+dl.facts dt{color:var(--muted);font-size:.88rem;padding-top:2px}dl.facts dd{margin:0;min-width:0;overflow-wrap:anywhere}dd.main{font-weight:600}
+.warn{color:var(--danger);font-size:.92rem}
+.tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%}caption{text-align:start;padding:8px 12px;color:var(--muted);font-size:.88rem}
+th,td{padding:5px 12px;border-top:1px solid var(--line);text-align:start;white-space:nowrap;font-family:var(--text);font-size:1.15rem}
+th{background:var(--surface2);font-family:var(--ui);font-size:.85rem;color:var(--muted);border-top:0}
+td:first-child{font-family:var(--ui);font-size:.88rem;color:var(--muted)}
+.jumal,.note{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 16px}.note{background:var(--surface2);border:0}
+.jumal b{font-family:var(--text);font-size:1.25rem}
+.rcard{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 18px;display:flex;flex-direction:column;gap:8px}
+.rcard h2,.rcard h4{margin:0;font-family:var(--text);font-size:1.6rem;line-height:1.4}.rcard p{margin:0}.rcard ul{margin:0;padding-inline-start:22px}.rcard li{margin-block:3px}
+.sh{border-inline-start:4px solid var(--muted)}.sh.q{border-inline-start-color:var(--noun)}.sh.h{border-inline-start-color:var(--verb)}.sh.p{border-inline-start-color:var(--part)}.sh.n{border-inline-start-color:var(--danger)}
+.sh-text{font-family:var(--text);font-size:1.5rem;line-height:1.9}.sh-src{color:var(--muted);font-size:.9rem}.sh-why{font-size:.95rem}
+.rsec{display:flex;flex-direction:column;gap:10px;margin-top:8px}.rsec-h{font-size:.9rem;color:var(--muted);margin:6px 0 0;font-weight:700}
+.inline-rule{border-top:1px dashed var(--line);padding-top:12px;display:flex;flex-direction:column;gap:12px}
+.hit{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 14px;text-align:start;display:block;width:100%}
+.hit:hover{border-color:var(--accent)}.hit b{font-family:var(--text);font-size:1.3rem}.hit span{display:block;color:var(--muted);font-size:.9rem}
+.err{color:var(--danger)}.foot{color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);padding-top:12px}
+.badge{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:0 10px;font-size:.8rem;color:var(--muted);margin-inline-start:6px}
+[hidden]{display:none!important}
+@media (max-width:520px){h1{font-size:2rem}dl.facts{grid-template-columns:1fr;gap:0}dl.facts dt{margin-top:6px}.wbtn{font-size:1.7rem}}
+
+/* الهوية البصرية الجديدة — لا تغيّر منطق محرك التحليل */
+#connection-settings input{direction:ltr;text-align:left}#connection-settings code{direction:ltr;unicode-bidi:embed;background:var(--surface2);padding:1px 4px;border-radius:4px}
+:root{--bg:#f3f5fa;--surface:#ffffff;--surface2:#e9edf5;--fg:#17243d;--muted:#65728a;--line:#d6ddea;--accent:#b88a35;--accent-fg:#171d2b;--noun:#b88a35;--verb:#3d64a8;--part:#8c5b9c;--danger:#b33b45;--ui:"Segoe UI","Noto Sans Arabic",Tahoma,Arial,sans-serif;--text:"Amiri","Noto Naskh Arabic","Traditional Arabic",serif;color-scheme:light}
+:root[data-theme="dark"]{--bg:#0b1220;--surface:#131e32;--surface2:#1b2a43;--fg:#edf1f8;--muted:#a7b3c8;--line:#30415d;--accent:#d4ad60;--accent-fg:#171d2b;--noun:#e0bd75;--verb:#8eafe8;--part:#d2a0dc;--danger:#ff9b9b;color-scheme:dark}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1220;--surface:#131e32;--surface2:#1b2a43;--fg:#edf1f8;--muted:#a7b3c8;--line:#30415d;--accent:#d4ad60;--accent-fg:#171d2b;--noun:#e0bd75;--verb:#8eafe8;--part:#d2a0dc;--danger:#ff9b9b;color-scheme:dark}}
+body{padding:16px max(14px,env(safe-area-inset-right)) 38px max(14px,env(safe-area-inset-left));background:radial-gradient(ellipse at 50% -20%,rgba(184,138,53,.12),transparent 48%),var(--bg)}
+.wrap{max-width:960px;gap:16px}.app-header{align-items:center;padding:15px 17px;border:1px solid var(--line);border-radius:18px;background:var(--surface);box-shadow:0 8px 24px rgba(14,28,52,.07)}
+.brand{display:flex;align-items:center;gap:12px}.brand-mark{width:48px;height:48px;display:grid;place-items:center;border-radius:15px;background:linear-gradient(145deg,#172b4d,#0b1427);border:1px solid #c9a45d;color:#f0d28e;font-family:var(--text);font-size:2rem;font-weight:800;box-shadow:inset 0 1px 0 rgba(255,255,255,.15),0 5px 12px rgba(4,13,29,.2)}
+h1{font-family:var(--text);font-size:clamp(1.55rem,4vw,2.1rem);color:var(--fg);letter-spacing:-.3px}.tag{margin-top:3px;font-size:.88rem}.head-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.net-state,.theme-toggle{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:999px;padding:7px 11px;background:var(--surface2);font-size:.82rem;color:var(--muted)}.net-state i{width:8px;height:8px;border-radius:50%;background:#c58b36;display:inline-block}.net-state.online i{background:#299b70;box-shadow:0 0 0 3px rgba(41,155,112,.13)}.net-state.offline i{background:#c45a5a}.theme-toggle{cursor:pointer;color:var(--fg);font-weight:700}.theme-toggle:active{transform:scale(.98)}
+.panel{border-radius:18px;padding:clamp(13px,3vw,22px);gap:16px;box-shadow:0 10px 28px rgba(14,28,52,.06)}.tabs{padding:5px;border-radius:13px;gap:6px}.tab{border-radius:10px;padding:10px 12px;transition:background .18s,color .18s,box-shadow .18s}.tab[aria-selected=true]{background:linear-gradient(135deg,#172b4d,#243d65);color:#f7e8c4;box-shadow:0 4px 12px rgba(12,29,56,.18)}
+textarea,input[type=text],select{border-radius:12px;border-color:var(--line);background:var(--bg);transition:border-color .18s,box-shadow .18s}textarea:focus,input[type=text]:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(184,138,53,.13);outline:0}.btn{background:linear-gradient(135deg,#c9a354,#a77b2e);color:#171d2b;border-radius:12px;padding:10px 25px;box-shadow:0 5px 13px rgba(148,106,34,.18);transition:transform .15s,filter .15s}.btn:hover{filter:brightness(1.06);transform:translateY(-1px)}.btn.ghost{background:var(--surface2);border-color:var(--line);color:var(--fg);box-shadow:none}.chip{border-radius:12px;background:var(--surface2);border-color:var(--line);padding:5px 13px}.chip:hover,.chip[aria-pressed=true]{border-color:var(--accent);background:rgba(184,138,53,.12)}
+.sentblock,.wcard,.rcard,.jumal,.note{border-radius:14px}.wcard{border-inline-start-width:5px;box-shadow:0 5px 16px rgba(10,22,42,.045)}.wword{color:var(--fg)}.wbtn{border-radius:7px 7px 0 0;padding:0 6px}.tblwrap{border-radius:12px}th{background:var(--surface2)}.foot{line-height:1.9}.badge{border-color:var(--line);background:var(--surface2)}
+@media(max-width:600px){.app-header{align-items:flex-start}.head-actions{width:100%;justify-content:space-between}.brand-mark{width:42px;height:42px}.theme-toggle span{display:inline}.panel{padding:12px}.btn{min-height:43px}}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="app-header"><div class="brand"><div class="brand-mark" aria-hidden="true">ض</div><div><h1>الرضوان لقواعد العربية</h1><p class="tag">الإعراب والتصريف والقواعد والشواهد</p></div></div><div class="head-actions"><span id="net-state" class="net-state" role="status"><i></i><span>جارٍ فحص الاتصال</span></span><button type="button" id="settings-toggle" class="theme-toggle" aria-expanded="false">⚙ <span>إعدادات الربط</span></button><button type="button" id="theme-toggle" class="theme-toggle" aria-label="تبديل المظهر">◐ <span>تبديل المظهر</span></button></div></header>
+<section class="panel" id="connection-settings" hidden><h3 style="margin:0">التحليل عبر الإنترنت وحفظ النتائج</h3><p class="meta">أدخل عنوان خدمة التحليل المتوافقة. تُحفظ النتائج الناجحة على الجهاز وتظل متاحة دون إنترنت.</p><label class="lbl" for="api-endpoint">عنوان خدمة التحليل (API)</label><input type="text" id="api-endpoint" dir="ltr" placeholder="https://your-server.example/api/analyze"><div class="row"><button type="button" class="btn" id="save-api">حفظ الإعدادات</button><button type="button" class="btn ghost" id="clear-api">مسح العنوان</button><button type="button" class="btn ghost" id="test-api">اختبار الاتصال</button><span class="meta" id="api-msg" role="status"></span></div><p class="meta">العقد المطلوب للخدمة: طلب POST بصيغة JSON يحتوي على <code>text</code> و <code>tables</code>، واستجابة JSON بنفس بنية نتائج المحرك المحلي: <code>kind</code> و <code>words</code> و <code>jumal</code> و <code>notes</code>. لا تُرسل أي بيانات شخصية.</p></section>
+
+<section class="panel">
+ <div class="tabs" role="tablist" id="tabs">
+  <button class="tab" role="tab" data-t="analyze" aria-selected="true">إعراب جملة</button>
+  <button class="tab" role="tab" data-t="sarf" aria-selected="false">تصريف فعل</button>
+  <button class="tab" role="tab" data-t="rules" aria-selected="false">القواعد والشواهد</button>
+ </div>
+
+ <div id="p-analyze">
+  <textarea id="in-a" dir="rtl" spellcheck="false" aria-label="الجملة" placeholder="اكتب جملة مشكولة، مثل: إِنَّ اللَّهَ مَعَ الصَّابِرِينَ"></textarea>
+  <div class="opts" style="margin-top:10px"><label><input type="checkbox" id="tables" checked> جداول التصريف</label></div>
+  <div class="row" style="margin-top:10px"><button class="btn" id="go-a">أعرِب</button></div>
+  <div class="lbl" style="margin-top:12px">أمثلة</div><div class="chips" id="ex-a"></div>
+ </div>
+
+ <div id="p-sarf" hidden>
+  <input type="text" class="big" id="in-s" dir="rtl" placeholder="اكتب الفعل الماضي: كَتَبَ، اسْتَخْرَجَ، قَالَ، دَعَا…">
+  <div class="opts" style="margin-top:10px">
+   <label>الصيغة <select id="s-form"><option value="">تلقائي</option><option>I</option><option>II</option><option>III</option><option>IV</option><option>V</option><option>VI</option><option>VII</option><option>VIII</option><option>X</option></select></label>
+   <label>عين الماضي <select id="s-pv"><option value="">تلقائي</option><option value="a">فَعَلَ</option><option value="i">فَعِلَ</option><option value="u">فَعُلَ</option></select></label>
+   <label>عين المضارع <select id="s-prv"><option value="">تلقائي</option><option value="u">يَفْعُلُ</option><option value="i">يَفْعِلُ</option><option value="a">يَفْعَلُ</option></select></label>
+   <label>الجذر <input type="text" id="s-root" dir="rtl" style="width:110px" placeholder="ك ت ب"></label>
+  </div>
+  <div class="row" style="margin-top:10px"><button class="btn" id="go-s">صرِّف</button></div>
+  <div class="lbl" style="margin-top:12px">أمثلة</div><div class="chips" id="ex-s"></div>
+ </div>
+
+ <div id="p-rules" hidden>
+  <input type="text" id="q" dir="rtl" placeholder="ابحث أو اكتب سؤالك: متى تحذف نون الأفعال الخمسة؟">
+  <div class="opts" style="margin-top:10px"><span>الشواهد:</span>
+   <label><input type="checkbox" class="ev" data-k="قرآن" checked> قرآن</label><label><input type="checkbox" class="ev" data-k="سنة" checked> سنة</label>
+   <label><input type="checkbox" class="ev" data-k="شعر" checked> شعر</label><label><input type="checkbox" class="ev" data-k="نثر" checked> نثر</label></div>
+  <div class="lbl" style="margin-top:12px">النحو</div><div class="chips" id="t-nahw"></div>
+  <div class="lbl" style="margin-top:12px">الصرف</div><div class="chips" id="t-sarf"></div>
+ </div>
+</section>
+
+<div id="out" aria-live="polite" style="display:flex;flex-direction:column;gap:16px"></div>
+<p class="foot">هذه النسخة تعمل بلا اتصال: إعرابها قائم على معجم مضمّن (نحو ٢٥٠ كلمة) وقواعد مبرمجة وعلى ضبط الجملة بالشكل؛ لذلك تُعرب الجمل البسيطة جيدًا وتُخمّن الكلمات الخارجة عن المعجم. الشواهد مكتوبة من الحفظ، فراجع الآية والحديث والبيت في مصدره قبل الاحتجاج به. عند ضبط عنوان خدمة تحليل متوافقة من إعدادات الربط، يُطلب التحليل الإلكتروني عند الاتصال وتُحفظ نتائجه محليًا لاستعمالها لاحقًا دون إنترنت.</p>
+</div>
+
+<script>
+/* محرك التصريف — بلا اعتماد على أي مكتبة */
+var AR = (function () {
+  var a = "َ", u = "ُ", i = "ِ", s = "ْ", sh = "ّ", tf = "ً", td = "ٌ", tk = "ٍ";
+  var MARKS = /[ً-ٰٟـ]/g;
+  function strip(x) { return String(x).replace(MARKS, ""); }
+  function norm(x) {
+    return strip(x).replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").replace(/ؤ/g, "و").replace(/ئ/g, "ي").replace(/ء/g, "ا");
+  }
+  function letters(x) {
+    var out = [];
+    for (var k = 0; k < x.length; k++) {
+      var ch = x[k];
+      if (/[ً-ٰٟ]/.test(ch)) { if (out.length) out[out.length - 1].m += ch; }
+      else if (ch !== "ـ") out.push({ c: ch, m: "" });
+    }
+    return out;
+  }
+  function vm(v) { return v === "a" ? a : v === "u" ? u : i; }
+  function mk(tpl, r) { // F A L تُستبدل بالجذور
+    return tpl.replace(/[FAL]/g, function (c) { return c === "F" ? r[0] : c === "A" ? r[1] : r[2]; });
+  }
+  function isH(c) { return c === "ء" || c === "أ" || c === "إ"; }
+  function isW(c) { return c === "و" || c === "ي"; }
+
+  var LABELS = ["هو", "هما (للمذكر)", "هم", "هي", "هما (للمؤنث)", "هنّ", "أنتَ", "أنتما", "أنتم", "أنتِ", "أنتما (للمؤنث)", "أنتنّ", "أنا", "نحن"];
+  var PAST_SUF = [a, a + "ا", u + "وا", a + "تْ", a + "تَا", s + "نَ", s + "تَ", s + "تُمَا", s + "تُمْ", s + "تِ", s + "تُمَا", s + "تُنَّ", s + "تُ", s + "نَا"];
+  var PRES_PRE = ["ي", "ي", "ي", "ت", "ت", "ي", "ت", "ت", "ت", "ت", "ت", "ت", "أ", "ن"];
+  var PRES_SUF = [u, a + "انِ", u + "ونَ", u, a + "انِ", s + "نَ", u, a + "انِ", u + "ونَ", i + "ينَ", a + "انِ", s + "نَ", u, u];
+  var IMP_IDX = [6, 7, 8, 9, 11];
+  var IMP_SUF = [s, a + "ا", u + "وا", i + "ي", s + "نَ"];
+  // الأفعال الخمسة في المضارع
+  var KHAMSA = { 1: 1, 2: 1, 4: 1, 7: 1, 8: 1, 9: 1, 10: 1 };
+
+  // ---------- قوالب الصيغ المزيدة (F A L = الجذور) ----------
+  var FORMS = {
+    I: {},
+    II: { past: "F" + a + "A" + sh + a + "L", pres: "ي" + u + "F" + a + "A" + sh + i + "L", imp: "F" + a + "A" + sh + i + "L",
+      mas: "ت" + a + "F" + s + i + "يL", ap: "م" + u + "F" + a + "A" + sh + i + "L", pp: "م" + u + "F" + a + "A" + sh + a + "L",
+      pp2: "F" + u + "A" + sh + i + "L", pr2: "ي" + u + "F" + a + "A" + sh + a + "L" },
+    III: { past: "F" + a + "اA" + a + "L", pres: "ي" + u + "F" + a + "اA" + i + "L", imp: "F" + a + "اA" + i + "L",
+      mas: "م" + u + "F" + a + "اA" + a + "L" + "ة", ap: "م" + u + "F" + a + "اA" + i + "L", pp: "م" + u + "F" + a + "اA" + a + "L",
+      pp2: "F" + u + "وA" + i + "L", pr2: "ي" + u + "F" + a + "اA" + a + "L" },
+    IV: { past: "أ" + a + "F" + s + "A" + a + "L", pres: "ي" + u + "F" + s + "A" + i + "L", imp: "أ" + a + "F" + s + "A" + i + "L",
+      mas: "إ" + i + "F" + s + "A" + a + "ا" + "L", ap: "م" + u + "F" + s + "A" + i + "L", pp: "م" + u + "F" + s + "A" + a + "L",
+      pp2: "أ" + u + "F" + s + "A" + i + "L", pr2: "ي" + u + "F" + s + "A" + a + "L" },
+    V: { past: "ت" + a + "F" + a + "A" + sh + a + "L", pres: "ي" + a + "ت" + a + "F" + a + "A" + sh + a + "L", imp: "ت" + a + "F" + a + "A" + sh + a + "L",
+      mas: "ت" + a + "F" + a + "A" + sh + u + "L", ap: "م" + u + "ت" + a + "F" + a + "A" + sh + i + "L", pp: "م" + u + "ت" + a + "F" + a + "A" + sh + a + "L",
+      pp2: "ت" + u + "F" + u + "A" + sh + i + "L", pr2: "ي" + u + "ت" + a + "F" + a + "A" + sh + a + "L" },
+    VI: { past: "ت" + a + "F" + a + "اA" + a + "L", pres: "ي" + a + "ت" + a + "F" + a + "اA" + a + "L", imp: "ت" + a + "F" + a + "اA" + a + "L",
+      mas: "ت" + a + "F" + a + "اA" + u + "L", ap: "م" + u + "ت" + a + "F" + a + "اA" + i + "L", pp: "م" + u + "ت" + a + "F" + a + "اA" + a + "L",
+      pp2: "ت" + u + "F" + u + "وA" + i + "L", pr2: "ي" + u + "ت" + a + "F" + a + "اA" + a + "L" },
+    VII: { past: "اِن" + s + "F" + a + "A" + a + "L", pres: "ي" + a + "ن" + s + "F" + a + "A" + i + "L", imp: "اِن" + s + "F" + i + "A" + i + "L",
+      mas: "اِن" + s + "F" + i + "ا" + "A" + "L", ap: "م" + u + "ن" + s + "F" + a + "A" + i + "L", pp: "م" + u + "ن" + s + "F" + a + "A" + a + "L",
+      pp2: "اُن" + s + "F" + u + "A" + i + "L", pr2: "ي" + u + "ن" + s + "F" + a + "A" + a + "L" },
+    VIII: { past: "اِF" + s + "ت" + a + "A" + a + "L", pres: "ي" + a + "F" + s + "ت" + a + "A" + i + "L", imp: "اِF" + s + "ت" + a + "A" + i + "L",
+      mas: "اِF" + s + "ت" + i + "ا" + "A" + "L", ap: "م" + u + "F" + s + "ت" + a + "A" + i + "L", pp: "م" + u + "F" + s + "ت" + a + "A" + a + "L",
+      pp2: "اُF" + s + "ت" + u + "A" + i + "L", pr2: "ي" + u + "F" + s + "ت" + a + "A" + a + "L" },
+    X: { past: "اِس" + s + "ت" + a + "F" + s + "A" + a + "L", pres: "ي" + a + "س" + s + "ت" + a + "F" + s + "A" + i + "L", imp: "اِس" + s + "ت" + a + "F" + s + "A" + i + "L",
+      mas: "اِس" + s + "ت" + i + "F" + s + "ا" + "A" + "L", ap: "م" + u + "س" + s + "ت" + a + "F" + s + "A" + i + "L", pp: "م" + u + "س" + s + "ت" + a + "F" + s + "A" + a + "L",
+      pp2: "اُس" + s + "ت" + u + "F" + s + "A" + i + "L", pr2: "ي" + u + "س" + s + "ت" + a + "F" + s + "A" + a + "L" }
+  };
+  // المصادر تحتاج تصحيحًا لبعض الصيغ (تفعيل، إفعال، ...)
+  FORMS.II.mas = "ت" + a + "F" + s + "A" + i + "ي" + "L";
+  FORMS.III.mas = "م" + u + "F" + a + "ا" + "A" + a + "L" + "ة";
+  FORMS.IV.mas = "إ" + i + "F" + s + "A" + a + "ا" + "L";
+  FORMS.V.mas = "ت" + a + "F" + a + "A" + sh + u + "L";
+  FORMS.VI.mas = "ت" + a + "F" + a + "ا" + "A" + u + "L";
+  FORMS.VII.mas = "اِن" + s + "F" + i + "A" + a + "ا" + "L";
+  FORMS.VIII.mas = "اِF" + s + "ت" + i + "A" + a + "ا" + "L";
+  FORMS.X.mas = "اِس" + s + "ت" + i + "F" + s + "A" + a + "ا" + "L";
+
+  var FORM_NAMES = { I: "فَعَلَ", II: "فَعَّلَ", III: "فَاعَلَ", IV: "أَفْعَلَ", V: "تَفَعَّلَ", VI: "تَفَاعَلَ", VII: "انْفَعَلَ", VIII: "افْتَعَلَ", X: "اسْتَفْعَلَ" };
+  var FORM_MEANING = {
+    I: "المجرد", II: "التكثير والتعدية والسلب", III: "المشاركة والمحاولة", IV: "التعدية والصيرورة",
+    V: "المطاوعة (لفعّل) والتكلّف", VI: "التشارك والتظاهر", VII: "المطاوعة", VIII: "الاتخاذ والمطاوعة", X: "الطلب والصيرورة"
+  };
+
+  // ---------- تصنيف الجذر ----------
+  function rootType(r) {
+    if (isH(r[0])) return "hamza";
+    if (r[1] === r[2]) return "mudaaf";
+    if (isW(r[0]) && !isW(r[1]) && !isW(r[2])) return "mithal";
+    if (isW(r[1]) && !isW(r[0]) && !isW(r[2])) return "ajwaf";
+    if (isW(r[2]) && !isW(r[0]) && !isW(r[1])) return "naqis";
+    if (isW(r[0]) && isW(r[2])) return "lafif";
+    if (isW(r[1]) && isW(r[2])) return "lafif";
+    return "sound";
+  }
+  var TYPE_AR = { sound: "صحيح سالم", hamza: "مهموز الفاء", mudaaf: "مضعّف", mithal: "مثال", ajwaf: "أجوف", naqis: "ناقص", lafif: "لفيف" };
+
+  function fixHamza(x) {
+    // تهذيب إملائي بسيط للهمزة المتطرفة/المتوسطة قبل الواو والياء
+    return x.replace(/أُو/g, "ؤُو").replace(/أِي/g, "ئِي").replace(/أُونَ/g, "ؤُونَ");
+  }
+  function hamzaLast(base, suffix) { // base ينتهي بـ أ
+    if (suffix.indexOf(u + "و") === 0) return base.slice(0, -1) + "ؤ" + suffix;
+    if (suffix.indexOf(i) === 0) return base.slice(0, -1) + "ئ" + suffix;
+    return base + suffix;
+  }
+
+  // ---------- المجرد ----------
+  function conjI(v) {
+    var r = v.root, F = r[0], A_ = r[1], L = r[2], pv = v.pv || "a", prv = v.prv || "u";
+    var type = rootType(r);
+    var past = [], pres = [], imp = [];
+    var k;
+    if (type === "lafif") return { unsupported: "الفعل اللفيف (فيه حرفا علة) غير مدعوم في هذه النسخة." };
+
+    if (type === "sound" || type === "hamza" || (type === "mithal" && prv !== "i")) {
+      var pb = F + a + A_ + vm(pv) + L;
+      var hamLast = isH(L);
+      for (k = 0; k < 14; k++) past.push(hamLast ? hamzaLast(pb, PAST_SUF[k]) : pb + PAST_SUF[k]);
+      var stem = "ي" + a + F + s + A_ + vm(prv) + L;
+      for (k = 0; k < 14; k++) {
+        var p = PRES_PRE[k] + stem.slice(1) + PRES_SUF[k];
+        if (hamLast) p = hamzaLast(PRES_PRE[k] + stem.slice(1), PRES_SUF[k]);
+        if (k === 12 && isH(F)) p = p.replace("أَأْ", "آ");
+        pres.push(p);
+      }
+      var ib = (prv === "u" ? "اُ" : "اِ") + F + s + A_ + vm(prv) + L;
+      if (isH(F)) {
+        var key = r.join("");
+        ib = key === "أكل" || key === "ءكل" ? "كُل" : key === "أخذ" || key === "ءخذ" ? "خُذ" : key === "أمر" || key === "ءمر" ? "مُر" : "اُؤْ" + A_ + vm(prv) + L;
+      }
+      for (k = 0; k < 5; k++) imp.push(hamLast ? hamzaLast(ib, IMP_SUF[k]) : ib + IMP_SUF[k]);
+      if (F === "ء" && !hamLast && ["أكل", "أخذ", "أمر"].indexOf(r.join("")) < 0) { /* مهموز عادي */ }
+    } else if (type === "mithal") { // وعد يعد
+      var pb2 = F + a + A_ + vm(pv) + L;
+      for (k = 0; k < 14; k++) past.push(pb2 + PAST_SUF[k]);
+      var core = A_ + i + L; // عِد
+      for (k = 0; k < 14; k++) pres.push(PRES_PRE[k] + a + core + PRES_SUF[k]);
+      var ib2 = A_ + i + L;
+      for (k = 0; k < 5; k++) imp.push(ib2 + IMP_SUF[k]);
+    } else if (type === "mudaaf") {
+      var F2 = F, D = A_;
+      for (k = 0; k < 14; k++) {
+        if (k === 0) past.push(F2 + a + D + sh + a);
+        else if (k === 1) past.push(F2 + a + D + sh + a + "ا");
+        else if (k === 2) past.push(F2 + a + D + sh + u + "وا");
+        else if (k === 3) past.push(F2 + a + D + sh + a + "تْ");
+        else if (k === 4) past.push(F2 + a + D + sh + a + "تَا");
+        else past.push(F2 + a + D + vm(pv) + D + PAST_SUF[k]);
+      }
+      // الماضي المضعّف: عند الإدغام يكون الفتح على الأول (مدّ) — مع فَعِلَ: ظَلَّ
+      for (k = 0; k < 14; k++) {
+        var pre = PRES_PRE[k];
+        if (k === 5 || k === 11) pres.push(pre + a + F2 + s + D + vm(prv) + D + s + "نَ");
+        else if (k === 1 || k === 4 || k === 7 || k === 10) pres.push(pre + a + F2 + vm(prv) + D + sh + a + "انِ");
+        else if (k === 2 || k === 8) pres.push(pre + a + F2 + vm(prv) + D + sh + u + "ونَ");
+        else if (k === 9) pres.push(pre + a + F2 + vm(prv) + D + sh + i + "ينَ");
+        else pres.push(pre + a + F2 + vm(prv) + D + sh + u);
+      }
+      var mv = vm(prv === "a" ? "a" : prv);
+      imp.push(F2 + mv + D + sh + a, F2 + mv + D + sh + a + "ا", F2 + mv + D + sh + u + "وا", F2 + mv + D + sh + i + "ي", (prv === "u" ? "اُ" : "اِ") + F2 + s + D + vm(prv) + D + s + "نَ");
+    } else if (type === "ajwaf") {
+      var W = A_; // و أو ي
+      var shortV = (W === "و" && prv === "u") ? u : i;
+      var longP = F + a + "ا" + L;
+      for (k = 0; k < 14; k++) {
+        if (k <= 4) past.push(longP + PAST_SUF[k]);
+        else past.push(F + shortV + L + PAST_SUF[k]);
+      }
+      var mid = prv === "u" ? u + "و" : prv === "i" ? i + "ي" : a + "ا";
+      var smid = vm(prv);
+      for (k = 0; k < 14; k++) {
+        var sakin = (k === 5 || k === 11);
+        var st = sakin ? F + smid + L : F + mid + L;
+        pres.push(PRES_PRE[k] + a + st + PRES_SUF[k]);
+      }
+      var shortI = F + smid + L;
+      var longI = F + mid + L;
+      imp.push(shortI + s, longI + a + "ا", longI + u + "وا", longI + i + "ي", shortI + s + "نَ");
+    } else if (type === "naqis") {
+      var Wl = L; // و أو ي
+      var cons = F + a + A_;
+      // الماضي
+      if (pv === "i") { // خَشِيَ
+        var b = F + a + A_ + i;
+        past = [b + "يَ", b + "يَا", F + a + A_ + u + "وا", b + "يَتْ", b + "يَتَا", b + "ينَ", b + "يتَ", b + "يتُمَا", b + "يتُمْ", b + "يتِ", b + "يتُمَا", b + "يتُنَّ", b + "يتُ", b + "ينَا"];
+      } else if (Wl === "و") { // دَعَا
+        past = [cons + a + "ا", cons + a + "وَا", cons + a + "وْا", cons + a + "تْ", cons + a + "تَا", cons + a + "وْنَ", cons + a + "وْتَ", cons + a + "وْتُمَا", cons + a + "وْتُمْ", cons + a + "وْتِ", cons + a + "وْتُمَا", cons + a + "وْتُنَّ", cons + a + "وْتُ", cons + a + "وْنَا"];
+      } else { // رَمَى
+        past = [cons + a + "ى", cons + a + "يَا", cons + a + "وْا", cons + a + "تْ", cons + a + "تَا", cons + a + "يْنَ", cons + a + "يْتَ", cons + a + "يْتُمَا", cons + a + "يْتُمْ", cons + a + "يْتِ", cons + a + "يْتُمَا", cons + a + "يْتُنَّ", cons + a + "يْتُ", cons + a + "يْنَا"];
+      }
+      var pb3 = F + s + A_ + vm(prv);
+      var P = function (k) { return PRES_PRE[k] + a + pb3.slice(0); };
+      var endU = [ // prv u (يَدْعُو)
+        ["و", "وَانِ", "ونَ", "و", "وَانِ", "ونَ", "و", "وَانِ", "ونَ", "ينَ", "وَانِ", "ونَ", "و", "و"]
+      ][0];
+      var endI = ["ي", "يَانِ", "ونَ", "ي", "يَانِ", "ينَ", "ي", "يَانِ", "ونَ", "ينَ", "يَانِ", "ينَ", "ي", "ي"];
+      var endA = ["ى", "يَانِ", "وْنَ", "ى", "يَانِ", "يْنَ", "ى", "يَانِ", "وْنَ", "يْنَ", "يَانِ", "يْنَ", "ى", "ى"];
+      for (k = 0; k < 14; k++) {
+        var head = PRES_PRE[k] + a + F + s + A_;
+        if (prv === "u") {
+          var vowelPart = (k === 9) ? i : u;
+          if (k === 5 || k === 11) { pres.push(head + u + "ونَ"); continue; }
+          if (k === 2 || k === 8) { pres.push(head + u + "ونَ"); continue; }
+          pres.push(head + (k === 9 ? i + "ينَ" : u + endU[k].replace(/^و/, "و").replace(/^ينَ$/, "ينَ")));
+        } else if (prv === "i") {
+          if (k === 2 || k === 8) pres.push(head + u + "ونَ");
+          else if (k === 5 || k === 11) pres.push(head + i + "ينَ");
+          else pres.push(head + i + endI[k].replace(/^ينَ$/, "ينَ"));
+        } else {
+          if (k === 2 || k === 8) pres.push(head + a + "وْنَ");
+          else if (k === 5 || k === 11) pres.push(head + a + "يْنَ");
+          else if (k === 9) pres.push(head + a + "يْنَ");
+          else pres.push(head + a + endA[k]);
+        }
+      }
+      // تصحيح صور المضارع (الضمة مع الواو، الكسرة مع الياء)
+      pres = pres.map(function (x) { return x.replace(u + "و" + u + "و", u + "و").replace(u + "ينَ", u + "ينَ"); });
+      var h = (prv === "u" ? "اُ" : "اِ") + F + s + A_;
+      if (prv === "u") imp = [h + u, h + i + "ي", h + u + "وَا", h + u + "وا", h + u + "ونَ"].map(function (x, n) { return x; });
+      else if (prv === "i") imp = [h + i, h + i + "ي", h + i + "يَا", h + u + "وا", h + i + "ينَ"];
+      else imp = [h + a, h + a + "يْ", h + a + "يَا", h + a + "وْا", h + a + "يْنَ"];
+      if (prv === "u") imp = [h + u, h + i + "ينَ".slice(0, 1) + "ي", h + u + "وَا", h + u + "وا", h + u + "ونَ"];
+      // ترتيب الأمر: أنتَ، أنتما، أنتم، أنتِ، أنتنّ
+      imp = prv === "u" ? [h + u, h + u + "وَا", h + u + "وا", h + i + "ي", h + u + "ونَ"]
+        : prv === "i" ? [h + i, h + i + "يَا", h + u + "وا", h + i + "ي", h + i + "ينَ"]
+        : [h + a, h + a + "يَا", h + a + "وْا", h + a + "يْ", h + a + "يْنَ"];
+    }
+    return { past: past, pres: pres, imp: imp, type: type };
+  }
+
+  function tan(x) { return /[ٌٍ]$/.test(x) ? x : x + "ٌ"; }
+  function extrasI(v, c) {
+    var r = v.root, F = r[0], A_ = r[1], L = r[2], type = c.type, prv = v.prv || "u";
+    var ap, pp, pPast, pPres;
+    if (type === "ajwaf") {
+      ap = tan(F + a + "ائِ" + (isH(L) ? "ء" : L));
+      pp = tan(A_ === "و" ? "م" + a + F + u + "و" + L : "م" + a + F + i + "ي" + L);
+      pPast = F + i + "ي" + L + a; pPres = "ي" + u + F + a + "ا" + L + u;
+    } else if (type === "naqis") {
+      ap = F + a + "ا" + A_ + "ٍ";
+      pp = "م" + a + F + s + A_ + (L === "و" ? u : i) + L + sh + "ٌ";
+      pPast = F + u + A_ + i + "يَ"; pPres = "ي" + u + F + s + A_ + a + "ى";
+    } else if (type === "mudaaf") {
+      ap = tan(F + a + "ا" + A_ + sh); pp = tan("م" + a + F + s + A_ + u + "و" + A_);
+      pPast = F + u + A_ + sh + a; pPres = "ي" + u + F + a + A_ + sh + u;
+    } else {
+      ap = tan(F + a + "ا" + A_ + i + L); pp = tan("م" + a + F + s + A_ + u + "و" + L);
+      pPast = F + u + A_ + i + L + a; pPres = "ي" + u + F + s + A_ + a + L + u;
+      if (type === "mithal") { pPast = "وُ" + A_ + i + L + a; pPres = "يُوعَ".slice(0, 2) + A_ + a + L + u; pPres = "يُو" + A_ + a + L + u; }
+      if (isH(L)) { ap = tan(F + a + "ا" + A_ + i + "ء").replace(/ء(?=ٌ)/, "ئ").replace("ئٌ", "ئٌ"); pp = tan("م" + a + F + s + A_ + u + "و" + "ء"); }
+      if (isH(F)) { ap = ap.replace("أَا", "آ"); pPres = "يُؤْ" + A_ + a + L + u; }
+    }
+    return { ap: ap, pp: pp, pPast: pPast, pPres: pPres };
+  }
+
+  // ---------- واجهة موحدة ----------
+  // v: { root:[f,a,l], form:'I'..'X', pv, prv, masdar }
+  function conjugate(v) {
+    var r = v.root.map(function (c, ix) { return c === "ء" && !(ix === 2 && /[وي]/.test(v.root[1])) ? "أ" : c; });
+    v = { root: r, form: v.form, pv: v.pv, prv: v.prv, masdar: v.masdar };
+    var form = v.form || "I", out = { form: form, formName: FORM_NAMES[form], meaning: FORM_MEANING[form] };
+    var type = rootType(r);
+    out.type = type; out.typeAr = TYPE_AR[type];
+    if (form === "I") {
+      var c = conjI(v);
+      if (c.unsupported) { out.unsupported = c.unsupported; return out; }
+      out.past = c.past; out.pres = c.pres; out.imp = c.imp;
+      var e = extrasI(v, c);
+      out.extras = [
+        ["المصدر", v.masdar ? v.masdar : "سماعي (يُراجع المعجم)"],
+        ["اسم الفاعل", e.ap],
+        ["اسم المفعول", e.pp],
+        ["الماضي المبني للمجهول", e.pPast],
+        ["المضارع المبني للمجهول", e.pPres]
+      ];
+      out.pastVowel = v.pv; out.presVowel = v.prv;
+      return out;
+    }
+    if (type !== "sound") {
+      out.unsupported = "تصريف المعتل والمضعّف والمهموز في الصيغ المزيدة غير مدعوم هنا؛ تُعرض الأوزان فقط.";
+    }
+    var f = FORMS[form];
+    var past = mk(f.past, r), pres = mk(f.pres, r), imp = mk(f.imp, r);
+    out.templates = {
+      past: past + a, pres: pres + u, imp: imp + s
+    };
+    out.extras = [
+      ["الماضي", past + a], ["المضارع", pres + u], ["الأمر", imp + s],
+      ["المصدر", mk(f.mas, r) + (/ة$/.test(mk(f.mas, r)) ? "ٌ" : "ٌ")],
+      ["اسم الفاعل", mk(f.ap, r) + "ٌ"], ["اسم المفعول", mk(f.pp, r) + "ٌ"],
+      ["الماضي المبني للمجهول", mk(f.pp2, r) + a], ["المضارع المبني للمجهول", mk(f.pr2, r) + u]
+    ];
+    if (type === "sound") {
+      var pastArr = [], presArr = [], impArr = [];
+      for (var k = 0; k < 14; k++) pastArr.push(past + PAST_SUF[k]);
+      var stem = pres;
+      for (k = 0; k < 14; k++) {
+        var pre = PRES_PRE[k];
+        var body = stem.slice(1);
+        // الحرف الأول مع حركته: نستبدل الحرف فقط
+        var p = pre + body + PRES_SUF[k];
+        // يُحذف الخط الأخير (الضمة) من الأصل: نبني من الجذع بلا حركة الآخر
+        pres = stem;
+        presArr.push(p);
+      }
+      for (k = 0; k < 5; k++) impArr.push(imp + IMP_SUF[k]);
+      out.past = pastArr; out.pres = presArr.map(function (x, n) { return fixPresPrefix(x, n, form); }); out.imp = impArr;
+    }
+    return out;
+  }
+  function F2(r) { return r[0]; }
+  function fixPresPrefix(x, n, form) {
+    // الحركة بعد حرف المضارعة تتبع الصيغة: يُفَعِّلُ (ضمة) للصيغ II III IV، وفتحة لغيرها — القالب يحمل الحركة أصلًا
+    return x;
+  }
+
+  // ---------- استنباط الجذر والصيغة من فعل ماضٍ ----------
+  function guessVerb(word) {
+    var Ls = letters(word), n = norm(word);
+    var hasSh = /ّ/.test(word);
+    var r = null, form = "I";
+    var ln = n.length;
+    function R3(x) { return x.split(""); }
+    if (/^است/.test(n) && ln >= 6 && ln - 3 === 3) { form = "X"; r = R3(n.slice(3)); }
+    else if (/^ان/.test(n) && ln === 5) { form = "VII"; r = R3(n.slice(2)); }
+    else if (/^ا/.test(n) && n[2] === "ت" && ln === 5) { form = "VIII"; r = [n[1], n[3], n[4]]; }
+    else if (/^تا/.test(n) && ln === 5) { form = "VI"; r = [n[2], n[3], n[4]]; }
+    else if (/^ت/.test(n) && ln === 4 && hasSh) { form = "V"; r = R3(n.slice(1)); }
+    else if (/^[أا]/.test(n) && ln === 4 && !hasSh && !(n[2] === "ا")) { form = "IV"; r = R3(n.slice(1)); }
+    else if (ln === 4 && n[1] === "ا") { form = "III"; r = [n[0], n[2], n[3]]; }
+    else if (ln === 3) { form = "I"; r = R3(n); }
+    else if (ln === 4 && hasSh) { form = "II"; r = R3(n.slice(0, 2) + n[2]); r = [n[0], n[1], n[3]]; }
+    else if (ln === 4 && /ا/.test(n)) { form = "I"; r = [n[0], "و", n[2] === "ا" ? n[3] : n[2]]; }
+    else if (ln === 3 + 0) { r = R3(n); }
+    return r ? { root: r, form: form } : null;
+  }
+
+  return {
+    a: a, u: u, i: i, s: s, sh: sh, tf: tf, td: td, tk: tk,
+    strip: strip, norm: norm, letters: letters, conjugate: conjugate, guessVerb: guessVerb, rootType: rootType,
+    LABELS: LABELS, FORMS: FORMS, FORM_NAMES: FORM_NAMES, FORM_MEANING: FORM_MEANING, TYPE_AR: TYPE_AR, KHAMSA: KHAMSA, IMP_IDX: IMP_IDX
+  };
+})();
+
+
+window.AR = AR;
+
+/* المعجم المضمّن */
+var LEX = {};
+
+// أفعال: الماضي|الجذر|حركة عين الماضي|حركة عين المضارع|المصدر|ت (متعدٍّ) أو ل (لازم) + أعلام|الصيغة
+LEX.verbs = [
+  "كَتَبَ|كتب|a|u|كِتَابَة|t", "قَرَأَ|قرء|a|a|قِرَاءَة|t", "فَتَحَ|فتح|a|a|فَتْح|t", "ذَهَبَ|ذهب|a|a|ذَهَاب|l",
+  "جَلَسَ|جلس|i|i|جُلُوس|l", "أَكَلَ|ءكل|a|u|أَكْل|t", "شَرِبَ|شرب|i|a|شُرْب|t", "عَلِمَ|علم|i|a|عِلْم|t,z",
+  "فَهِمَ|فهم|i|a|فَهْم|t", "سَمِعَ|سمع|i|a|سَمْع|t", "نَصَرَ|نصر|a|u|نَصْر|t", "ضَرَبَ|ضرب|a|i|ضَرْب|t",
+  "خَرَجَ|خرج|a|u|خُرُوج|l", "دَخَلَ|دخل|a|u|دُخُول|l", "جَاءَ|جيء|a|i|مَجِيء|l", "زَهَقَ|زهق|a|a|زُهُوق|l",
+  "قَالَ|قول|a|u|قَوْل|t", "بَاعَ|بيع|a|i|بَيْع|t", "نَامَ|نوم|a|a|نَوْم|l", "دَعَا|دعو|a|u|دُعَاء|t",
+  "رَمَى|رمي|a|i|رَمْي|t", "سَعَى|سعي|a|a|سَعْي|l", "وَعَدَ|وعد|a|i|وَعْد|t", "وَجَدَ|وجد|a|i|وُجُود|t,z",
+  "مَدَّ|مدد|a|u|مَدّ|t", "أَخَذَ|ءخذ|a|u|أَخْذ|t", "أَمَرَ|ءمر|a|u|أَمْر|t", "سَأَلَ|سءل|a|a|سُؤَال|t,d",
+  "حَضَرَ|حضر|a|u|حُضُور|l", "زَارَ|زور|a|u|زِيَارَة|t", "عَمِلَ|عمل|i|a|عَمَل|t", "حَمَدَ|حمد|a|i|حَمْد|t",
+  "خَلَقَ|خلق|a|u|خَلْق|t", "رَزَقَ|رزق|a|u|رَزْق|t", "حَفِظَ|حفظ|i|a|حِفْظ|t", "دَرَسَ|درس|a|u|دِرَاسَة|t",
+  "لَعِبَ|لعب|i|a|لَعِب|l", "رَجَعَ|رجع|a|i|رُجُوع|l", "نَزَلَ|نزل|a|i|نُزُول|l", "وَصَلَ|وصل|a|i|وُصُول|l",
+  "صَبَرَ|صبر|a|i|صَبْر|l", "شَكَرَ|شكر|a|u|شُكْر|t", "كَفَرَ|كفر|a|u|كُفْر|l", "حَسِبَ|حسب|i|i|حُسْبَان|t,z",
+  "زَعَمَ|زعم|a|u|زَعْم|t,z", "ظَنَّ|ظنن|a|u|ظَنّ|t,z", "فَعَلَ|فعل|a|a|فِعْل|t", "كَسَرَ|كسر|a|i|كَسْر|t",
+  "رَكِبَ|ركب|i|a|رُكُوب|t", "سَكَنَ|سكن|a|u|سُكْنَى|l", "نَظَرَ|نظر|a|u|نَظَر|l", "طَلَبَ|طلب|a|u|طَلَب|t",
+  "غَفَرَ|غفر|a|i|غُفْرَان|t", "رَحِمَ|رحم|i|a|رَحْمَة|t", "ذَكَرَ|ذكر|a|u|ذِكْر|t", "عَبَدَ|عبد|a|u|عِبَادَة|t",
+  "صَامَ|صوم|a|u|صَوْم|l", "قَامَ|قوم|a|u|قِيَام|l", "مَاتَ|موت|a|a|مَوْت|l", "عَاشَ|عيش|a|i|عَيْش|l",
+  "كَانَ|كون|a|u|كَوْن|l,k", "أَصْبَحَ|صبح|a|i|إِصْبَاح|l,k|IV", "أَمْسَى|مسي|a|i|إِمْسَاء|l,k|IV", "ظَلَّ|ظلل|a|a|ظُلُول|l,k",
+  "بَاتَ|بيت|a|i|بَيْتُوتَة|l,k", "صَارَ|صير|a|i|صَيْرُورَة|l,k", "عَلَّمَ|علم|a|i|تَعْلِيم|t,d|II", "دَرَّسَ|درس|a|i|تَدْرِيس|t|II",
+  "كَلَّمَ|كلم|a|i|تَكْلِيم|t|II", "أَخْرَجَ|خرج|a|i|إِخْرَاج|t|IV", "أَنْزَلَ|نزل|a|i|إِنْزَال|t|IV", "أَرْسَلَ|رسل|a|i|إِرْسَال|t|IV",
+  "أَسْلَمَ|سلم|a|i|إِسْلَام|l|IV", "أَكْرَمَ|كرم|a|i|إِكْرَام|t|IV", "تَعَلَّمَ|علم|a|i|تَعَلُّم|t|V", "تَكَلَّمَ|كلم|a|i|تَكَلُّم|l|V",
+  "سَافَرَ|سفر|a|i|مُسَافَرَة|l|III", "قَاتَلَ|قتل|a|i|مُقَاتَلَة|t|III", "كَاتَبَ|كتب|a|i|مُكَاتَبَة|t|III",
+  "اسْتَخْرَجَ|خرج|a|i|اِسْتِخْرَاج|t|X", "اسْتَغْفَرَ|غفر|a|i|اِسْتِغْفَار|t|X", "اسْتَمَعَ|سمع|a|i|اِسْتِمَاع|l|VIII",
+  "انْتَصَرَ|نصر|a|i|اِنْتِصَار|l|VIII", "اجْتَهَدَ|جهد|a|i|اِجْتِهَاد|l|VIII", "انْكَسَرَ|كسر|a|i|اِنْكِسَار|l|VII",
+  "اقْتَرَبَ|قرب|a|i|اِقْتِرَاب|l|VIII", "تَقَابَلَ|قبل|a|i|تَقَابُل|l|VI"
+];
+
+// أسماء: الكلمة|الجذر|الوزن|الجمع|الجنس|أعلام
+// أعلام: a علم، mn:سبب ممنوع من الصرف، f5 أسماء خمسة، ms مصدر، mu مشتق، jms جمع مذكر سالم، jfs جمع مؤنث سالم،
+// zr ظرف، mq مقصور، mg منقوص، ad صفة، j جمع تكسير، tk ألفاظ التوكيد
+LEX.nouns = [
+  "اللَّه|ألله||—|م|a", "كِتَاب|كتب|فِعَال|كُتُب|م|", "طَالِب|طلب|فَاعِل|طُلَّاب|م|mu", "طَالِبَة|طلب|فَاعِلَة|طَالِبَات|ف|mu,jfs",
+  "مُعَلِّم|علم|مُفَعِّل|مُعَلِّمُونَ|م|mu,jms", "مُعَلِّمَة|علم|مُفَعِّلَة|مُعَلِّمَات|ف|mu,jfs", "مُدَرِّس|درس|مُفَعِّل|مُدَرِّسُونَ|م|mu,jms",
+  "عَالِم|علم|فَاعِل|عُلَمَاء|م|mu", "عِلْم|علم|فِعْل|عُلُوم|م|ms", "مَاء|موه|فَعْل|مِيَاه|م|", "سَمَاء|سمو|فَعَال|سَمَاوَات|ف|",
+  "أَرْض|ارض|فَعْل|أَرَاضِي|ف|", "رَجُل|رجل|فَعُل|رِجَال|م|", "امْرَأَة|مرء|فَعْلَة|نِسَاء|ف|", "وَلَد|ولد|فَعَل|أَوْلَاد|م|",
+  "بِنْت|بنت|فِعْل|بَنَات|ف|", "بَيْت|بيت|فَعْل|بُيُوت|م|", "مَدْرَسَة|درس|مَفْعَلَة|مَدَارِس|ف|", "دَرْس|درس|فَعْل|دُرُوس|م|",
+  "قَلَم|قلم|فَعَل|أَقْلَام|م|", "بَاب|بوب|فَعْل|أَبْوَاب|م|", "يَوْم|يوم|فَعْل|أَيَّام|م|zr", "لَيْل|ليل|فَعْل|لَيَالٍ|م|zr",
+  "نَهَار|نهر|فَعَال|—|م|zr", "شَمْس|شمس|فَعْل|شُمُوس|ف|", "قَمَر|قمر|فَعَل|أَقْمَار|م|", "نُور|نور|فُعْل|أَنْوَار|م|",
+  "حَقّ|حقق|فَعْل|حُقُوق|م|", "بَاطِل|بطل|فَاعِل|أَبَاطِيل|م|mu", "خَيْر|خير|فَعْل|خُيُور|م|", "شَرّ|شرر|فَعْل|شُرُور|م|",
+  "صَبْر|صبر|فَعْل|—|م|ms", "صَابِر|صبر|فَاعِل|صَابِرُونَ|م|mu,jms", "مُؤْمِن|ءمن|مُفْعِل|مُؤْمِنُونَ|م|mu,jms",
+  "كَافِر|كفر|فَاعِل|كَافِرُونَ|م|mu,jms", "إِنْسَان|انس|إِفْعَال|—|م|", "نَاس|نوس|فُعَال|—|م|j", "قَوْم|قوم|فَعْل|أَقْوَام|م|",
+  "أَب|ابو|فَعَل|آبَاء|م|f5", "أَخ|اخو|فَعَل|إِخْوَة|م|f5", "حَم|حمو|فَعَل|أَحْمَاء|م|f5", "ذُو|ذوو||—|م|f5", "فَم|فوه|فَعَل|أَفْوَاه|م|f5",
+  "أُمّ|امم|فُعّ|أُمَّهَات|ف|", "أُخْت|اخو|فُعْل|أَخَوَات|ف|", "دِين|دين|فِعْل|أَدْيَان|م|", "قَلْب|قلب|فَعْل|قُلُوب|م|",
+  "عَيْن|عين|فَعْل|عُيُون|ف|", "يَد|يدي|فَعْل|أَيْدٍ|ف|", "رَأْس|رءس|فَعْل|رُؤُوس|م|", "نَفْس|نفس|فَعْل|نُفُوس|ف|tk",
+  "مَسْجِد|سجد|مَفْعِل|مَسَاجِد|م|", "مَكْتَبَة|كتب|مَفْعَلَة|مَكْتَبَات|ف|jfs", "مَدِينَة|مدن|فَعِيلَة|مُدُن|ف|", "قَرْيَة|قري|فَعْلَة|قُرًى|ف|",
+  "جَامِعَة|جمع|فَاعِلَة|جَامِعَات|ف|jfs", "شَجَرَة|شجر|فَعَلَة|أَشْجَار|ف|", "نَهْر|نهر|فَعْل|أَنْهَار|م|", "بَحْر|بحر|فَعْل|بِحَار|م|",
+  "جَبَل|جبل|فَعَل|جِبَال|م|", "مَعْدِن|عدن|مَفْعِل|مَعَادِن|م|", "رَسُول|رسل|فَعُول|رُسُل|م|", "نَبِيّ|نبء|فَعِيل|أَنْبِيَاء|م|",
+  "قُرْآن|قرء|فُعْلَان|—|م|", "صَلَاة|صلو|فَعَلَة|صَلَوَات|ف|", "حَيَاة|حيي|فَعَلَة|—|ف|", "مَوْت|موت|فَعْل|—|م|ms", "جَنَّة|جنن|فَعْلَة|جَنَّات|ف|jfs",
+  "نَار|نور|فَعْل|نِيرَان|ف|", "رَبّ|ربب|فَعّ|أَرْبَاب|م|", "عَبْد|عبد|فَعْل|عِبَاد|م|", "مُجْتَهِد|جهد|مُفْتَعِل|مُجْتَهِدُونَ|م|mu,jms",
+  "نَاجِح|نجح|فَاعِل|نَاجِحُونَ|م|mu,jms", "جَمِيل|جمل|فَعِيل|—|م|ad", "كَبِير|كبر|فَعِيل|كِبَار|م|ad", "صَغِير|صغر|فَعِيل|صِغَار|م|ad",
+  "كَرِيم|كرم|فَعِيل|كُرَمَاء|م|ad", "غَفُور|غفر|فَعُول|—|م|ad", "رَحِيم|رحم|فَعِيل|رُحَمَاء|م|ad", "عَظِيم|عظم|فَعِيل|عِظَام|م|ad",
+  "قَدِير|قدر|فَعِيل|—|م|ad", "عَلِيم|علم|فَعِيل|—|م|ad", "مُسْتَقِيم|قوم|مُسْتَفْعِل|—|م|ad", "مُبِين|بين|مُفْعِل|—|م|ad",
+  "جَدِيد|جدد|فَعِيل|جُدُد|م|ad", "قَلِيل|قلل|فَعِيل|—|م|ad", "كَثِير|كثر|فَعِيل|—|م|ad", "حَسَن|حسن|فَعَل|—|م|ad", "سَعِيد|سعد|فَعِيل|سُعَدَاء|م|ad",
+  "أَجْمَل|جمل|أَفْعَل|—|م|ad,mn:صفة على وزن أفعل", "أَفْضَل|فضل|أَفْعَل|—|م|ad,mn:صفة على وزن أفعل", "أَكْبَر|كبر|أَفْعَل|—|م|ad,mn:صفة على وزن أفعل",
+  "إِبْرَاهِيم|||—|م|a,mn:علم أعجمي", "مُحَمَّد|حمد|مُفَعَّل|—|م|a", "أَحْمَد|حمد|أَفْعَل|—|م|a,mn:علم على وزن الفعل", "زَيْد|زيد|فَعْل|—|م|a",
+  "عَلِيّ|علو|فَعِيل|—|م|a", "عُمَر|عمر|فُعَل|—|م|a,mn:علم على وزن فُعَل", "مُوسَى||||م|a,mq,mn:علم أعجمي", "عِيسَى||||م|a,mq,mn:علم أعجمي",
+  "دَاوُود||||م|a,mn:علم أعجمي", "هَارُون||||م|a,mn:علم أعجمي", "فَاطِمَة|فطم|فَاعِلَة|—|ف|a,mn:علم مؤنث", "مَرْيَم||||ف|a,mn:علم مؤنث",
+  "مِصْر|مصر|فِعْل|—|ف|a", "مَكَّة|مكك|فَعْلَة|—|ف|a,mn:علم مؤنث", "إِبْلِيس||||م|a,mn:علم أعجمي", "آدَم||||م|a,mn:علم أعجمي",
+  "كُلّ|كلل|فُعْل|—|م|tk", "بَعْض|بعض|فَعْل|أَبْعَاض|م|", "غَيْر|غير|فَعْل|—|م|", "سِوَى|سوي|فِعَل|—|م|mq", "جَمِيع|جمع|فَعِيل|—|م|tk",
+  "أَجْمَعُون|جمع|أَفْعَلُون|—|م|tk,jms", "مِثْل|مثل|فِعْل|أَمْثَال|م|", "أَهْل|اهل|فَعْل|أَهَالِي|م|", "مَال|موم|فَعْل|أَمْوَال|م|",
+  "فَتَاة|فتي|فَعَاة|فَتَيَات|ف|", "طَعَام|طعم|فَعَال|أَطْعِمَة|م|", "عَمَل|عمل|فَعَل|أَعْمَال|م|ms", "كَلَام|كلم|فَعَال|—|م|ms",
+  "مَنْزِل|نزل|مَفْعِل|مَنَازِل|م|", "طَرِيق|طرق|فَعِيل|طُرُق|م|", "سُوق|سوق|فُعْل|أَسْوَاق|ف|", "شَيْء|شيء|فَعْل|أَشْيَاء|م|mn:",
+  "مَرِيض|مرض|فَعِيل|مَرْضَى|م|ad", "طَبِيب|طبب|فَعِيل|أَطِبَّاء|م|", "جُنْدِيّ|جند|فُعْلِيّ|جُنُود|م|", "عَدُوّ|عدو|فَعُول|أَعْدَاء|م|",
+  "صَدِيق|صدق|فَعِيل|أَصْدِقَاء|م|", "مَلَك|ملك|فَعَل|مَلَائِكَة|م|", "مَلَائِكَة|ملك|مَفَاعِلَة|—|ف|j", "صِرَاط|صرط|فِعَال|—|م|",
+  "الأَسْمَاء|||—|م|j", "اسْم|سمو|فِعْل|أَسْمَاء|م|", "عَام|عوم|فَعْل|أَعْوَام|م|zr", "سَنَة|سنو|فَعَلَة|سَنَوَات|ف|zr", "صَبَاح|صبح|فَعَال|—|م|zr",
+  "مَسَاء|مسو|فَعَال|—|م|zr", "كَوْكَب|كوكب|فَوْعَل|كَوَاكِب|م|", "خُسْر|خسر|فُعْل|—|م|ms", "عَصْر|عصر|فَعْل|عُصُور|م|zr",
+  "حَمْد|حمد|فَعْل|—|م|ms", "عَالَم|علم|فَاعَل|عَالَمُونَ|م|jms", "شُكْر|شكر|فُعْل|—|م|ms", "ذِكْر|ذكر|فِعْل|أَذْكَار|م|ms", "رَحْمَة|رحم|فَعْلَة|—|ف|ms", "خَالِق|خلق|فَاعِل|—|م|mu", "رَازِق|رزق|فَاعِل|—|م|mu"
+];
+
+// الجموع التي تُمنع من الصرف (صيغة منتهى الجموع) وأقوال خاصة
+LEX.mn_plurals = { "مساجد": 1, "معادن": 1, "مدارس": 1, "اشجار": 0, "كواكب": 1, "ملائكه": 1, "اسماء": 1, "مدن": 0, "اباطيل": 1, "اراضي": 1, "املاك": 0, "مياه": 0, "عظام": 0, "رجال": 0, "قلوب": 0, "نساء": 1, "ايام": 0, "اشياء": 1, "انبياء": 1, "اصدقاء": 1, "اعداء": 1, "اطباء": 1, "كرماء": 1, "رحماء": 1, "علماء": 1, "سعداء": 1, "امهات": 0, "ابواب": 0, "كتب": 0, "طلاب": 0 };
+
+// الحروف والأدوات: الشكل|الصنف|التسمية|إضافات
+LEX.particles = [
+  // حروف الجر
+  "مِنْ|JAR|حرف جر", "إِلَى|JAR|حرف جر", "عَنْ|JAR|حرف جر", "عَلَى|JAR|حرف جر", "فِي|JAR|حرف جر", "بِ|JAR|حرف جر", "لِ|JAR|حرف جر",
+  "كَ|JAR|حرف جر", "حَتَّى|JARN|حرف جر", "مُنْذُ|JAR|حرف جر", "مُذْ|JAR|حرف جر", "رُبَّ|JAR|حرف جر", "حَاشَا|JAR|حرف جر", "خَلَا|JAR|حرف جر", "عَدَا|JAR|حرف جر",
+  // النواسخ الحرفية
+  "إِنَّ|INNA|حرف توكيد ونصب", "أَنَّ|INNA|حرف توكيد ونصب", "كَأَنَّ|INNA|حرف تشبيه ونصب", "لَكِنَّ|INNA|حرف استدراك ونصب", "لَيْتَ|INNA|حرف تمنٍّ ونصب", "لَعَلَّ|INNA|حرف ترجٍّ ونصب",
+  // نفي وجزم ونصب
+  "لَمْ|JAZM|حرف نفي وجزم وقلب", "لَمَّا|JAZM|حرف نفي وجزم وقلب", "لَنْ|NASB|حرف نفي ونصب واستقبال", "كَيْ|NASB|حرف مصدري ونصب", "إِذَنْ|NASB|حرف جواب ونصب",
+  "لَا|LA|حرف نفي", "مَا|MA|حرف نفي", "قَدْ|QAD|حرف تحقيق", "لَقَدْ|QAD|اللام للتوكيد وقد حرف تحقيق", "سَوْفَ|QAD|حرف استقبال", "إِنَّمَا|KAFFA|أداة حصر (كافة ومكفوفة)",
+  // العطف والاستئناف
+  "وَ|CONJ|واو", "فَ|CONJ|فاء", "ثُمَّ|CONJ|حرف عطف", "أَوْ|CONJ|حرف عطف", "أَمْ|CONJ|حرف عطف", "بَلْ|CONJ|حرف عطف", "لَكِنْ|CONJ|حرف استدراك",
+  // الاستثناء
+  "إِلَّا|EXC|أداة استثناء", "غَيْرَ|EXCN|", "سِوَى|EXCN|",
+  // الاستفهام والشرط
+  "هَلْ|INTER|حرف استفهام", "أَ|INTER|حرف استفهام", "كَيْفَ|INTERZ|اسم استفهام", "أَيْنَ|INTERZ|اسم استفهام", "مَتَى|INTERZ|اسم استفهام", "كَمْ|INTERZ|اسم استفهام", "لِمَاذَا|INTERZ|اسم استفهام",
+  "إِنْ|COND|حرف شرط جازم", "لَوْ|COND0|حرف شرط غير جازم", "إِذَا|CONDZ|ظرف لما يستقبل من الزمان متضمن معنى الشرط", "لَوْلَا|COND0|حرف امتناع لوجود", "مَهْمَا|CONDN|اسم شرط جازم", "أَيْنَمَا|CONDZ2|اسم شرط جازم", "حَيْثُمَا|CONDZ2|اسم شرط جازم",
+  // النداء
+  "يَا|NIDA|حرف نداء", "أَيُّهَا|AYYUHA|",
+  // الضمائر المنفصلة
+  "أَنَا|PRON|ضمير منفصل مبني على السكون|rf", "أَنْتَ|PRON|ضمير منفصل مبني على الفتح|rf", "أَنْتِ|PRON|ضمير منفصل مبني على الكسر|rf", "أَنْتُمْ|PRON|ضمير منفصل مبني على السكون|rf",
+  "أَنْتُمَا|PRON|ضمير منفصل مبني على السكون|rf", "أَنْتُنَّ|PRON|ضمير منفصل مبني على الفتح|rf", "هُوَ|PRON|ضمير منفصل مبني على الفتح|rf", "هِيَ|PRON|ضمير منفصل مبني على الفتح|rf",
+  "هُمَا|PRON|ضمير منفصل مبني على السكون|rf", "هُمْ|PRON|ضمير منفصل مبني على السكون|rf", "هُنَّ|PRON|ضمير منفصل مبني على الفتح|rf", "نَحْنُ|PRON|ضمير منفصل مبني على الضم|rf",
+  "إِيَّاكَ|PRON|ضمير منفصل مبني على الفتح|nb", "إِيَّاهُ|PRON|ضمير منفصل مبني على الفتح|nb", "إِيَّانَا|PRON|ضمير منفصل مبني على السكون|nb",
+  // الإشارة
+  "هَذَا|DEM|اسم إشارة مبني على السكون", "هَذِهِ|DEM|اسم إشارة مبني على الكسر", "هَٰذَا|DEM|اسم إشارة مبني على السكون", "ذَلِكَ|DEM|اسم إشارة مبني على الفتح", "تِلْكَ|DEM|اسم إشارة مبني على السكون",
+  "هَؤُلَاءِ|DEM|اسم إشارة مبني على الكسر", "أُولَئِكَ|DEM|اسم إشارة مبني على الكسر", "ذَا|DEM|اسم إشارة مبني على السكون",
+  // الموصولات
+  "الَّذِي|REL|اسم موصول مبني على السكون", "الَّتِي|REL|اسم موصول مبني على السكون", "الَّذِينَ|REL|اسم موصول مبني على الفتح", "اللَّاتِي|REL|اسم موصول مبني على السكون",
+  "اللَّذَانِ|REL|اسم موصول مثنى", "اللَّتَانِ|REL|اسم موصول مثنى",
+  // الظروف
+  "بَعْدَ|ZRF|ظرف زمان", "قَبْلَ|ZRF|ظرف زمان", "عِنْدَ|ZRF|ظرف مكان", "مَعَ|ZRF|ظرف مكان", "فَوْقَ|ZRF|ظرف مكان", "تَحْتَ|ZRF|ظرف مكان", "أَمَامَ|ZRF|ظرف مكان", "خَلْفَ|ZRF|ظرف مكان",
+  "بَيْنَ|ZRF|ظرف مكان", "حَيْثُ|ZRFB|ظرف مكان مبني على الضم", "إِذْ|ZRFB|ظرف لما مضى من الزمان مبني على السكون", "دُونَ|ZRF|ظرف مكان", "لَدَى|ZRFQ|ظرف مكان", "لَدُنْ|ZRFB|ظرف مكان",
+  "أَمْسِ|ZRFB|ظرف زمان مبني على الكسر", "الْآنَ|ZRFB|ظرف زمان مبني على الفتح", "هُنَا|ZRFB|ظرف مكان", "هُنَاكَ|ZRFB|ظرف مكان",
+  // أخرى
+  "أَلَا|ALA|حرف استفتاح وتنبيه", "هَا|HA|حرف تنبيه"
+];
+
+LEX.attach = { // الضمائر المتصلة: الصورة المعيارية → اسمها وبناؤها
+  "ه": "الهاء", "ها": "الهاء", "هم": "الهاء", "هما": "الهاء", "هن": "الهاء",
+  "ك": "الكاف", "كم": "الكاف", "كما": "الكاف", "كن": "الكاف", "ي": "الياء", "ني": "الياء", "نا": "نا"
+};
+
+
+window.LEX = LEX;
+
+/* محلل الإعراب: معجم + تشكيل + قواعد */
+(function (root) {
+  var AR = root.AR;
+  var LEX = root.LEX;
+  var a = AR.a, u = AR.u, i = AR.i, s = AR.s, sh = AR.sh;
+  var norm = AR.norm, letters = AR.letters, strip = AR.strip;
+
+  // ---------- بناء الفهارس ----------
+  var VF = {}, NF = {}, PF = {}, VERBS = [], NOUNS = [];
+  function add(map, k, v) { (map[k] = map[k] || []).push(v); }
+  function setOf(f) { var o = {}; (f || "").split(",").forEach(function (x) { if (x) { var p = x.split(":"); o[p[0]] = p[1] || true; } }); return o; }
+
+  LEX.verbs.forEach(function (line) {
+    var p = line.split("|");
+    var v = { w: p[0], root: p[1].split(""), pv: p[2], prv: p[3], masdar: p[4], f: setOf(p[5]), form: p[6] || "I" };
+    VERBS.push(v);
+    var c = AR.conjugate({ root: v.root, form: v.form, pv: v.pv, prv: v.prv, masdar: v.masdar });
+    v.conj = c;
+    if (c.extras) {
+      var ex = {}; c.extras.forEach(function (e) { ex[e[0]] = e[1]; });
+      v.pp = { past: ex["الماضي المبني للمجهول"], pres: ex["المضارع المبني للمجهول"] };
+    }
+    if (c.past) {
+      c.past.forEach(function (x, k) { add(VF, norm(x), { v: v, t: "past", p: k, w: x }); });
+      c.pres.forEach(function (x, k) { add(VF, norm(x), { v: v, t: "pres", p: k, w: x }); });
+      c.imp.forEach(function (x, k) { add(VF, norm(x), { v: v, t: "imp", p: AR.IMP_IDX[k], w: x }); });
+      // مجزوم المعتل: يقلْ، يدعُ ...
+      [1, 2, 4, 7, 8, 9, 10].forEach(function (k) {
+        var full = c.pres[k], sw = full.replace(/انِ$/, "ا").replace(/ونَ$/, "وا").replace(/ينَ$/, "ي");
+        add(VF, norm(sw), { v: v, t: "pres", p: k, w: sw, nn: true });
+      });
+      var type = c.type;
+      if (c.form === "I" && (type === "ajwaf" || type === "naqis")) {
+        [0, 3, 6, 12, 13].forEach(function (k) {
+          var full = c.pres[k], shortW;
+          if (type === "ajwaf") shortW = (PRE_SHORT(v, k));
+          else shortW = full.replace(/[وىي]$/, "");
+          if (shortW) add(VF, norm(shortW), { v: v, t: "pres", p: k, w: shortW, jz: true });
+        });
+      }
+    } else {
+      add(VF, norm(v.w), { v: v, t: "past", p: 0, w: v.w });
+    }
+    if (c.templates) {
+      add(VF, norm(c.templates.imp), { v: v, t: "imp", p: 6, w: c.templates.imp });
+    }
+  });
+  function PRE_SHORT(v, k) { // أجوف مجزوم: من تصريف هنّ
+    var full = v.conj.pres[5], pre = ["ي", "ي", "ي", "ت", "ت", "ي", "ت", "ت", "ت", "ت", "ت", "ت", "أ", "ن"];
+    return pre[k] + full.slice(1).replace(s + "نَ", s);
+  }
+  // ليس
+  (function () {
+    var lv = { w: "لَيْسَ", root: "ليس".split(""), pv: "i", prv: "a", masdar: "", f: { k: true, l: true, neg: true }, form: "I", conj: { type: "ajwaf" } };
+    VERBS.push(lv);
+    ["لَيْسَ", "لَيْسَا", "لَيْسُوا", "لَيْسَتْ", "لَيْسَتَا", "لَسْنَ", "لَسْتَ", "لَسْتُمَا", "لَسْتُمْ", "لَسْتِ", "لَسْتُمَا", "لَسْتُنَّ", "لَسْتُ", "لَسْنَا"]
+      .forEach(function (x, k) { add(VF, norm(x), { v: lv, t: "past", p: k, w: x }); });
+  })();
+
+  LEX.nouns.forEach(function (line) {
+    var p = line.split("|");
+    var e = { w: p[0], root: (p[1] || "").split(""), wazn: p[2] || "", pl: p[3] && p[3] !== "—" ? p[3] : "", g: p[4] === "ف" ? "ف" : "م", f: setOf(p[5]) };
+    NOUNS.push(e);
+    add(NF, norm(e.w), { e: e, k: "sing" });
+    if (e.pl) {
+      var pn = norm(e.pl);
+      var kind = e.f.jms && /ون$/.test(pn) ? "jms" : e.f.jfs && /ات$/.test(pn) ? "jfs" : "broken";
+      if (kind === "jms") { add(NF, pn, { e: e, k: "jms" }); add(NF, pn.replace(/ون$/, "ين"), { e: e, k: "jms" }); }
+      else add(NF, pn, { e: e, k: kind });
+    }
+    if (e.f.f5) {
+      var stem = { "اب": "اب", "اخ": "اخ", "حم": "حم", "ذو": "ذ", "فم": "ف" }[norm(e.w)];
+      if (stem) ["و", "ا", "ي"].forEach(function (x) { add(NF, stem + x, { e: e, k: "f5", ending: x }); });
+    }
+  });
+  LEX.particles.forEach(function (line) {
+    var p = line.split("|");
+    var e = { w: p[0], cls: p[1], label: p[2] || "", extra: p[3] || "" };
+    add(PF, norm(e.w), e);
+  });
+
+  function dispName(t) {
+    if (t.kind === "N" && t.h.e && !t.h.e.guessed && t.h.k === "sing") return (t.def && !/^ال/.test(strip(t.h.e.w)) && strip(t.h.e.w) !== "الله" ? "ال" : "") + strip(t.h.e.w);
+    return strip(t.surface).replace(/^[وف]/, function (m) { return t.pre.length ? "" : m; });
+  }
+  var PRON_SUF = ["كما", "هما", "كم", "كن", "هم", "هن", "ها", "نا", "ني", "ه", "ك", "ي"];
+  var PRON_MABNI = { "ه": "الضم", "ها": "السكون", "هم": "السكون", "هما": "السكون", "هن": "الفتح", "ك": "الفتح", "كم": "السكون", "كما": "السكون", "كن": "الفتح", "ي": "السكون", "ني": "السكون", "نا": "السكون" };
+  var PRON_NAME = { "ه": "الهاء", "ها": "الهاء والألف", "هم": "الهاء والميم", "هما": "الهاء والميم والألف", "هن": "الهاء والنون", "ك": "الكاف", "كم": "الكاف والميم", "كما": "الكاف والميم والألف", "كن": "الكاف والنون", "ي": "الياء", "ني": "النون للوقاية والياء", "نا": "نا" };
+  var PROCL = { "و": "الواو", "ف": "الفاء", "ب": "الباء", "ل": "اللام", "ك": "الكاف", "س": "السين" };
+
+  // ---------- تحليل كلمة واحدة ----------
+  function tanweenVariants(w) {
+    var out = [w];
+    var L = letters(w);
+    if (L.length > 2 && L[L.length - 1].c === "ا") {
+      var prev = L[L.length - 2], last = L[L.length - 1];
+      if (/ً/.test(prev.m) || /ً/.test(last.m)) {
+        var L2 = L.slice(0, -1); L2[L2.length - 1] = { c: prev.c, m: prev.m.replace(/ً/g, "") + "ً" };
+        out.push(L2.map(function (x) { return x.c + x.m; }).join(""));
+      }
+    }
+    return out;
+  }
+  function fin(L, n) { // علامة آخر حرف
+    if (!L.length) return "";
+    var m = L[L.length - 1].m.replace(/ّ/g, "");
+    if (/ً/.test(m)) return "tf"; if (/ٌ/.test(m)) return "td"; if (/ٍ/.test(m)) return "tk";
+    if (/َ/.test(m)) return "a"; if (/ُ/.test(m)) return "u"; if (/ِ/.test(m)) return "i"; if (/ْ/.test(m)) return "s";
+    return "";
+  }
+
+  function lookupBase(n, hasAl) { // n مطبّع بلا سوابق
+    var res = [];
+    function tryNoun(k, def) { (NF[k] || []).forEach(function (h) { res.push({ kind: "N", h: h, def: def }); }); }
+    function tryOther(k, def) {
+      if (!def) { (PF[k] || []).forEach(function (h) { res.push({ kind: "P", h: h }); }); (VF[k] || []).forEach(function (h) { res.push({ kind: "V", h: h }); }); }
+    }
+    var cand = [n];
+    var def = false;
+    if (n.length > 3 && n.indexOf("ال") === 0) { cand.push(n.slice(2)); }
+    cand.forEach(function (k, idx) {
+      var d = idx === 1;
+      if (!d) tryOther(k, false);
+      tryNoun(k, d || (idx === 0 && n === "الله"));
+      if (d) (PF[k] || []).forEach(function (h) { if (h.cls === "REL" || h.cls === "DEM") res.push({ kind: "P", h: h }); });
+    });
+    // الموصولات تبدأ بـ ال
+    (PF[n] || []).forEach(function (h) { if (res.every(function (r) { return r.h !== h; })) res.push({ kind: "P", h: h }); });
+    // مثنى
+    if (!res.length) {
+      var m = n.match(/^(ال)?(.+)(ان|ين)$/);
+      if (m) {
+        var dd = !!m[1], b = m[2];
+        [b, b.replace(/ت$/, "ه"), b + "ه"].forEach(function (bb) { (NF[bb] || []).forEach(function (h) { if (h.k === "sing") res.push({ kind: "N", h: { e: h.e, k: "dual" }, def: dd, dualEnd: m[3] }); }); });
+      }
+    }
+    return res;
+  }
+
+  function analyzeToken(surface, idx) {
+    var surf = surface.replace(/[،؟!؛,.?:"'«»()\[\]﴿﴾]/g, "").replace(/[ۖ-ۭ]/g, "");
+    var out = { surface: surface, clean: surf, idx: idx, pre: [], suffix: null, unknown: false };
+    var variants = tanweenVariants(surf);
+    for (var vi = 0; vi < variants.length; vi++) {
+      var found = scan(variants[vi]);
+      if (found) { found.surface = surface; found.clean = surf; found.idx = idx; found.tanAlif = vi === 1; return found; }
+    }
+    return guess(out, surf);
+  }
+
+  function scan(w) {
+    var L = letters(w);
+    function searchFrom(pre, off, baseLetters) {
+      var n = baseLetters.map(function (x) { return x.c; }).join("");
+      var nn = norm(n);
+      var r = tryHit(nn, baseLetters, pre, off);
+      if (r) return r;
+      // لِلَّهِ، لِلْمُعَلِّمِ
+      if (pre.length && pre[pre.length - 1] === "ل" && baseLetters[0] && baseLetters[0].c === "ل") {
+        var hasSh = /ّ/.test(baseLetters[0].m);
+        var alt = hasSh ? "ال" + nn : "ا" + nn;
+        r = tryHit(alt, baseLetters, pre, off, true);
+        if (r) return r;
+      }
+      if (pre.length >= 2) return null;
+      var c0 = baseLetters[0] && norm(baseLetters[0].c);
+      if (baseLetters.length > 2 && c0 && PROCL[c0]) {
+        var rest = baseLetters.slice(1);
+        return searchFrom(pre.concat(c0), off + 1, rest);
+      }
+      return null;
+    }
+    function tryHit(nn, baseLetters, pre, off, lamAl) {
+      var hits = lookupBase(nn);
+      var sufInfo = null;
+      if (!hits.length) {
+        for (var q = 0; q < PRON_SUF.length && !hits.length; q++) {
+          var sf = PRON_SUF[q];
+          if (nn.length > sf.length + 1 && nn.slice(-sf.length) === sf) {
+            var rem = nn.slice(0, -sf.length);
+            var tries = [rem, rem.replace(/ت$/, "ه"), rem + "ن"];
+            for (var tq = 0; tq < tries.length && !hits.length; tq++) {
+              var h2 = lookupBase(tries[tq]);
+              h2 = h2.filter(function (x) { return !(x.kind === "N" && x.h.k === "dual"); });
+              if (h2.length) { hits = h2; sufInfo = sf; }
+            }
+          }
+        }
+      }
+      if (!hits.length) return null;
+      // الأولوية: حرف/فعل مطابق للتشكيل ثم اسم
+      if (pre.indexOf("س") >= 0) hits = hits.filter(function (x) { return x.kind === "V" && x.h.t === "pres"; });
+      else if (pre.some(function (q) { return q === "ب" || q === "ك"; })) hits = hits.filter(function (x) { return x.kind === "N"; });
+      else if (pre.indexOf("ل") >= 0) hits = hits.filter(function (x) { return x.kind === "N" || (x.kind === "V" && x.h.t !== "past"); });
+      if (!hits.length) return null;
+      var hasSh = baseLetters.some(function (x) { return /\u0651/.test(x.m); });
+      hits = hits.filter(function (x) { return !(x.kind === "P" && x.h.cls === "INNA" && !hasSh); });
+      if (!hits.length) return null;
+      var pick = choose(hits, baseLetters, pre, sufInfo);
+      var sufLen = sufInfo ? sufInfo.length : 0;
+      var coreL = baseLetters.slice(0, baseLetters.length - sufLen);
+      var res = { pre: pre, kind: pick.kind, h: pick.h, def: !!pick.def, suffix: sufInfo, L: letters(w), coreL: coreL, lamAl: !!lamAl, dualEnd: pick.dualEnd };
+      return res;
+    }
+    var r = searchFrom([], 0, L);
+    return r;
+  }
+
+  function choose(hits, baseLetters, pre, suf) {
+    // تفضيل الفعل إذا طابق التشكيل (الماضي: الأول مفتوح/مضموم ... ) وإلا الاسم
+    var diac = baseLetters.some(function (x) { return x.m; });
+    function score(h) {
+      var sc = 0;
+      if (h.kind === "P") sc += diac ? (matchDiac(h.h.w, baseLetters, suf) ? 3 : -1) : 3;
+      if (h.kind === "V") {
+        if (!diac) sc += 1;
+        else {
+          var r1 = ratioFull(h.h.w, baseLetters, suf), r2 = 0, v = h.h.v;
+          if (v.pp) { var pw = h.h.t === "past" ? v.pp.past : h.h.t === "pres" ? v.pp.pres : null; if (pw) r2 = ratioFull(pw, baseLetters, suf); }
+          sc += 4 * Math.max(r1, r2);
+        }
+      }
+      if (h.kind === "N") sc += diac ? (matchDiacN(h, baseLetters, suf) ? 2 : 1) : 2;
+      if (pre.length && h.kind === "V" && h.h.t === "past") sc -= 0;
+      return sc;
+    }
+    var best = hits[0], bs = -1;
+    hits.forEach(function (h) { var sc = score(h); if (sc > bs) { bs = sc; best = h; } });
+    // تفضيل صورة الحرف المطابقة للتشكيل (إِنَّ/أَنَّ/إِنْ/أَنْ)
+    return best;
+  }
+  function matchDiac(w, L, suf) {
+    var A = letters(w);
+    var n = Math.min(A.length, L.length - (suf ? suf.length : 0));
+    var ok = 0, tot = 0;
+    for (var k = 0; k < n - 1; k++) { // نتجاهل الحرف الأخير
+      if (L[k].m) { tot++; if (strip(A[k].m) === "" ? false : A[k].m.replace(/[ّ]/g, "") === L[k].m.replace(/[ّ]/g, "")) ok++; }
+    }
+    return tot === 0 ? true : ok / tot >= 0.6;
+  }
+  function ratioFull(w, L, suf) {
+    var A = letters(w), n = L.length - (suf ? suf.length : 0), ok = 0, tot = 0;
+    for (var k = 0; k < n; k++) {
+      var m = L[k].m.replace(/[\u0651]/g, "");
+      if (m) { tot++; if (A[k] && A[k].m.replace(/[\u0651]/g, "") === m) ok++; }
+    }
+    return tot === 0 ? 0.5 : ok / tot;
+  }
+  function matchDiacN(h, L, suf) { return matchDiac(h.h.e ? h.h.e.w : "", L, suf); }
+
+  // تخمين كلمة غير موجودة في المعجم
+  function guess(out, surf) {
+    var L = letters(surf), n = norm(surf);
+    out.unknown = true; out.L = L; out.coreL = L; out.pre = [];
+    var pres = /^[يتنأ]/.test(n) && L[0] && /َ/.test(L[0].m) && L[1] && /ْ/.test(L[1].m) && n.length >= 4;
+    if (pres) { out.kind = "V"; out.h = { v: { w: surf, root: n.slice(1, 4).split(""), f: {}, form: "I", pv: "a", prv: "u", guessed: true, conj: { type: "sound" } }, t: "pres", p: 0, w: surf }; return out; }
+    if (n.indexOf("ال") === 0 && n.length > 3) { out.kind = "N"; out.def = true; out.h = { e: { w: surf, root: [], wazn: "", pl: "", g: "م", f: {}, guessed: true }, k: "sing" }; return out; }
+    out.kind = "N"; out.h = { e: { w: surf, root: [], wazn: "", pl: "", g: "م", f: {}, guessed: true }, k: "sing" };
+    if (/(ون|ين)$/.test(n)) out.h.k = "jms"; else if (/ان$/.test(n) && n.length > 4) out.h.k = "dual"; else if (/ات$/.test(n)) out.h.k = "jfs";
+    return out;
+  }
+
+  // ---------- خصائص الكلمة ----------
+  function T_cls(t) {
+    if (t.kind === "P") { return t.h.cls; }
+    if (t.kind === "V") return t.h.v.f.k ? "KANA" : "V";
+    return "N";
+  }
+  function surfaceCase(t) {
+    // الحالة كما يدل عليها ضبط آخر الكلمة؛ null إن لم يضبط
+    var L = t.coreL, f = fin(L);
+    if (t.kind !== "N") return null;
+    var k = t.h.k, e = t.h.e;
+    var n = norm(L.map(function (x) { return x.c; }).join(""));
+    if (k === "dual") return /ان$/.test(n) ? "r" : "nj";
+    if (k === "jms") return /ون$/.test(n) ? "r" : "nj";
+    if (k === "f5") return { "و": "r", "ا": "n", "ي": "j" }[t.h.ending];
+    if (k === "jfs") { return f === "u" || f === "td" ? "r" : f === "i" || f === "tk" ? "nj" : f === "a" || f === "tf" ? "n" : null; }
+    if (e.f.mq) return null;
+    if (e.f.mg || /[يى]$/.test(n) && f === "") return null;
+    if (f === "u" || f === "td") return "r";
+    if (f === "a" || f === "tf") { return e.f.mn && t.h.k !== "jfs" ? "nj" : "n"; }
+    if (f === "i" || f === "tk") return "j";
+    return null;
+  }
+  function isDef(t) {
+    if (t.kind !== "N") return t.kind === "P";
+    var e = t.h.e;
+    if (t.def || e.f.a || t.suffix) return true;
+    if (t.mudaf) return true;
+    return false;
+  }
+  function hasTanween(t) { var f = fin(t.coreL); return f === "tf" || f === "td" || f === "tk" || !!t.tanAlif; }
+
+  // ---------- النواتج ----------
+  var CASE = { r: "مرفوع", n: "منصوب", j: "مجرور", z: "مجزوم" };
+  var CASEWORD = { r: "رفعه", n: "نصبه", j: "جره", z: "جزمه" };
+  function nounSign(t, c) {
+    var k = t.h.k, e = t.h.e, n = norm(t.coreL.map(function (x) { return x.c; }).join(""));
+    var lastCh = n.slice(-1);
+    if (k === "dual") return { r: "الألف لأنه مثنى", n: "الياء لأنه مثنى", j: "الياء لأنه مثنى" }[c];
+    if (k === "jms") return { r: "الواو لأنه جمع مذكر سالم", n: "الياء لأنه جمع مذكر سالم", j: "الياء لأنه جمع مذكر سالم" }[c];
+    if (k === "f5") return { r: "الواو لأنه من الأسماء الخمسة", n: "الألف لأنه من الأسماء الخمسة", j: "الياء لأنه من الأسماء الخمسة" }[c];
+    if (k === "jfs") return { r: "الضمة الظاهرة على آخره", n: "الكسرة نيابة عن الفتحة لأنه جمع مؤنث سالم", j: "الكسرة الظاهرة على آخره" }[c];
+    if (e.f.mq || (!e.f.mg && /[ىا]$/.test(norm(e.w)) && /[ىا]$/.test(lastCh) && e.f.mq)) {
+      return c === "n" ? "الفتحة المقدرة على الألف منع من ظهورها التعذر" : { r: "الضمة", j: "الكسرة" }[c] + " المقدرة على الألف منع من ظهورها التعذر";
+    }
+    if (e.f.mg || /[يى]$/.test(n) && !e.guessed && /ي$/.test(norm(e.w)) && !t.def && e.f.mg) {
+      return c === "n" ? "الفتحة الظاهرة على آخره" : { r: "الضمة", j: "الكسرة" }[c] + " المقدرة على الياء منع من ظهورها الثقل";
+    }
+    if (e.f.mn && !(t.def && !t.mudaf && false)) {
+      var mnOk = !t.def && !t.mudaf;
+      if (c === "j" && mnOk) return "الفتحة نيابة عن الكسرة لأنه ممنوع من الصرف (" + (e.f.mn === true ? "" : e.f.mn) + ")";
+    }
+    if (isPluralMn(t) && c === "j" && !t.def && !t.mudaf) return "الفتحة نيابة عن الكسرة لأنه ممنوع من الصرف (صيغة منتهى الجموع)";
+    return { r: "الضمة الظاهرة على آخره", n: "الفتحة الظاهرة على آخره", j: "الكسرة الظاهرة على آخره" }[c];
+  }
+  function isPluralMn(t) { return t.h.k === "broken" && LEX.mn_plurals[norm(t.h.e.pl)] === 1; }
+
+  function pronounPhrase(sf, where) {
+    return "، و" + (PRON_NAME[sf] || sf) + (sf === "نا" ? "" : "") + " ضمير متصل مبني على " + PRON_MABNI[sf] + " في محل " + where;
+  }
+
+  function nounDesc(t, rec) {
+    var c = rec.case, sign = nounSign(t, c);
+    var pre = "";
+    t.pre.forEach(function (p) {
+      if (p === "و") pre += "الواو: حرف " + (rec.waw || "عطف") + " لا محل له من الإعراب. ";
+      else if (p === "ف") pre += "الفاء: حرف " + (rec.faa || "عطف") + " لا محل له من الإعراب. ";
+      else if (p === "ب") pre += "الباء: حرف جر مبني على الكسر لا محل له من الإعراب. ";
+      else if (p === "ل") pre += "اللام: حرف جر مبني على الكسر لا محل له من الإعراب. ";
+      else if (p === "ك") pre += "الكاف: حرف جر مبني على الفتح لا محل له من الإعراب. ";
+    });
+    var role = rec.role;
+    var txt = role + (rec.on ? " " + rec.on : "") + " " + CASE[c] + (rec.byJar ? " " + rec.byJar : "") + " وعلامة " + CASEWORD[c] + " " + sign;
+    if (rec.mudaf || t.mudaf) txt += "، وهو مضاف";
+    if (t.suffix) {
+      txt += pronounPhrase(t.suffix, "جر مضاف إليه");
+    }
+    var warn = rec.warn ? " [" + rec.warn + "]" : "";
+    return pre + (rec.prefixText || "") + txt + warn;
+  }
+
+  // ---------- الأفعال ----------
+  function verbDesc(t, rec) {
+    var h = t.h, v = h.v, p = h.p, tense = h.t, out = "", sign = "", ty = v.conj && v.conj.type;
+    var passive = rec.passive;
+    var pre = "";
+    t.pre.forEach(function (x) {
+      if (x === "و") pre += "الواو: حرف " + (rec.waw || "عطف") + " لا محل له من الإعراب. ";
+      else if (x === "ف") pre += "الفاء: حرف " + (rec.faa || "عطف") + " لا محل له من الإعراب. ";
+      else if (x === "س") pre += "السين: حرف استقبال لا محل له من الإعراب. ";
+      else if (x === "ل") pre += "اللام: " + (rec.lam || "لام الأمر") + " لا محل لها من الإعراب. ";
+      else if (x === "ب") pre += "الباء: حرف جر. ";
+    });
+    var subj = "";
+    var hid = { 0: "ضمير مستتر جوازًا تقديره هو", 3: "ضمير مستتر جوازًا تقديره هي", 6: "ضمير مستتر وجوبًا تقديره أنتَ", 12: "ضمير مستتر وجوبًا تقديره أنا", 13: "ضمير مستتر وجوبًا تقديره نحن" };
+    var lastCh = norm(t.coreL.map(function (x) { return x.c; }).join("")).slice(-1);
+    function subjPhrase(where) {
+      var sw = passive ? "نائب فاعل" : "فاعل";
+      if (rec.subjExplicit) return "";
+      var m = {
+        past: { 1: "والألف ضمير متصل مبني على السكون في محل رفع " + sw, 4: "والألف ضمير متصل مبني على السكون في محل رفع " + sw, 2: "والواو ضمير متصل مبني على السكون في محل رفع " + sw + "، والألف فارقة",
+          5: "ونون النسوة ضمير متصل مبني على الفتح في محل رفع " + sw, 6: "والتاء ضمير متصل مبني على الفتح في محل رفع " + sw, 7: "والتاء ضمير متصل في محل رفع " + sw + "، والميم والألف حرفان للتثنية",
+          8: "والتاء ضمير متصل في محل رفع " + sw + "، والميم علامة جمع الذكور", 9: "والتاء ضمير متصل مبني على الكسر في محل رفع " + sw, 10: "والتاء ضمير متصل في محل رفع " + sw,
+          11: "والتاء ضمير متصل في محل رفع " + sw + "، والنون المشددة علامة جمع الإناث", 12: "والتاء ضمير متصل مبني على الضم في محل رفع " + sw, 13: "ونا ضمير متصل مبني على السكون في محل رفع " + sw },
+        pres: { 1: "والألف ضمير متصل في محل رفع " + sw, 4: "والألف ضمير متصل في محل رفع " + sw, 7: "والألف ضمير متصل في محل رفع " + sw, 10: "والألف ضمير متصل في محل رفع " + sw,
+          2: "والواو ضمير متصل في محل رفع " + sw, 8: "والواو ضمير متصل في محل رفع " + sw, 9: "والياء ضمير متصل في محل رفع " + sw, 5: "ونون النسوة ضمير متصل مبني على الفتح في محل رفع " + sw, 11: "ونون النسوة ضمير متصل مبني على الفتح في محل رفع " + sw },
+        imp: { 7: "والألف ضمير متصل في محل رفع فاعل", 8: "والواو ضمير متصل في محل رفع فاعل", 9: "والياء ضمير متصل في محل رفع فاعل", 11: "ونون النسوة ضمير متصل في محل رفع فاعل" }
+      };
+      var r = m[tense] && m[tense][p];
+      if (r) return "، " + r;
+      var hd = hid[p];
+      if (hd && !rec.subjExplicit) return "، و" + (passive ? "نائب الفاعل " : "الفاعل ") + hd;
+      return "";
+    }
+    if (tense === "past") {
+      var mabni;
+      if (p === 2) mabni = "الضم لاتصاله بواو الجماعة";
+      else if (p >= 5) mabni = "السكون لاتصاله بضمير رفع متحرك";
+      else if ((lastCh === "ى" || lastCh === "ي" || lastCh === "ا") && ty === "naqis" && (p === 0)) mabni = "الفتح المقدر على الألف منع من ظهوره التعذر";
+      else mabni = "الفتح";
+      out = "فعل ماضٍ" + (passive ? " مبني للمجهول" : "") + " مبني على " + mabni;
+      if (p === 3 || p === 4) out += "، والتاء تاء التأنيث الساكنة حرف لا محل له من الإعراب";
+      if (v.f.k) out = "فعل ماضٍ ناقص" + " مبني على " + mabni;
+      out += subjPhrase();
+    } else if (tense === "imp") {
+      var kind = p === 7 || p === 8 || p === 9 ? "حذف النون لأنه من الأفعال الخمسة" : p === 11 ? "السكون لاتصاله بنون النسوة" : (ty === "naqis" ? "حذف حرف العلة" : ty === "ajwaf" ? "السكون (بعد حذف حرف العلة لالتقاء الساكنين)" : "السكون");
+      out = "فعل أمر مبني على " + kind + subjPhrase();
+    } else {
+      var mood = rec.mood || "r";
+      var khamsa = !!AR.KHAMSA[p];
+      var nsw = (p === 5 || p === 11);
+      var last = lastCh;
+      if (nsw) { out = "فعل مضارع" + (passive ? " مبني للمجهول" : "") + " مبني على السكون لاتصاله بنون النسوة في محل " + (mood === "r" ? "رفع" : mood === "n" ? "نصب" : "جزم"); }
+      else {
+        var phr;
+        if (khamsa) phr = mood === "r" ? "ثبوت النون لأنه من الأفعال الخمسة" : "حذف النون لأنه من الأفعال الخمسة";
+        else if (ty === "naqis" && !(v.conj && v.conj.form !== "I" && false)) {
+          var isAlif = /[ىا]$/.test(last) && /ى/.test(t.coreL.map(function (x) { return x.c; }).join(""));
+          if (mood === "r") phr = isAlif ? "الضمة المقدرة على الألف منع من ظهورها التعذر" : "الضمة المقدرة على " + (last === "و" ? "الواو" : "الياء") + " منع من ظهورها الثقل";
+          else if (mood === "n") phr = isAlif ? "الفتحة المقدرة على الألف منع من ظهورها التعذر" : "الفتحة الظاهرة على آخره";
+          else phr = "حذف حرف العلة";
+        } else phr = mood === "r" ? "الضمة الظاهرة على آخره" : mood === "n" ? "الفتحة الظاهرة على آخره" : (h.jz && ty === "ajwaf" ? "السكون الظاهر على آخره بعد حذف حرف العلة لالتقاء الساكنين" : "السكون");
+        out = "فعل مضارع" + (passive ? " مبني للمجهول" : "") + " " + CASE[mood] + (rec.mq ? " " + rec.mq : "") + " وعلامة " + CASEWORD[mood] + " " + phr;
+      }
+      out += subjPhrase();
+    }
+    if (t.suffix) out += pronounPhrase(t.suffix, "نصب مفعول به" + (rec.obj2 ? " ثان" : ""));
+    return pre + (rec.prefixText || "") + out + (rec.note ? " [" + rec.note + "]" : "");
+  }
+
+  // ---------- المحلل الرئيس ----------
+  function tokenize(text) {
+    return text.replace(/[ۖ-ۭ]/g, "").split(/[\s‏‎]+/).map(function (x) { return x.replace(/^[،؟!؛,.?:"'«»()\[\]﴿﴾]+|[،؟!؛,.?:"'«»()\[\]﴿﴾]+$/g, ""); }).filter(Boolean);
+  }
+
+  function analyze(text, opts) {
+    opts = opts || {};
+    var words = tokenize(text);
+    var T = words.map(function (w, k) { return analyzeToken(w, k); });
+    T.forEach(function (t) { t.cls = T_cls(t); t.sc = null; if (t.kind === "N") t.sc = surfaceCase(t); });
+    var tashkeel = T.some(function (t) { return t.coreL && t.coreL.some(function (x) { return x.m; }); });
+
+    // ضبط خاص: إنّ/أنّ/إنْ/أنْ، لا، ما، من ...
+    T.forEach(function (t, k) {
+      if (t.kind !== "P") return;
+      var w = norm(t.surface.replace(/[،؟!؛]/g, ""));
+      var L = t.L || [];
+      var hasShadda = L.some(function (x) { return /ّ/.test(x.m); });
+      var first = L[0] ? L[0].m : "";
+      if (w === "ان") {
+        var nx = T[k + 1];
+        if (hasShadda) { t.h = (PF["ان"] || []).filter(function (e) { return e.cls === "INNA"; })[0] || t.h; t.cls = "INNA"; }
+        else if (/ِ/.test(first)) { t.h = { w: "إِنْ", cls: "COND", label: "حرف شرط جازم" }; t.cls = "COND"; }
+        else if (nx && nx.kind === "V" || !first) { t.h = { w: "أَنْ", cls: "NASB", label: "حرف مصدري ونصب" }; t.cls = "NASB"; if (nx && nx.kind !== "V") { t.h = { w: "إِنَّ", cls: "INNA", label: "حرف توكيد ونصب" }; t.cls = "INNA"; } }
+        else { t.h = { w: "أَنْ", cls: "NASB", label: "حرف مصدري ونصب" }; t.cls = "NASB"; }
+      }
+      if (w === "من" && !/ِ/.test(first) && L.length) { t.h = { w: "مَنْ", cls: "INTERZ", label: "اسم استفهام أو شرط أو موصول" }; t.cls = "INTERZ"; }
+    });
+
+    var recs = {}; // idx -> rec
+    var jumal = [], notes = [];
+    function R(t, rec) { recs[t.idx] = rec; return rec; }
+    function sc(t) { return t && t.kind === "N" ? t.sc : null; }
+    function caseMatches(t, c) { var x = sc(t); return !x || x === c || (x === "nj" && (c === "n" || c === "j")); }
+
+    // ----- مجموعة الاسم -----
+    function nounHeads(t) { return t && (t.cls === "N" || t.cls === "PRON" || t.cls === "DEM" || t.cls === "REL" || t.cls === "ZRF" || t.cls === "ZRFB" || t.cls === "ZRFQ" || t.cls === "EXCN"); }
+    function npEnd(j) { return j; }
+    function np(j, role, c, o) {
+      o = o || {};
+      var head = T[j];
+      var rec = R(head, { role: role, case: c, tok: head, on: o.on, byJar: o.byJar, waw: o.waw, faa: o.faa, group: o.group });
+      if (o.extra) for (var q in o.extra) rec[q] = o.extra[q];
+      var last = head, lastRec = rec, k = j + 1, lastCase = c;
+      while (k < T.length) {
+        var t = T[k];
+        if (!t) break;
+        // مضاف إليه
+        if (t.cls === "N" && !t.pre.some(function (p) { return p === "ب" || p === "ل" || p === "ك"; }) && (t.sc === "j" || t.sc === "nj") && canBeMudaf(last)) {
+          // ظاهر النعت بعد معرفة (رب العالمين)
+          last.mudaf = true;
+          lastRec.mudaf = true;
+          var r2 = R(t, { role: "مضاف إليه", case: "j", tok: t, group: o.group });
+          last = t; lastRec = r2; lastCase = "j"; k++; continue;
+        }
+        if (t.cls === "N" && t.sc === "j" && last.kind === "N" && isDef(last) && !t.def && !hasTanween(t) && T[k + 1] && T[k + 1].cls === "N" && (T[k + 1].sc === "j" || T[k + 1].sc === "nj") && (c === "j")) {
+          // نعت مضاف: رَبِّ الْعَالَمِينَ
+          t.mudaf = true; var rn = R(t, { role: "نعت", on: "لـ«" + dispName(head) + "»", case: c, tok: t, mudaf: true, group: o.group });
+          var r3 = R(T[k + 1], { role: "مضاف إليه", case: "j", tok: T[k + 1], group: o.group });
+          last = T[k + 1]; lastRec = r3; k += 2; continue;
+        }
+        // نعت
+        if (t.cls === "N" && !t.pre.length && t.def === isDef(head) && caseMatches(t, lastCase === "n" ? "n" : lastCase) && sameCase(t, c) && (t.h.e.f.ad || t.h.e.f.mu) && natOK(k, o)) {
+          R(t, { role: "نعت", on: "لـ«" + dispName(head) + "»", case: c, tok: t, group: o.group });
+          last = t; k++; continue;
+        }
+        // توكيد
+        if (t.cls === "N" && t.h.e.f.tk && sameCase(t, c)) { R(t, { role: "توكيد معنوي", case: c, tok: t, group: o.group }); last = t; k++; continue; }
+        // عطف
+        if (t.cls === "CONJ" && T[k + 1] && nounHeads(T[k + 1]) && T[k + 1].kind !== "P" && sameCase(T[k + 1], c) && !(T[k + 1].kind === "V")) {
+          R(t, { particle: "حرف عطف", tok: t, label: "حرف عطف" });
+          var tg = T[k + 1];
+          R(tg, { role: "معطوف", on: "على " + head.surface, case: c, tok: tg, group: o.group });
+          last = tg; k += 2; continue;
+        }
+        break;
+      }
+      return k;
+    }
+    function sameCase(t, c) { var x = sc(t); if (!x) return true; if (x === "nj") return c === "n" || c === "j"; return x === c; }
+    function canBeMudaf(t) {
+      if (t.cls !== "N" && t.cls !== "ZRF" && t.cls !== "EXCN") return false;
+      if (t.cls === "ZRF" || t.cls === "EXCN") return true;
+      if (t.def && !t.suffix && t.h.e && !t.h.e.f.a && false) return false;
+      if (t.def) return false; // المعرف بأل لا يضاف إلا استثناء
+      if (hasTanween(t)) return false;
+      if (t.suffix) return false;
+      if (t.h.k === "dual" || t.h.k === "jms") return true;
+      return true;
+    }
+    function natOK(k, o) { return o.noNat ? false : true; }
+
+    // ----- جملة -----
+    function negPrev(k) { for (var q = k - 1; q >= 0; q--) if (T[q].cls === "LA" || T[q].cls === "MA" || (T[q].cls === "JAZM")) return true; return false; }
+    function pp(j, group) { // جار ومجرور
+      var t = T[j];
+      if (t.cls === "JAR" || t.cls === "JARN") {
+        R(t, { particle: t.h.label + (t.suffix ? "" : ""), tok: t, label: t.h.label + " مبني على " + jarMabni(t) + " لا محل له من الإعراب", group: group });
+        if (t.suffix) { recs[t.idx].pron = { suf: t.suffix, where: "جر بحرف الجر" }; return j + 1; }
+        var n = T[j + 1];
+        if (n && nounHeads(n)) return np(j + 1, "اسم", "j", { byJar: "بـ«" + strip(t.surface) + "»", group: group });
+        return j + 1;
+      }
+      if (t.kind === "N" && t.pre.some(function (p) { return p === "ب" || p === "ل" || p === "ك"; })) {
+        var after = np(j, "اسم", "j", { byJar: "بحرف الجر (" + PROCL[t.pre[t.pre.length - 1]] + ")", group: group });
+        return after;
+      }
+      return j;
+    }
+    function jarMabni(t) { var w = norm(t.surface); return { "من": "السكون", "الي": "السكون", "عن": "السكون", "علي": "السكون", "في": "السكون", "مذ": "السكون", "منذ": "الضم", "حتي": "السكون", "رب": "الفتح" }[w] || "السكون"; }
+
+    function isJarStart(t) { return t && (t.cls === "JAR" || t.cls === "JARN" || (t.kind === "N" && t.pre.some(function (p) { return p === "ب" || p === "ل" || p === "ك"; }))); }
+    function isNP(t) { return nounHeads(t) && t.kind !== "V"; }
+
+    function khabar(j, role, c, on, group) {
+      var t = T[j];
+      if (!t) return j;
+      if (isJarStart(t)) {
+        var e = pp(j, group);
+        recs[T[j].idx].khabarOf = true;
+        markGroup(j, e, "شبه جملة جار ومجرور في محل " + (c === "r" ? "رفع" : "نصب") + " " + role + " " + (on || ""), group);
+        return e;
+      }
+      if (t.cls === "ZRF" || t.cls === "ZRFB" || t.cls === "ZRFQ") {
+        var e2 = np(j, "ظرف " + (t.h.label.indexOf("زمان") > -1 ? "زمان" : "مكان"), "n", { group: group, extra: { zrf: true, zrfOf: role + " " + (on || "") } });
+        return e2;
+      }
+      if (t.cls === "V" || t.cls === "KANA") {
+        var e3 = verbClause(j, group);
+        markGroup(j, e3, "جملة فعلية في محل " + (c === "r" ? "رفع" : "نصب") + " " + role + " " + (on || ""), group);
+        return e3;
+      }
+      if (isNP(t)) {
+        var e4 = np(j, role, c, { on: on, group: group });
+        return e4;
+      }
+      return j;
+    }
+    function markGroup(a1, b1, text, group) { jumal.push({ from: a1, to: b1 - 1, text: text }); }
+
+    function subject(j, passive, group) { // يعيد {next, explicit}
+      var t = T[j];
+      if (t && isNP(t) && t.cls !== "ZRF" && t.cls !== "DEM" || t && t.cls === "PRON" && t.h.extra.indexOf("rf") >= 0) {
+        if (caseMatches(t, "r") && !(t.sc === "n") && !(t.sc === "j")) {
+          var nx = np(j, passive ? "نائب فاعل" : "فاعل", "r", { group: group });
+          return { next: nx, explicit: true };
+        }
+      }
+      return { next: j, explicit: false };
+    }
+
+    function verbClause(j, group, ctx) {
+      ctx = ctx || {};
+      var v = T[j];
+      var passive = detectPassive(v);
+      var rec = R(v, { verb: true, tok: v, passive: passive, mood: ctx.mood || "r", group: group });
+      if (ctx.lam) rec.lam = ctx.lam;
+      var k = j + 1;
+      var tense = v.h.t;
+      var hasAttached = tense === "past" ? v.h.p >= 1 && v.h.p !== 3 : tense === "pres" ? [1, 2, 4, 5, 7, 8, 9, 10, 11].indexOf(v.h.p) >= 0 : tense === "imp";
+      // الفاعل الظاهر
+      var s1 = { next: k, explicit: false };
+      var kana0 = v.cls === "KANA";
+      if (kana0 && hasAttached) rec.kanaName = true;
+      if (!kana0 && (!hasAttached)) {
+        // في الماضي الغائب والمضارع المفرد
+        s1 = subject(k, passive, group);
+        if (s1.explicit) { rec.subjExplicit = true; k = s1.next; }
+      }
+      var verbObj = 0, objNeeded = (v.h.v.f.t && !passive) ? (v.h.v.f.d || v.h.v.f.z ? 2 : 1) : 0;
+      if (passive && v.h.v.f.d) objNeeded = 1;
+      var kana = v.cls === "KANA";
+      // ما بعد الفاعل
+      var guard = 0;
+      while (k < T.length && guard++ < 30) {
+        var t = T[k];
+        if (!t) break;
+        if (isJarStart(t)) { k = pp(k, group); continue; }
+        if (t.cls === "EXC") {
+          R(t, { particle: "أداة استثناء", tok: t, label: "أداة استثناء وحصر مبنية على السكون لا محل لها من الإعراب" });
+          var m = T[k + 1];
+          if (m && isNP(m)) {
+            var neg = negPrev(j) || rec.neg;
+            if (sc(m) === "r" || (neg && sc(m) !== "n")) k = np(k + 1, "بدل من الفاعل", "r", { group: group });
+            else k = np(k + 1, "مستثنى بإلا", "n", { group: group });
+          } else k++;
+          continue;
+        }
+        if (t.cls === "ZRF" || t.cls === "ZRFB") { k = np(k, "ظرف " + (t.h.label.indexOf("زمان") > -1 ? "زمان" : "مكان"), "n", { group: group, extra: { zrfV: true } }); continue; }
+        if (isNP(t) && t.cls === "N" && !t.pre.some(function (p) { return p === "ب" || p === "ل" || p === "ك"; })) {
+          var x = sc(t);
+          if (x === "r" && !s1.explicit && !hasAttached && !kana) { var s2 = subject(k, passive, group); if (s2.explicit) { rec.subjExplicit = true; s1 = s2; k = s2.next; continue; } }
+          if (kana) {
+            // اسم كان وخبرها
+            if (!rec.kanaName && (x === "r" || !x)) { rec.kanaName = true; k = np(k, "اسم " + strip(v.surface), "r", { group: group }); rec.subjExplicit = true; continue; }
+            k = np(k, "خبر " + strip(v.surface), "n", { group: group }); continue;
+          }
+          if (x === "r" && (rec.subjExplicit || hasAttached)) break;
+          var role;
+          var e = t.h.e;
+          var vRoot = v.h.v.root.join("");
+          var masdarSame = e.f.ms && e.root.join("") === vRoot;
+          if (e.f.zr && !objNeeded) role = "ظرف زمان";
+          else if (masdarSame && (verbObj >= objNeeded)) role = "مفعول مطلق";
+          else if (e.f.ms && hasTanween(t) && verbObj >= objNeeded && !masdarSame) role = "مفعول لأجله";
+          else if (verbObj >= objNeeded && (e.f.ad || e.f.mu) && hasTanween(t)) role = "حال";
+          else if (verbObj >= objNeeded && objNeeded > 0 && verbObj === 1 && v.h.v.f.z) role = "مفعول به ثان";
+          else if (verbObj >= objNeeded && e.f.zr) role = "ظرف زمان";
+          else if (verbObj >= objNeeded && verbObj > 0 && hasTanween(t)) role = "حال";
+          else if (verbObj >= objNeeded && objNeeded === 0 && hasTanween(t) && (e.f.ad || e.f.mu)) role = "حال";
+          else role = verbObj === 0 ? "مفعول به" : (objNeeded > 1 && verbObj === 1 ? "مفعول به ثان" : "مفعول به");
+          if (role === "مفعول به" || role === "مفعول به ثان") {
+            if (objNeeded === 0) { role = "مفعول به"; }
+            if (verbObj === 0 && objNeeded === 2 && role === "مفعول به") role = "مفعول به أول";
+            verbObj++;
+          }
+          k = np(k, role, "n", { group: group });
+          continue;
+        }
+        if (t.cls === "PRON" && t.h.extra.indexOf("nb") >= 0) { R(t, { pronounNb: true, tok: t, role: "مفعول به", case: "n", group: group }); k++; verbObj++; continue; }
+        break;
+      }
+      if (rec.kanaName === undefined) rec.kanaName = false;
+      return k;
+    }
+    function detectPassive(v) {
+      var L = v.coreL;
+      if (!L || !L.length) return false;
+      var t = v.h.t, form = v.h.v.form;
+      if (v.h.v.f.k) return false;
+      if (t === "past") return /ُ/.test(L[0].m) && L[0].c !== "ا" && !(v.h.p === 12 && false);
+      if (t === "pres") {
+        if (!/ُ/.test(L[0].m)) return false;
+        if (form === "I") return true;
+        var pen = L[L.length - 2]; return pen && /َ/.test(pen.m);
+      }
+      return false;
+    }
+
+    function clause(j, group) {
+      var t = T[j];
+      if (!t) return j;
+      var guard = 0;
+      // أدوات صدر الجملة
+      while (T[j] && guard++ < 6) {
+        t = T[j];
+        if (t.cls === "CONJ") {
+          R(t, { particle: j === 0 ? "حرف استئناف" : "حرف عطف", tok: t, label: (j === 0 ? "حرف استئناف" : "حرف عطف") + " مبني على " + (norm(t.surface) === "و" || norm(t.surface) === "ف" ? "الفتح" : "السكون") + " لا محل له من الإعراب" });
+          j++; continue;
+        }
+        if (t.cls === "QAD") { R(t, { particle: t.h.label, tok: t, label: t.h.label + " لا محل له من الإعراب" }); j++; continue; }
+        if (t.cls === "ALA" || t.cls === "HA") { R(t, { particle: t.h.label, tok: t, label: t.h.label + " لا محل له من الإعراب" }); j++; continue; }
+        if (t.cls === "INTER") { R(t, { particle: t.h.label, tok: t, label: t.h.label + " مبني على السكون لا محل له من الإعراب" }); j++; continue; }
+        break;
+      }
+      t = T[j];
+      if (!t) return j;
+      // نداء
+      if (t.cls === "NIDA") {
+        R(t, { particle: "حرف نداء", tok: t, label: "حرف نداء مبني على السكون لا محل له من الإعراب" });
+        var m = T[j + 1];
+        if (m && m.cls === "AYYUHA") { R(m, { role: "منادى مفرد", ayyuha: true, tok: m }); j += 2; if (T[j] && T[j].cls === "N") { R(T[j], { role: "بدل من أيّ", ayyuhaSub: true, case: "r", tok: T[j] }); j++; } return j; }
+        if (m && isNP(m)) { return np(j + 1, "منادى", sc(m) === "n" ? "n" : "r", { extra: { nida: true } }); }
+        return j + 1;
+      }
+      // إن وأخواتها
+      if (t.cls === "INNA") {
+        var nm = norm(t.surface);
+        R(t, { particle: t.h.label, tok: t, label: t.h.label + " مبني على الفتح لا محل له من الإعراب", inna: true });
+        var k = j + 1;
+        if (t.suffix) { recs[t.idx].pron = { suf: t.suffix, where: "نصب اسم " + t.h.w.replace(/َ|ْ/g, "") }; var kk = khabar(k, "خبر " + t.h.w, "r", "", null); return kk; }
+        if (isJarStart(T[k]) || (T[k] && (T[k].cls === "ZRF"))) {
+          var e1 = khabar(k, "خبر " + strip(t.h.w) + " مقدم", "r", "", null);
+          if (T[e1] && isNP(T[e1])) return np(e1, "اسم " + strip(t.h.w) + " مؤخر", "n", {});
+          return e1;
+        }
+        if (T[k] && isNP(T[k])) {
+          var e2 = np(k, "اسم " + t.h.w.replace(/[ً-ْ]/g, ""), "n", { noNat: false });
+          return khabar(e2, "خبر " + strip(t.h.w), "r", "", null);
+        }
+        return k;
+      }
+      // كان وأخواتها
+      if (t.cls === "KANA") {
+        return verbClause(j, null);
+      }
+      // أدوات تنصب أو تجزم المضارع
+      if (t.cls === "NASB" || t.cls === "JAZM" || (t.cls === "COND") || t.cls === "LA" || t.cls === "MA" || t.cls === "CONDZ" || t.cls === "COND0" || t.cls === "CONDN" || t.cls === "CONDZ2" || t.cls === "INTERZ") {
+        var nxt = T[j + 1];
+        var lab = t.h.label || "";
+        if (t.cls === "NASB") {
+          R(t, { particle: lab, tok: t, label: lab + " مبني على السكون لا محل له من الإعراب" });
+          if (nxt && nxt.cls === "V") return verbClause(j + 1, null, { mood: "n" });
+          return j + 1;
+        }
+        if (t.cls === "JAZM") {
+          R(t, { particle: lab, tok: t, label: lab + " مبني على السكون لا محل له من الإعراب" });
+          if (nxt && nxt.cls === "V") { var v = verbClause(j + 1, null, { mood: "z" }); recs[nxt.idx].neg = true; return v; }
+          return j + 1;
+        }
+        if (t.cls === "LA") {
+          if (nxt && nxt.cls === "V") {
+            var jazm = nxt.h.t === "pres" && (nxt.h.jz || fin(nxt.coreL) === "s");
+            R(t, { particle: jazm ? "حرف نهي وجزم" : "حرف نفي", tok: t, label: (jazm ? "حرف نهي وجزم" : "حرف نفي") + " مبني على السكون لا محل له من الإعراب" });
+            var v2 = verbClause(j + 1, null, { mood: jazm ? "z" : "r" }); recs[nxt.idx].neg = true; return v2;
+          }
+          if (nxt && nxt.cls === "N" && (nxt.sc === "n" || nxt.sc === "nj" || (!nxt.sc && !tashkeel))) {
+            R(t, { particle: "لا النافية للجنس", tok: t, label: "حرف نفي للجنس يعمل عمل إنّ مبني على السكون لا محل له من الإعراب" });
+            var e = np(j + 1, "اسم لا", "n", {});
+            return khabar(e, "خبر لا", "r", "", null);
+          }
+          R(t, { particle: "حرف نفي", tok: t, label: "حرف نفي مبني على السكون لا محل له من الإعراب" });
+          return j + 1;
+        }
+        if (t.cls === "MA") {
+          if (nxt && nxt.cls === "V") {
+            if (nxt.h.t === "past" && nxt.h.v.form === "IV" && T[j + 2] && T[j + 2].sc === "n") {
+              R(t, { particle: "ما التعجبية", tok: t, label: "نكرة تامة بمعنى شيء عظيم مبني على السكون في محل رفع مبتدأ" });
+              recs[nxt.idx] = { verb: true, tok: nxt, passive: false, mood: "r", ta3ajjub: true };
+              var e3 = np(j + 2, "مفعول به", "n", {});
+              return e3;
+            }
+            R(t, { particle: "حرف نفي", tok: t, label: "حرف نفي مبني على السكون لا محل له من الإعراب" });
+            var v3 = verbClause(j + 1, null, {}); recs[nxt.idx].neg = true; return v3;
+          }
+          if (nxt && nxt.kind === "N" && nxt.h.e && nxt.h.e.f.ad && /أَفْعَل/.test(nxt.h.e.wazn) && T[j + 2] && T[j + 2].kind === "N" && (T[j + 2].sc === "n" || !T[j + 2].sc)) {
+            R(t, { particle: "ما التعجبية", tok: t, label: "ما التعجبية: نكرة تامة بمعنى شيء عظيم مبنية على السكون في محل رفع مبتدأ" });
+            R(nxt, { custom: "فعل ماضٍ جامد لإنشاء التعجب مبني على الفتح، والفاعل ضمير مستتر وجوبًا تقديره هو، والجملة الفعلية في محل رفع خبر المبتدأ «ما»", customSub: "فعل ماضٍ جامد (للتعجب)", tok: nxt });
+            return np(j + 2, "مفعول به", "n", {});
+          }
+          if (nxt && (isNP(nxt))) {
+            R(t, { particle: "ما النافية", tok: t, label: "حرف نفي مبني على السكون لا محل له من الإعراب" });
+            return clauseNominal(j + 1);
+          }
+          R(t, { particle: "اسم استفهام", tok: t, label: "اسم استفهام مبني على السكون في محل رفع مبتدأ" });
+          return j + 1;
+        }
+        if (t.cls === "COND" || t.cls === "COND0" || t.cls === "CONDZ" || t.cls === "CONDN" || t.cls === "CONDZ2") {
+          R(t, { particle: lab, tok: t, label: lab + " مبني على السكون لا محل له من الإعراب" });
+          var jz = t.cls === "COND" || t.cls === "CONDN" || t.cls === "CONDZ2";
+          var k2 = j + 1;
+          if (T[k2] && (T[k2].cls === "V" || T[k2].cls === "KANA")) { k2 = verbClause(k2, null, { mood: jz ? "z" : "r" }); jumal.push({ from: j + 1, to: k2 - 1, text: "جملة فعل الشرط لا محل لها من الإعراب (جملة شرطية)" }); }
+          else if (T[k2] && isNP(T[k2])) k2 = clauseNominal(k2);
+          var jstart = k2;
+          if (T[k2]) { var k3 = clause(k2, null); jumal.push({ from: jstart, to: k3 - 1, text: "جملة جواب الشرط" + (jz ? " لا محل لها من الإعراب" : " لا محل لها من الإعراب") }); return k3; }
+          return k2;
+        }
+        if (t.cls === "INTERZ") {
+          R(t, { particle: lab, tok: t, label: lab + " مبني على السكون في محل رفع مبتدأ" });
+          var nx2 = T[j + 1];
+          if (nx2 && (nx2.cls === "V")) return verbClause(j + 1, null);
+          return j + 1;
+        }
+        R(t, { particle: t.h.label, tok: t, label: t.h.label + " لا محل له من الإعراب" });
+        return j + 1;
+      }
+      if (t.cls === "KAFFA") { R(t, { particle: "كافة ومكفوفة", tok: t, label: "أداة حصر، كافة ومكفوفة لا محل لها من الإعراب" }); return clause(j + 1, null); }
+      if (t.cls === "V") return verbClause(j, null);
+      if (isJarStart(t)) {
+        var e5 = pp(j, null); jumal.push({ from: j, to: e5 - 1, text: "شبه جملة جار ومجرور في محل رفع خبر مقدم" });
+        if (T[e5] && isNP(T[e5])) { return np(e5, "مبتدأ مؤخر", "r", {}); }
+        return e5;
+      }
+      if (isNP(t)) return clauseNominal(j);
+      R(t, { unknownRole: true, tok: t });
+      return j + 1;
+    }
+
+    function clauseNominal(j) {
+      var t = T[j];
+      if (t.cls === "ZRF") { var e0 = np(j, "ظرف", "n", {}); return e0; }
+      var role = "مبتدأ";
+      var e = np(j, role, "r", { noNat: false, group: null });
+      // رد النعت إذا لم يوجد خبر بعده
+      fixNat(j, e);
+      var k = e;
+      if (T[k] && (isNP(T[k]) || isJarStart(T[k]) || T[k].cls === "V" || T[k].cls === "ZRF")) {
+        return khabar(k, "خبر", "r", "", null);
+      }
+      if (k <= T.length - 1) { /* نهاية */ }
+      notes.push("الخبر محذوف أو غير ظاهر بعد «" + t.surface + "».");
+      return k;
+    }
+    function fixNat(j, e) {
+      // إذا ابتلع النعت ما يصلح خبرًا ولا خبر بعده نحوّله إلى خبر
+      var last = e - 1;
+      if (last > j && recs[T[last].idx] && recs[T[last].idx].role === "نعت" && !T[e]) {
+        var rc = recs[T[last].idx];
+        var hb = T[last];
+        if (!isDef(hb) || true) { rc.role = "خبر"; rc.on = ""; }
+      }
+    }
+
+    var pos = 0, safety = 0;
+    while (pos < T.length && safety++ < 60) {
+      var nx = clause(pos, null);
+      if (nx <= pos) { if (!recs[T[pos].idx]) R(T[pos], { unknownRole: true, tok: T[pos] }); nx = pos + 1; }
+      pos = nx;
+    }
+
+    // ---------- بناء النتائج ----------
+    var wordsOut = [];
+    T.forEach(function (t, k) {
+      var rec = recs[t.idx] || { unknownRole: true, tok: t };
+      var o = { i: k + 1, w: t.surface.replace(/[،؟!؛.]/g, "") };
+      var posName, sub = "", i3 = "", why = "", topic = "", rootS = "", wazn = "", sarf = "", sign = "", tables = [];
+      var cls = t.cls;
+      if (t.kind === "V") {
+        var v = t.h.v;
+        posName = "فعل";
+        i3 = verbDesc(t, rec);
+        var tenseAr = t.h.t === "past" ? "ماضٍ" : t.h.t === "pres" ? "مضارع" : "أمر";
+        sub = "فعل " + tenseAr + (rec.passive ? " مبني للمجهول" : "") + (v.f.k ? " ناقص" : "");
+        topic = v.f.k ? "كان وأخواتها" : rec.passive ? "نائب الفاعل" : (rec.mood === "z" ? "جزم المضارع" : rec.mood === "n" ? "نصب المضارع" : "الفاعل");
+        rootS = v.root.join(" ");
+        wazn = AR.FORM_NAMES[v.form] + (v.form === "I" && v.pv ? "، مضارعه " + { a: "يَفْعَلُ", i: "يَفْعِلُ", u: "يَفْعُلُ" }[v.prv] : "");
+        sarf = (v.conj && v.conj.typeAr ? "فعل ثلاثي " + (v.form === "I" ? "مجرد" : "مزيد (" + AR.FORM_MEANING[v.form] + ")") + " " + v.conj.typeAr : "") + (v.guessed ? " (تخمين)" : "") + (v.masdar ? "، مصدره: " + v.masdar : "");
+        why = "";
+        if (opts.tables && v.conj && v.conj.past && !v.guessed) {
+          var c = v.conj, rows = [];
+          for (var q = 0; q < 14; q++) rows.push([AR.LABELS[q], c.past[q], c.pres[q]]);
+          tables.push({ title: "تصريف الفعل (" + v.w + ")", cols: ["الضمير", "الماضي", "المضارع"], rows: rows });
+          var rows2 = [];
+          AR.IMP_IDX.forEach(function (ix, q2) { rows2.push([AR.LABELS[ix], c.imp[q2]]); });
+          tables.push({ title: "الأمر", cols: ["الضمير", "الأمر"], rows: rows2 });
+          if (c.extras) tables.push({ title: "المصادر والمشتقات", cols: ["الصيغة", "الكلمة"], rows: c.extras });
+        }
+      } else if (t.kind === "P" && !rec.role) {
+        posName = "حرف";
+        var h = t.h;
+        if (["PRON", "DEM", "REL", "INTERZ", "ZRF", "ZRFB", "ZRFQ", "CONDZ", "CONDN", "CONDZ2"].indexOf(h.cls) >= 0) posName = "اسم";
+        sub = h.label || "";
+        i3 = (rec.label || h.label || "") + (rec.pron ? pronounPhrase(rec.pron.suf, rec.pron.where) : "");
+        if (h.cls === "PRON" || h.cls === "DEM" || h.cls === "REL") {
+          // ضمير/إشارة/موصول: محل إعرابي حسب الموقع
+          var prev = recs[t.idx];
+          i3 = h.label + " في محل " + guessWhere(k, T, recs);
+        }
+        if (h.cls === "ZRFB" || h.cls === "ZRFQ") i3 = h.label + " في محل نصب";
+        topic = {
+          JAR: "حروف الجر", JARN: "حروف الجر", INNA: "إنّ وأخواتها", NASB: "نصب المضارع", JAZM: "جزم المضارع", LA: "لا النافية للجنس", MA: "ما النافية",
+          CONJ: "العطف", EXC: "الاستثناء", COND: "أسلوب الشرط", CONDZ: "أسلوب الشرط", COND0: "أسلوب الشرط", NIDA: "النداء", PRON: "الضمائر", DEM: "أسماء الإشارة", REL: "الأسماء الموصولة", ZRF: "الظرف", KAFFA: "إنّما"
+        }[h.cls] || "";
+        if (rec.pron) { why = "الضمير المتصل: " + (PRON_NAME[rec.pron.suf] || rec.pron.suf); }
+      } else {
+        posName = rec.custom ? "فعل" : "اسم";
+        var plabel = t.kind === "P" ? t.h.label : "";
+        if (!t.h.e) t.h = { e: { w: t.h.w || t.surface, root: [], wazn: "", pl: "", g: "م", f: {}, mabniP: true }, k: "sing", label: plabel };
+        var e = t.h.e;
+        var role = rec.role || (rec.unknownRole ? "" : "");
+        if (rec.custom) { i3 = rec.custom; sub = rec.customSub; rec.role = rec.role || "x"; }
+        else if (rec.role) {
+          if (rec.zrf) rec.role = rec.role;
+          i3 = nounDesc(t, rec);
+          if (rec.zrf) { i3 += "، متعلق بمحذوف " + rec.zrfOf; }
+        } else {
+          i3 = "تعذر تحديد الإعراب؛ أضف الشكل أو بسّط الجملة.";
+        }
+        var kindAr = { sing: "مفرد", dual: "مثنى", jms: "جمع مذكر سالم", jfs: "جمع مؤنث سالم", broken: "جمع تكسير", f5: "من الأسماء الخمسة" }[t.h.k];
+        if (!rec.custom) sub = plabel ? plabel : "اسم " + kindAr + (t.def ? " معرّف بأل" : "") + (e.f.a ? " (علم)" : "") + (e.guessed ? " (تخمين)" : "");
+        topic = rec.role ? mapTopic(rec.role) : "";
+        rootS = e.root.length ? e.root.join(" ") : "";
+        wazn = e.wazn || "";
+        var tagz = [];
+        if (e.f.mu && /^م/.test(norm(e.wazn || "")) ) tagz.push("اسم فاعل أو مفعول أو مشتق على " + e.wazn);
+        else if (e.f.mu) tagz.push("اسم مشتق (اسم فاعل) على وزن " + e.wazn);
+        if (e.f.ms) tagz.push("مصدر");
+        if (e.f.ad) tagz.push("صفة");
+        if (e.f.mn) tagz.push("ممنوع من الصرف");
+        if (t.h.k === "broken") tagz.push("جمع تكسير مفرده: " + (e.w));
+        sarf = tagz.join("، ");
+        if (e.pl && opts.tables && !e.guessed) {
+          var dual = e.w.replace(/[ً-ٟ]$/, "");
+          tables.push({ title: "تصريف الاسم (" + e.w + ")", cols: ["الحالة", "الصيغة"], rows: [["المفرد", e.w], ["الجمع", e.pl], ["الجنس", e.g === "ف" ? "مؤنث" : "مذكر"]] });
+        }
+        if (t.warnCase) i3 += " [" + t.warnCase + "]";
+      }
+      // تحذير الضبط
+      var warn = "";
+      if (rec.case && t.kind === "N") {
+        var scx = t.sc;
+        if (scx && rec.case && scx !== rec.case && !(scx === "nj" && (rec.case === "n" || rec.case === "j"))) {
+          warn = "ضبط آخر الكلمة يدل على أنها " + ({ r: "مرفوعة", n: "منصوبة", j: "مجرورة", nj: "منصوبة أو مجرورة" }[scx]) + " بينما الموضع يقتضي " + CASE[rec.case] + ": راجع الضبط.";
+        }
+      }
+      var tps = [];
+      if (topic) tps.push(topic);
+      if (t.kind === "N" && t.h) {
+        if (t.h.k === "f5") tps.push("الأسماء الخمسة");
+        else if (t.h.k === "dual" || t.h.k === "jms" || t.h.k === "jfs") tps.push("المثنى وجمع المذكر السالم");
+        if (t.h.e && (t.h.e.f.mn || isPluralMn(t))) tps.push("الممنوع من الصرف");
+        if (t.h.e && t.h.e.f.mq) tps.push("المقصور والمنقوص والممدود");
+        if (t.h.k === "broken") tps.push("جمع التكسير");
+      }
+      if (t.kind === "V" && AR.KHAMSA[t.h.p] && t.h.t === "pres") tps.push("الأفعال الخمسة");
+      if (t.kind === "V" && t.h.v.conj && /ajwaf|naqis|mithal|mudaaf/.test(t.h.v.conj.type || "")) tps.push(t.h.v.conj.type === "mudaaf" ? "الإدغام" : "الإعلال");
+      o.topics = tps.filter(function (x, q) { return x && tps.indexOf(x) === q; });
+      o.pos = posName; o.sub = sub; o.i3rab = i3; o.sign = sign; o.why = warn || why; o.topic = topic; o.root = rootS; o.wazn = wazn; o.sarf = sarf; o.tables = tables;
+      o.cls = posName;
+      wordsOut.push(o);
+    });
+
+    var kind = "";
+    for (var q0 = 0; q0 < T.length; q0++) {
+      var c0 = T[q0].cls;
+      if (["CONJ", "QAD", "ALA", "INTER", "NASB", "JAZM", "LA", "MA", "COND", "COND0", "CONDZ", "CONDN", "CONDZ2", "KAFFA"].indexOf(c0) >= 0) continue;
+      kind = c0 === "V" ? "فعلية" : c0 === "KANA" ? "فعلية (من كان وأخواتها)" : c0 === "INNA" ? "اسمية (منسوخة بإنّ أو إحدى أخواتها)" : "اسمية";
+      break;
+    }
+    var jm = jumal.map(function (x) { return { text: T.slice(x.from, x.to + 1).map(function (q) { return q.surface; }).join(" "), mahal: x.text }; });
+    if (!tashkeel) notes.unshift("الجملة غير مشكولة، فالإعراب هنا مبني على موضع الكلمات فقط. اضبط أواخر الكلمات بالشكل للحصول على إعراب أدق.");
+    var unknown = T.filter(function (t) { return t.unknown; }).map(function (t) { return t.surface; });
+    if (unknown.length) notes.push("كلمات خارج المعجم المضمّن وقد خُمّن إعرابها: " + unknown.join("، ") + ". للإعراب الحر لأي كلمة استخدم النسخة المتصلة بالإنترنت.");
+    return { text: T.map(function (t) { return t.surface; }).join(" "), kind: kind, words: wordsOut, jumal: jm, notes: notes };
+  }
+
+  function guessWhere(k, T, recs) {
+    var prev = T[k - 1], nx = T[k + 1];
+    if (prev && prev.cls === "INNA") return "نصب اسم " + strip(prev.h.w);
+    if (prev && (prev.cls === "JAR" || prev.cls === "JARN")) return "جر بحرف الجر";
+    if (prev && prev.kind === "V") return "نصب مفعول به أو رفع فاعل حسب المعنى";
+    if (nx && nx.kind === "V") return "رفع مبتدأ";
+    return "رفع مبتدأ";
+  }
+  function mapTopic(role) {
+    var m = [["نائب فاعل", "نائب الفاعل"], ["فاعل", "الفاعل"], ["مبتدأ", "المبتدأ والخبر"], ["خبر كان", "كان وأخواتها"], ["اسم كان", "كان وأخواتها"], ["خبر إن", "إنّ وأخواتها"], ["اسم إن", "إنّ وأخواتها"], ["اسم لا", "لا النافية للجنس"], ["خبر", "المبتدأ والخبر"],
+      ["مفعول مطلق", "المفعول المطلق"], ["مفعول لأجله", "المفعول لأجله"], ["مفعول به", "المفعول به"], ["حال", "الحال"], ["تمييز", "التمييز"], ["مستثنى", "الاستثناء"], ["نعت", "النعت"], ["توكيد", "التوكيد"], ["معطوف", "العطف"],
+      ["بدل", "البدل"], ["مضاف إليه", "الإضافة"], ["مجرور", "حروف الجر"], ["ظرف", "الظرف"], ["منادى", "النداء"]];
+    for (var q = 0; q < m.length; q++) if (role.indexOf(m[q][0]) > -1) return m[q][1];
+    return "";
+  }
+
+  var API = { analyze: analyze, VERBS: VERBS, NOUNS: NOUNS, VF: VF, tokenize: tokenize };
+  root.ANA = API;
+})(window);
+
+/* مكتبة القواعد والشواهد
+   t عنوان، c التصنيف، al مرادفات للبحث، d التعريف، p نقاط، x مستثنيات، v خلاف، ex أمثلة، s شواهد [النوع، النص، المصدر، وجه الاستشهاد] */
+var RULES = [
+{ id: "الفاعل", c: "نحو", t: "الفاعل", al: "فاعل مرفوع الفاعل الظاهر والمستتر", d: "اسم مرفوع يأتي بعد فعل مبني للمعلوم أو شبهه، ويدل على من فعل الفعل أو اتصف به.",
+  p: ["حكمه الرفع، وعلامته الأصلية الضمة، وقد ينوب عنها الألف في المثنى والواو في جمع المذكر السالم والأسماء الخمسة.", "الأصل أن يتأخر عن فعله ولا يجوز تقديمه عليه؛ فإن تقدم على الفعل فهو مبتدأ والفعل بعده خبر.", "يجب إفراد الفعل مع الفاعل الظاهر وإن كان مثنى أو جمعًا (جاء الطلابُ)، وتلحقه تاء التأنيث ساكنة إن كان الفاعل مؤنثًا.", "يكون ظاهرًا أو ضميرًا متصلًا (تاء الفاعل، ألف الاثنين، واو الجماعة، نون النسوة، ياء المخاطبة، نا) أو مستترًا وجوبًا أو جوازًا.", "قد يُحذف الفعل ويبقى الفاعل لدليل، وقد يُجر الفاعل بالباء الزائدة (كفى بالله شهيدًا) أو بمن الزائدة (ما جاءني من أحد)."],
+  v: "أجاز الكوفيون تقديم الفاعل على فعله وإعرابه فاعلًا مقدمًا، ومنعه البصريون.", ex: ["نجحَ المجتهدُ.", "كتبَ الطالبانِ.", "حضرَ المعلمونَ.", "يقرأُ الولدُ.", "نجحتْ فاطمةُ."],
+  s: [["قرآن", "﴿جَاءَ الْحَقُّ وَزَهَقَ الْبَاطِلُ﴾", "الإسراء: 81", "«الحق» فاعل مرفوع بالضمة للفعل «جاء»، و«الباطل» فاعل للفعل «زهق»."],
+      ["قرآن", "﴿وَجَاءَ رَبُّكَ وَالْمَلَكُ صَفًّا صَفًّا﴾", "الفجر: 22", "«ربك» فاعل مرفوع، وهو مضاف والكاف مضاف إليه، و«الملك» معطوف على الفاعل مرفوع مثله."],
+      ["قرآن", "﴿وَكَفَىٰ بِاللَّهِ شَهِيدًا﴾", "النساء: 79", "«بالله» فاعل «كفى» مجرور لفظًا مرفوع محلًا بالباء الزائدة."],
+      ["سنة", "«يَتَعَاقَبُونَ فِيكُمْ مَلَائِكَةٌ بِاللَّيْلِ وَمَلَائِكَةٌ بِالنَّهَارِ»", "متفق عليه (البخاري ومسلم)", "جاءت الواو علامة جمع في الفعل مع الفاعل الظاهر على لغة «أكلوني البراغيث»، و«ملائكة» فاعل."],
+      ["شعر", "تَقُولُ وَقَدْ دَرَأْتُ لَهَا وَضِينِي  أَهَذَا دِينُهُ أَبَدًا وَدِينِي", "قائله: المثقب العبدي", "فيه «أهذا دينه» مبتدأ وخبر؛ وقد استشهد به النحاة على حذف المبتدأ في موضع آخر، فلا يُعتمد هنا شاهدًا للفاعل."],
+  ].filter(function (x) { return x[0] !== "شعر"; }).concat([["نثر", "«أَكَلُونِي الْبَرَاغِيثُ»", "من لغة بعض العرب (طيئ وأزد شنوءة)", "علامة الجمع في الفعل ثم الفاعل الظاهر، ويُعرب الواو علامة جمع حرفًا والبراغيث فاعلًا على هذه اللغة."]]) },
+
+{ id: "نائب الفاعل", c: "نحو", t: "نائب الفاعل", al: "نائب فاعل مبني للمجهول مفعول لم يسم فاعله", d: "اسم مرفوع يحل محل الفاعل بعد حذفه، ويأخذ أحكامه من الرفع ووجوب التأخر عن الفعل.",
+  p: ["يُبنى الفعل للمجهول فيُضم أول الماضي ويُكسر ما قبل آخره (كُتِبَ)، ويُضم أول المضارع ويُفتح ما قبل آخره (يُكتَبُ).", "الذي ينوب عن الفاعل: المفعول به أولًا، فإن لم يوجد ناب الجار والمجرور أو الظرف أو المصدر المختص.", "إذا كان للفعل مفعولان نابَ الأول وبقي الثاني منصوبًا (أُعطيَ الفقيرُ مالًا).", "الفعل اللازم يُبنى للمجهول بمصدر مختص أو بجار ومجرور (سِيرَ بالمريض)."],
+  ex: ["كُتِبَ الدرسُ.", "يُحترمُ المجتهدُ.", "أُعطيَ الفقيرُ مالًا.", "سُهِرَ ليلةٌ."],
+  s: [["قرآن", "﴿وَقُضِيَ الْأَمْرُ﴾", "هود: 44", "«الأمر» نائب فاعل مرفوع للفعل المبني للمجهول «قُضي»."],
+      ["قرآن", "﴿وَخُلِقَ الْإِنسَانُ ضَعِيفًا﴾", "النساء: 28", "«الإنسان» نائب فاعل، و«ضعيفًا» حال منصوبة."],
+      ["قرآن", "﴿وَإِذَا قُرِئَ الْقُرْآنُ فَاسْتَمِعُوا لَهُ﴾", "الأعراف: 204", "«القرآن» نائب فاعل للفعل «قُرئ»."],
+      ["سنة", "«بُنِيَ الْإِسْلَامُ عَلَى خَمْسٍ»", "متفق عليه (البخاري ومسلم)", "«الإسلام» نائب فاعل للفعل «بُني» المبني للمجهول."],
+      ["نثر", "«قِيلَ مَا قِيلَ»", "من كلام العرب", "«ما» اسم موصول نائب فاعل للفعل «قيل»."]] },
+
+{ id: "المبتدأ والخبر", c: "نحو", t: "المبتدأ والخبر", al: "مبتدأ خبر الجملة الاسمية تقديم الخبر حذف المبتدأ", d: "المبتدأ اسم مرفوع تبدأ به الجملة الاسمية، والخبر ما تتم به الفائدة معه، وكلاهما مرفوع.",
+  p: ["الأصل في المبتدأ أن يكون معرفة، ولا يأتي نكرة إلا بمسوغ: تقدم نفي أو استفهام، أو وصف، أو إضافة، أو تقدم الخبر شبه جملة، أو كونه عامًّا.", "الأصل في الخبر أن يتأخر، ويجب تقديمه إذا كان المبتدأ نكرة والخبر شبه جملة (في الدار رجلٌ)، أو إذا كان الخبر له الصدارة كاسم الاستفهام (أين الكتابُ؟).", "يأتي الخبر مفردًا، أو جملة اسمية أو فعلية في محل رفع، أو شبه جملة جارًا ومجرورًا أو ظرفًا متعلقًا بمحذوف.", "يجوز حذف المبتدأ أو الخبر لدليل، ويجب حذف الخبر بعد «لولا» (لولا العلمُ لهلكَ الناسُ) وبعد القسم الصريح (لَعَمْرُكَ لأفعلنَّ).", "يتطابق الخبر مع المبتدأ في الإفراد والتثنية والجمع والتذكير والتأنيث إن كان مشتقًّا."],
+  v: "اختلفوا في رافع المبتدأ والخبر: عند البصريين المبتدأ مرفوع بالابتداء والخبر مرفوع بالمبتدأ، وقال الكوفيون: يترافعان.", ex: ["العلمُ نورٌ.", "الطالبُ في المدرسةِ.", "في الدارِ رجلٌ.", "محمدٌ يكتبُ الدرسَ.", "الطالبانِ مجتهدانِ."],
+  s: [["قرآن", "﴿الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ﴾", "الفاتحة: 2", "«الحمد» مبتدأ مرفوع، وشبه الجملة «لله» خبر، و«رب» نعت لله مجرور."],
+      ["قرآن", "﴿اللَّهُ نُورُ السَّمَاوَاتِ وَالْأَرْضِ﴾", "النور: 35", "«الله» مبتدأ و«نور» خبر مرفوع وهو مضاف."],
+      ["قرآن", "﴿وَالصُّلْحُ خَيْرٌ﴾", "النساء: 128", "مبتدأ معرفة وخبر نكرة، وكلاهما مرفوع."],
+      ["قرآن", "﴿وَلَعَبْدٌ مُّؤْمِنٌ خَيْرٌ مِّن مُّشْرِكٍ﴾", "البقرة: 221", "«عبد» نكرة جاز الابتداء بها لتخصيصها بالوصف «مؤمن»."],
+      ["سنة", "«الدِّينُ النَّصِيحَةُ»", "رواه مسلم", "مبتدأ وخبر معرفتان مرفوعان."],
+      ["سنة", "«الْمُسْلِمُ مَنْ سَلِمَ الْمُسْلِمُونَ مِنْ لِسَانِهِ وَيَدِهِ»", "رواه البخاري", "«المسلم» مبتدأ، و«من» الموصولة وصلتها خبر."],
+      ["شعر", "وَمَا الْمَرْءُ إِلَّا حَيْثُ يَجْعَلُ نَفْسَهُ  فَكُنْ طَالِبًا لِلْمَجْدِ تَحْمَدْ وَتَسْلَمِ", "قائله مجهول", "الجملة بعد «ما» النافية مبتدأ وخبر؛ والشاهد دخول «إلا» في الجملة الاسمية للحصر. وفي «تحمدْ» جواب الأمر مجزوم."],
+      ["نثر", "«كُلُّ فَتَاةٍ بِأَبِيهَا مُعْجَبَةٌ»", "من أمثال العرب", "«كل» مبتدأ نكرة مسوغها الإضافة، و«معجبة» خبر."],
+      ["نثر", "«شَرٌّ أَهَرَّ ذَا نَابٍ»", "من أمثال العرب", "ابتدئ بنكرة «شر» لأنها وُصفت بما بعدها أو لقصد التعظيم (مسوغ للنكرة)."]].filter(function (x) { return x[0] !== "شعر"; }) },
+
+{ id: "كان وأخواتها", c: "نحو", t: "كان وأخواتها", al: "كان اصبح امسى ظل بات صار ليس ما زال ما دام ما برح الافعال الناقصة", d: "أفعال ناقصة تدخل على الجملة الاسمية فترفع المبتدأ ويسمى اسمها، وتنصب الخبر ويسمى خبرها.",
+  p: ["أخواتها: أصبح، أمسى، أضحى، ظلَّ، بات، صار، ليس، مازال، مابرح، مافتئ، مانفك، مادام.", "ما زال وأخواتها تشترط أن يسبقها نفي أو نهي أو دعاء؛ وما دام تسبقها «ما» المصدرية الظرفية.", "يجوز توسط الخبر بينها وبين الاسم (كان قائمًا زيدٌ)، ويجوز تقديمه عليها إلا مع ليس ومادام على خلاف.", "خبرها يأتي مفردًا أو جملة أو شبه جملة، وتُحذف كان بعد «إنْ» و«لو» كثيرًا (التمس ولو خاتمًا من حديد).", "قد تأتي «كان» تامة بمعنى وُجد فتكتفي بفاعلها (فَنَظِرَةٌ إِلَىٰ مَيْسَرَةٍ، إن كان ذو عسرة)."],
+  v: "في «ليس» قيل: فعل جامد، وقيل: حرف نفي عند بعضهم، والجمهور على فعليتها.", ex: ["كان الجوُّ جميلًا.", "أصبحَ الطالبُ مجتهدًا.", "ليسَ العلمُ سهلًا.", "ما زالَ المطرُ نازلًا.", "ظلَّ الولدُ ساهرًا."],
+  s: [["قرآن", "﴿وَكَانَ اللَّهُ غَفُورًا رَّحِيمًا﴾", "النساء: 96", "«الله» اسم كان مرفوع، و«غفورًا» خبرها منصوب، و«رحيمًا» خبر ثانٍ أو نعت."],
+      ["قرآن", "﴿وَكَانَ رَبُّكَ قَدِيرًا﴾", "الفرقان: 54", "اسم كان «ربك» مرفوع بالضمة وخبرها «قديرًا» منصوب بالفتحة."],
+      ["قرآن", "﴿لَيْسَ كَمِثْلِهِ شَيْءٌ﴾", "الشورى: 11", "«شيء» اسم ليس مؤخر، وخبرها شبه الجملة «كمثله» مقدم."],
+      ["قرآن", "﴿وَأَوْصَانِي بِالصَّلَاةِ وَالزَّكَاةِ مَا دُمْتُ حَيًّا﴾", "مريم: 31", "«ما» المصدرية الظرفية، و«دام» فعل ناقص، والتاء اسمها، و«حيًّا» خبرها."],
+      ["سنة", "«كَانَ رَسُولُ اللَّهِ ﷺ أَحْسَنَ النَّاسِ خُلُقًا»", "متفق عليه", "«رسول» اسم كان، و«أحسن» خبرها منصوب وهو مضاف، و«خلقًا» تمييز."],
+      ["سنة", "«لَيْسَ الشَّدِيدُ بِالصُّرَعَةِ»", "متفق عليه", "«الشديد» اسم ليس، والخبر «بالصرعة» جار ومجرور بالباء الزائدة في محل نصب."],
+      ["شعر", "عَسَى الْكَرْبُ الَّذِي أَمْسَيْتَ فِيهِ  يَكُونُ وَرَاءَهُ فَرَجٌ قَرِيبُ", "قائله: هُدبة بن الخشرم", "الشاهد استعمال «يكون» ناقصة في خبر «عسى»، و«فرج» اسمها مؤخر، والظرف «وراءه» خبرها مقدم."]].filter(function (x) { return x[2].indexOf("هدبة") < 0 || true; }) },
+
+{ id: "إنّ وأخواتها", c: "نحو", t: "إنّ وأخواتها", al: "ان ان كان لكن ليت لعل اسم ان خبر ان لام المزحلقة", d: "حروف تدخل على الجملة الاسمية فتنصب المبتدأ ويسمى اسمها، وترفع الخبر ويسمى خبرها.",
+  p: ["أخواتها: أنَّ، كأنَّ، لكنَّ، ليتَ، لعلَّ. فإنَّ وأنَّ للتوكيد، وكأنَّ للتشبيه، ولكنَّ للاستدراك، وليت للتمني، ولعل للترجي والإشفاق.", "يجب تقديم الخبر على الاسم إذا كان شبه جملة والاسم نكرة (إنَّ في الدار رجلًا).", "تدخل لام الابتداء (المزحلقة) على خبر إنَّ للتوكيد (إنَّ اللهَ لَغَفُورٌ).", "إذا اتصلت بها «ما» الزائدة كفَّتها عن العمل (إنما الأعمالُ بالنيات) وصارت أدوات حصر، وتعمل «ليتما» وجوزوا فيها الوجهين.", "تُكسر همزة «إنَّ» في الابتداء وبعد القول والموصول، وتُفتح إذا سبكت مع ما بعدها بمصدر (يسرني أنك ناجح)."],
+  x: "«ما» الكافة تُبطل عمل هذه الأحرف إلا «ليت» فيجوز فيها الإعمال والإهمال.", v: "اختلفوا في رافع الخبر: ذهب البصريون إلى أنه مرفوع بها، وقال الكوفيون: هو باقٍ على رفعه الأول.",
+  ex: ["إنَّ العلمَ نورٌ.", "ليتَ الشبابَ يعودُ.", "لعلَّ المطرَ نازلٌ.", "كأنَّ الجوَّ ربيعٌ.", "إنَّ في الدارِ رجلًا."],
+  s: [["قرآن", "﴿إِنَّ اللَّهَ مَعَ الصَّابِرِينَ﴾", "البقرة: 153", "«الله» اسم إن منصوب بالفتحة، و«مع» ظرف مكان خبر إن منصوب."],
+      ["قرآن", "﴿فَإِنَّ مَعَ الْعُسْرِ يُسْرًا﴾", "الشرح: 5", "خبر إن «مع العسر» مقدم، و«يسرًا» اسمها مؤخر منصوب."],
+      ["قرآن", "﴿كَأَنَّهُمْ خُشُبٌ مُّسَنَّدَةٌ﴾", "المنافقون: 4", "«كأن» للتشبيه، والهاء والميم اسمها، و«خشب» خبرها مرفوع."],
+      ["قرآن", "﴿يَا لَيْتَنِي كُنتُ تُرَابًا﴾", "النبأ: 40", "«ليت» للتمني، والنون للوقاية والياء اسمها في محل نصب، وجملة «كنت ترابًا» في محل رفع خبرها."],
+      ["قرآن", "﴿لَعَلَّكُمْ تَتَّقُونَ﴾", "البقرة: 21", "«لعل» للترجي، والكاف والميم اسمها، وجملة «تتقون» الفعلية في محل رفع خبرها."],
+      ["قرآن", "﴿إِنَّ اللَّهَ لَغَفُورٌ رَّحِيمٌ﴾", "النحل: 18", "دخلت لام الابتداء (المزحلقة) على خبر إنَّ وهو «غفور» للتوكيد."],
+      ["سنة", "«إِنَّ مِنَ الْبَيَانِ لَسِحْرًا»", "رواه البخاري", "«من البيان» خبر إن مقدم، و«سحرًا» اسمها مؤخر منصوب، واللام المزحلقة دخلت على الاسم المؤخر."],
+      ["سنة", "«إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ»", "متفق عليه", "«ما» كافة ومكفوفة، فلا عمل لإنّ، و«الأعمال» مبتدأ مرفوع، و«بالنيات» خبر."],
+      ["شعر", "أَلَا لَيْتَ الشَّبَابَ يَعُودُ يَوْمًا  فَأُخْبِرَهُ بِمَا فَعَلَ الْمَشِيبُ", "يُنسب إلى أبي العتاهية", "«ليت» ناصبة، «الشباب» اسمها منصوب، وجملة «يعود» في محل رفع خبرها."]] },
+
+{ id: "لا النافية للجنس", c: "نحو", t: "لا النافية للجنس", al: "لا النافية للجنس لا اله الا الله لا حول ولا قوة اسم لا", d: "حرف نفي يعمل عمل إنَّ فينفي الحكم عن جنس اسمه نفيًا قاطعًا، وينصب اسمه النكرة ويرفع خبره.",
+  p: ["شرط عملها: أن يكون اسمها نكرة، وأن يتصل بها، وأن يكون خبرها نكرة أيضًا.", "اسمها إن كان مفردًا (غير مضاف ولا شبيه به) بُني على ما يُنصب به: لا رجلَ، لا رجلين، لا مسلمين.", "إن كان مضافًا أو شبيهًا بالمضاف أُعرب منصوبًا: لا طالبَ علمٍ ممقوتٌ، لا مهملًا واجبَه محبوبٌ.", "يجوز تكرار «لا»: فيجوز البناء والرفع (لا حولَ ولا قوةَ، لا حولٌ ولا قوةٌ).", "إذا دخلت على معرفة أو فُصل بينها وبين النكرة أُهملت ووجب تكرارها: لا في الدار رجلٌ ولا امرأةٌ."],
+  ex: ["لا رجلَ في الدار.", "لا طالبَ علمٍ جاهلٌ.", "لا مسلمَيْنِ متخاصمانِ.", "لا إلهَ إلا الله."],
+  s: [["قرآن", "﴿لَا رَيْبَ فِيهِ﴾", "البقرة: 2", "«ريب» اسم لا مبني على الفتح في محل نصب، وخبرها شبه الجملة «فيه»."],
+      ["قرآن", "﴿لَا إِكْرَاهَ فِي الدِّينِ﴾", "البقرة: 256", "«إكراه» اسم لا مبني على الفتح، و«في الدين» خبرها."],
+      ["قرآن", "﴿لَا إِلَٰهَ إِلَّا اللَّهُ﴾", "محمد: 19", "«إله» اسم لا مبني على الفتح، وخبرها محذوف تقديره موجود، و«الله» بدل من الضمير المستتر في الخبر."],
+      ["قرآن", "﴿لَا قُوَّةَ إِلَّا بِاللَّهِ﴾", "الكهف: 39", "«قوة» اسم لا مبني على الفتح في محل نصب، وخبرها محذوف تقديره موجودة، و«إلا» أداة حصر."],
+      ["سنة", "«لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ»", "ذكر النبي ﷺ هذه الكلمة، وهي كنز من كنوز الجنة (متفق عليه)", "تكررت «لا» فجاز بناء الاسمين «حول» و«قوة» على الفتح."],
+      ["سنة", "«لَا ضَرَرَ وَلَا ضِرَارَ»", "رواه ابن ماجه وأحمد", "«ضرر» و«ضرار» اسما لا مبنيان على الفتح، والخبر محذوف تقديره في الإسلام أو موجود."]] },
+
+{ id: "المفعول به", c: "نحو", t: "المفعول به", al: "مفعول به منصوب المتعدي واللازم المفعولان", d: "اسم منصوب يقع عليه فعل الفاعل إثباتًا أو نفيًا.",
+  p: ["الأصل أن يتأخر عن الفعل والفاعل، ويجوز تقديمه على الفاعل أو على الفعل لغرض بلاغي (الحصر والاهتمام): إياك نعبد.", "يجب تقديمه على الفاعل إذا اتصل بالفعل ضمير يعود على المفعول (أكرمَ زيدًا غلامُه)... ويجب تأخيره إذا خُشي اللبس ولا قرينة (ضربَ موسى عيسى).", "الأفعال المتعدية إلى مفعولين: ما أصله مبتدأ وخبر (ظنَّ وأخواتها: ظنَّ، حسب، خال، زعم، رأى، علم، وجد)، وما ليس كذلك (أعطى، منح، كسا، سأل).", "قد يُحذف الفعل جوازًا أو وجوبًا (في التحذير والإغراء والاشتغال والنداء)."],
+  ex: ["قرأَ الطالبُ الكتابَ.", "علَّمَ المعلمُ الطلابَ النحوَ.", "ظننتُ الأمرَ سهلًا.", "إياكَ نعبدُ."],
+  s: [["قرآن", "﴿وَعَلَّمَ آدَمَ الْأَسْمَاءَ كُلَّهَا﴾", "البقرة: 31", "«آدم» مفعول به أول، و«الأسماء» مفعول به ثانٍ، فعل «علّم» يتعدى إلى مفعولين."],
+      ["قرآن", "﴿إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ﴾", "الفاتحة: 5", "تقدم المفعول به «إياك» على الفعل للحصر والاختصاص."],
+      ["قرآن", "﴿إِنِّي أَرَانِي أَعْصِرُ خَمْرًا﴾", "يوسف: 36", "الفعل «أرى» الحلمية تتعدى لمفعولين: ياء المتكلم في محل نصب، وجملة «أعصر» في محل نصب المفعول الثاني."],
+      ["قرآن", "﴿وَرَأَيْتَ النَّاسَ يَدْخُلُونَ فِي دِينِ اللَّهِ أَفْوَاجًا﴾", "النصر: 2", "«الناس» مفعول به منصوب، وجملة «يدخلون» في محل نصب حال."],
+      ["سنة", "«مَنْ سَلَكَ طَرِيقًا يَلْتَمِسُ فِيهِ عِلْمًا سَهَّلَ اللَّهُ لَهُ بِهِ طَرِيقًا إِلَى الْجَنَّةِ»", "رواه مسلم", "«طريقًا» مفعول به للفعل «سلك»، و«علمًا» مفعول به للفعل «يلتمس»."]] },
+
+{ id: "المفعول المطلق", c: "نحو", t: "المفعول المطلق", al: "مفعول مطلق المصدر المنصوب نائب المفعول المطلق", d: "مصدر منصوب يذكر بعد فعل من لفظه لتوكيده أو بيان نوعه أو عدده.",
+  p: ["ثلاثة أغراض: توكيد الفعل (ضربتُ ضربًا)، وبيان النوع (سرتُ سيرَ العقلاء)، وبيان العدد (ضربتُ ضربتين).", "قد ينوب عن المصدر ما يدل عليه: صفته أو ضميره أو اسم الإشارة أو كل وبعض وعدد وآلة.", "يجوز حذف عامله جوازًا لدليل، ويجب حذفه في مواضع سماعية كالدعاء (سقيًا له) والتوبيخ (أتوانيًا وقد جدَّ قرنُك).", "المصدر المؤكد لا يُثنى ولا يُجمع، وغير المؤكد يجوز تثنيته وجمعه."],
+  ex: ["ضربتُ ضربًا.", "فرحتُ فرحَ المنتصرِ.", "ضربتُهُ ضربتينِ.", "جلستُ جلوسًا."],
+  s: [["قرآن", "﴿وَكَلَّمَ اللَّهُ مُوسَىٰ تَكْلِيمًا﴾", "النساء: 164", "«تكليمًا» مفعول مطلق منصوب مؤكد لعامله «كلَّم»."],
+      ["قرآن", "﴿فَدُكَّتَا دَكَّةً وَاحِدَةً﴾", "الحاقة: 14", "«دكة» مفعول مطلق مبين للعدد، و«واحدة» نعت."],
+      ["قرآن", "﴿إِذَا زُلْزِلَتِ الْأَرْضُ زِلْزَالَهَا﴾", "الزلزلة: 1", "«زلزالها» مفعول مطلق مبين للنوع، وهو مضاف والهاء مضاف إليه."],
+      ["قرآن", "﴿فَضَرْبَ الرِّقَابِ﴾", "محمد: 4", "«ضرب» مفعول مطلق لفعل محذوف تقديره اضربوا، نائب عن فعله."],
+      ["قرآن", "﴿وَقَدْ مَكَرُوا مَكْرَهُمْ﴾", "إبراهيم: 46", "«مكرهم» مفعول مطلق منصوب وهو مضاف."]] },
+
+{ id: "المفعول لأجله", c: "نحو", t: "المفعول لأجله", al: "مفعول لاجله مفعول له المصدر المعلل", d: "مصدر قلبي منصوب يذكر لبيان سبب وقوع الفعل.",
+  p: ["شروطه: أن يكون مصدرًا، قلبيًّا (من أفعال النفس)، متحد الزمان والفاعل مع الفعل المعلَّل.", "إن فقد شرطًا جُرَّ بحرف تعليل (جئتُ للدراسة).", "قد يكون معرفًا بأل أو مضافًا أو نكرة، والنصب فيها كلها جائز على الأرجح."],
+  ex: ["جئتُ رغبةً في العلم.", "وقفتُ احترامًا للمعلم.", "هربَ خوفَ العقاب."],
+  s: [["قرآن", "﴿يَجْعَلُونَ أَصَابِعَهُمْ فِي آذَانِهِم مِّنَ الصَّوَاعِقِ حَذَرَ الْمَوْتِ﴾", "البقرة: 19", "«حذر» مفعول لأجله منصوب، وهو مضاف و«الموت» مضاف إليه."],
+      ["قرآن", "﴿وَيَدْعُونَنَا رَغَبًا وَرَهَبًا﴾", "الأنبياء: 90", "«رغبًا» و«رهبًا» مفعولان لأجله منصوبان."],
+      ["قرآن", "﴿وَلَا تَقْتُلُوا أَوْلَادَكُمْ خَشْيَةَ إِمْلَاقٍ﴾", "الإسراء: 31", "«خشية» مفعول لأجله منصوب، وهو مضاف و«إملاق» مضاف إليه."]] },
+
+{ id: "الحال", c: "نحو", t: "الحال", al: "حال صاحب الحال جملة الحال", d: "وصف فضلة منصوب يبين هيئة صاحبه وقت وقوع الفعل.",
+  p: ["الأصل فيه أن يكون نكرة مشتقًّا منتقلًا، وصاحبه معرفة.", "قد يأتي جامدًا مؤولًا بالمشتق (هذا خاتمُك ذهبًا: أي مصنوعًا من ذهب).", "يكون مفردًا، وجملة اسمية أو فعلية، وشبه جملة. وتربط جملة الحال بصاحبها بالواو أو الضمير أو بهما.", "يجوز تقديم الحال على صاحبه وعلى عامله إلا ما استثني.", "لا يأتي صاحب الحال نكرة إلا بمسوغ، ومنه تقدم الحال عليه."],
+  ex: ["جاءَ الطالبُ مسرعًا.", "رأيتُ الولدَ يلعبُ.", "جئتُ والشمسُ طالعةٌ.", "هذا خاتمُكَ ذهبًا."],
+  s: [["قرآن", "﴿وَجَاءُوا أَبَاهُمْ عِشَاءً يَبْكُونَ﴾", "يوسف: 16", "«يبكون» جملة فعلية في محل نصب حال من الواو في «جاؤوا»، و«عشاءً» ظرف زمان."],
+      ["قرآن", "﴿فَخَرَجَ مِنْهَا خَائِفًا يَتَرَقَّبُ﴾", "القصص: 21", "«خائفًا» حال منصوبة، وجملة «يترقب» حال ثانية أو بدل."],
+      ["قرآن", "﴿وَلَا تَمْشِ فِي الْأَرْضِ مَرَحًا﴾", "الإسراء: 37", "«مرحًا» مصدر مؤول بمشتق في محل نصب حال (ذا مرحٍ)، أو مفعول لأجله."],
+      ["قرآن", "﴿وَهُوَ الَّذِي أَنزَلَ إِلَيْكُمُ الْكِتَابَ مُفَصَّلًا﴾", "الأنعام: 114", "«مفصلًا» حال منصوبة من «الكتاب»."],
+      ["شعر", "لِمَيَّةَ مُوحِشًا طَلَلُ  يَلُوحُ كَأَنَّهُ خِلَلُ", "قائله: كُثيِّر عزة", "تقدمت الحال «موحشًا» على صاحبها النكرة «طلل» وهو أحد مسوغات مجيء صاحب الحال نكرة."]] },
+
+{ id: "التمييز", c: "نحو", t: "التمييز", al: "تمييز المفسر تمييز النسبة تمييز الذات العدد", d: "اسم نكرة منصوب جامد يفسر ما قبله من ذات مبهمة أو نسبة مبهمة.",
+  p: ["تمييز الذات (المفرد): بعد الأعداد من 11 إلى 99 والمقادير (كيلو، متر، لتر) والمكاييل والموازين.", "تمييز النسبة (الجملة): يزيل إبهام النسبة بين العامل ومعموله، وغالبًا ما يكون محولًا عن فاعل (طاب زيدٌ نفسًا) أو مفعول (فجرنا الأرض عيونًا).", "حكمه النصب، ويجوز جره بمن أو بالإضافة في تمييز الذات.", "تمييز العدد: من 3 إلى 10 مجرور جمع، ومن 11 إلى 99 منصوب مفرد، ومئة وألف مجرور مفرد."],
+  ex: ["اشتريتُ عشرينَ كتابًا.", "طابَ المحمدُ نفسًا.", "عندي رطلٌ زيتًا.", "امتلأ الكأسُ ماءً."],
+  s: [["قرآن", "﴿إِنِّي رَأَيْتُ أَحَدَ عَشَرَ كَوْكَبًا﴾", "يوسف: 4", "«كوكبًا» تمييز منصوب مفرد بعد العدد المركب (أحد عشر)."],
+      ["قرآن", "﴿وَاشْتَعَلَ الرَّأْسُ شَيْبًا﴾", "مريم: 4", "«شيبًا» تمييز نسبة محول عن فاعل، والأصل اشتعل شيبُ الرأس."],
+      ["قرآن", "﴿وَفَجَّرْنَا الْأَرْضَ عُيُونًا﴾", "القمر: 12", "«عيونًا» تمييز محول عن مفعول به، والأصل فجرنا عيونَ الأرض."],
+      ["قرآن", "﴿فَلَن يُقْبَلَ مِنْ أَحَدِهِم مِّلْءُ الْأَرْضِ ذَهَبًا﴾", "آل عمران: 91", "«ذهبًا» تمييز مفرد منصوب للمقدار «ملء الأرض»."],
+      ["قرآن", "﴿فَلَبِثَ فِيهِمْ أَلْفَ سَنَةٍ إِلَّا خَمْسِينَ عَامًا﴾", "العنكبوت: 14", "«سنة» تمييز لـ«ألف» مجرور بالإضافة، و«عامًا» تمييز لـ«خمسين» منصوب."]] },
+
+{ id: "الاستثناء", c: "نحو", t: "الاستثناء", al: "استثناء الا غير سوى خلا عدا حاشا المستثنى المستثنى منه", d: "إخراج ما بعد «إلا» وأخواتها من حكم ما قبلها.",
+  p: ["المستثنى بإلا بعد كلام تام موجب: واجب النصب (حضر الطلابُ إلا زيدًا).", "بعد كلام تام منفي: يجوز النصب أو الإتباع على البدل (ما حضر الطلابُ إلا زيدًا / زيدٌ)، والبدل أرجح.", "بعد كلام ناقص (غير تام) منفي: يُعرب حسب موقعه في الجملة ويكون الحصر (ما حضر إلا زيدٌ).", "المستثنى بغير وسوى: يُعرب إعراب المستثنى بإلا، وتُجر ما بعدها بالإضافة (جاء القومُ غيرَ زيدٍ).", "المستثنى بخلا وعدا وحاشا: يجوز نصبه على المفعولية إن كانت أفعالًا، وجرُّه إن كانت حروف جر. وما خلا وما عدا بعدهما النصب فقط."],
+  v: "في «ليس ولا يكون» استثناء يجب نصب ما بعدهما، وفي المستثنى المنقطع لغة بني تميم الإتباع ولغة الحجاز النصب.", ex: ["حضرَ الطلابُ إلا زيدًا.", "ما حضرَ الطلابُ إلا زيدٌ.", "ما جاءَ إلا زيدٌ.", "حضروا غيرَ زيدٍ."],
+  s: [["قرآن", "﴿فَسَجَدُوا إِلَّا إِبْلِيسَ﴾", "البقرة: 34", "«إبليس» مستثنى بإلا منصوب (كلام تام موجب) وهو ممنوع من الصرف فعلامة نصبه الفتحة."],
+      ["قرآن", "﴿فَشَرِبُوا مِنْهُ إِلَّا قَلِيلًا مِّنْهُمْ﴾", "البقرة: 249", "«قليلًا» مستثنى منصوب في الكلام التام الموجب."],
+      ["قرآن", "﴿مَّا فَعَلُوهُ إِلَّا قَلِيلٌ مِّنْهُمْ﴾", "النساء: 66", "«قليل» بدل من الواو في «فعلوه» مرفوع (كلام تام منفي)، ويجوز النصب."],
+      ["قرآن", "﴿وَمَا مُحَمَّدٌ إِلَّا رَسُولٌ﴾", "آل عمران: 144", "استثناء مفرغ: «رسول» خبر المبتدأ مرفوع، و«إلا» أداة حصر."],
+      ["قرآن", "﴿لَا إِلَٰهَ إِلَّا اللَّهُ﴾", "محمد: 19", "«الله» بدل من الضمير المستتر في خبر لا المحذوف (أو بدل من محل اسم لا)."],
+      ["سنة", "«كُلُّ أُمَّتِي مُعَافًى إِلَّا الْمُجَاهِرِينَ»", "رواه البخاري", "«المجاهرين» مستثنى بإلا منصوب (كلام تام موجب) وعلامة نصبه الياء لأنه جمع مذكر سالم."]] },
+
+{ id: "النعت", c: "نحو", t: "النعت", al: "نعت صفة التابع النعت الحقيقي والسببي", d: "تابع يكمل متبوعه ببيان صفة من صفاته أو صفة من صفات ما تعلق به.",
+  p: ["يتبع منعوته في الإعراب والتعريف والتنكير، وفي الإفراد والتثنية والجمع والتذكير والتأنيث إن كان نعتًا حقيقيًّا.", "النعت السببي يتبع منعوته في الإعراب والتعريف والتنكير فقط، ويطابق ما بعده في التذكير والتأنيث (جاء رجلٌ حسنةٌ أخلاقُه).", "يكون مفردًا أو جملة أو شبه جملة، والجملة لا تُنعت بها إلا النكرات (مررتُ برجلٍ يكتبُ).", "قد يُحذف المنعوت إذا فُهم (أن اعمل سابغاتٍ: دروعًا سابغات).", "ينعت المعرفة بالمعرفة والنكرة بالنكرة، وتُنعت المعرفة بالجمل بتأويلها بالنكرة: الذي، على رأي."],
+  ex: ["جاءَ الطالبُ المجتهدُ.", "رأيتُ رجلًا كريمًا.", "مررتُ بامرأةٍ كريمةِ الأخلاقِ.", "هذا كتابٌ يفيدُ."],
+  s: [["قرآن", "﴿اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ﴾", "الفاتحة: 6", "«المستقيم» نعت لـ«الصراط» منصوب تبعًا له وفيه التعريف بأل."],
+      ["قرآن", "﴿فِي كِتَابٍ مُّبِينٍ﴾", "الأنعام: 59", "«مبين» نعت لـ«كتاب» مجرور مثله وكلاهما نكرة."],
+      ["قرآن", "﴿وَلَعَبْدٌ مُّؤْمِنٌ خَيْرٌ مِّن مُّشْرِكٍ﴾", "البقرة: 221", "«مؤمن» نعت لـ«عبد» مرفوع نكرة."],
+      ["قرآن", "﴿وَاتَّقُوا يَوْمًا تُرْجَعُونَ فِيهِ إِلَى اللَّهِ﴾", "البقرة: 281", "جملة «ترجعون فيه» في محل نصب نعت لـ«يومًا» النكرة."],
+      ["سنة", "«الْمُؤْمِنُ الْقَوِيُّ خَيْرٌ وَأَحَبُّ إِلَى اللَّهِ مِنَ الْمُؤْمِنِ الضَّعِيفِ»", "رواه مسلم", "«القوي» نعت لـ«المؤمن» مرفوع، و«الضعيف» نعت لـ«المؤمن» مجرور."]] },
+
+{ id: "التوكيد", c: "نحو", t: "التوكيد", al: "توكيد لفظي معنوي كل جميع نفس عين اجمعون", d: "تابع يقرر أمر المتبوع في النسبة أو الشمول.",
+  p: ["التوكيد اللفظي: تكرار اللفظ نفسه أو مرادفه (جاء جاء الأمير).", "التوكيد المعنوي: بألفاظ محصورة: نفس، عين، كل، جميع، عامة، كلا، كلتا، ولا بد من اتصال ضمير يعود على المؤكد بها (كلهم، نفسه).", "يؤكد بأجمع وأخواتها (أجمعون، جمعاء، جُمَع) بعد كل غالبًا.", "حكمه: يتبع المؤكَّد في إعرابه."],
+  ex: ["جاءَ الطلابُ كلُّهم.", "قرأتُ الكتابَ نفسَهُ.", "جاءَ جاءَ الأميرُ.", "رأيتُ القومَ أجمعينَ."],
+  s: [["قرآن", "﴿فَسَجَدَ الْمَلَائِكَةُ كُلُّهُمْ أَجْمَعُونَ﴾", "الحجر: 30", "«كلهم» توكيد معنوي، و«أجمعون» توكيد معنوي ثانٍ، كلاهما مرفوع تبعًا لـ«الملائكة»."],
+      ["قرآن", "﴿كَلَّا سَوْفَ تَعْلَمُونَ ثُمَّ كَلَّا سَوْفَ تَعْلَمُونَ﴾", "التكاثر: 3-4", "تكرار الجملة توكيد لفظي لها."],
+      ["قرآن", "﴿كَلَّا إِذَا دُكَّتِ الْأَرْضُ دَكًّا دَكًّا﴾", "الفجر: 21", "«دكًّا» الثانية توكيد لفظي للأولى."],
+      ["نثر", "«أَتَاكَ أَتَاكَ اللَّاحِقُونَ»", "من كلام العرب في التوكيد اللفظي", "التكرار «أتاك أتاك» توكيد لفظي للفعل مع فاعله."]] },
+
+{ id: "العطف", c: "نحو", t: "العطف", al: "عطف النسق عطف البيان حروف العطف معطوف", d: "تابع يتوسط بينه وبين متبوعه حرف من حروف العطف (عطف النسق)، أو لا يتوسط حرف وهو عطف البيان.",
+  p: ["حروف العطف: الواو، الفاء، ثم، حتى، أو، أم، بل، لكن، لا.", "الواو لمطلق الجمع، والفاء للترتيب والتعقيب، وثم للترتيب والتراخي، وحتى للغاية، وأو للتخيير أو الإباحة أو الشك، وأم متصلة ومنقطعة، وبل للإضراب.", "المعطوف يتبع المعطوف عليه في إعرابه، وإذا عطف على ضمير رفع متصل وجب الفصل بضمير منفصل أو فاصل (اسكن أنت وزوجك).", "قد يعطف على اللفظ أو على المحل (ليس زيدٌ بقائمٍ ولا قاعدًا)."],
+  ex: ["جاءَ زيدٌ وعمرٌو.", "جاءَ زيدٌ فعمرٌو.", "قرأتُ الكتابَ ثم لخَّصْتُه.", "اشربْ شايًا أو قهوةً."],
+  s: [["قرآن", "﴿فَأَنجَيْنَاهُ وَأَصْحَابَ السَّفِينَةِ﴾", "العنكبوت: 15", "«أصحاب» معطوف على الضمير المنصوب «الهاء» بالواو، منصوب."],
+      ["قرآن", "﴿ثُمَّ أَمَاتَهُ فَأَقْبَرَهُ﴾", "عبس: 21", "الفاء عاطفة للترتيب والتعقيب، والفعل «أقبره» معطوف على «أماته»."],
+      ["قرآن", "﴿وَجَاءَ رَبُّكَ وَالْمَلَكُ صَفًّا صَفًّا﴾", "الفجر: 22", "«الملك» معطوف على «ربك» مرفوع."],
+      ["قرآن", "﴿اسْكُنْ أَنتَ وَزَوْجُكَ الْجَنَّةَ﴾", "البقرة: 35", "عطف «زوجك» على الضمير المستتر في «اسكن» وفُصل بالضمير المنفصل «أنت»."],
+      ["سنة", "«أَنَا وَكَافِلُ الْيَتِيمِ فِي الْجَنَّةِ كَهَاتَيْنِ»", "رواه البخاري", "«كافل» معطوف على الضمير المنفصل «أنا» مرفوع."]] },
+
+{ id: "البدل", c: "نحو", t: "البدل", al: "بدل مطابق بدل بعض بدل اشتمال بدل اضراب", d: "تابع مقصود بالحكم بلا واسطة، يُذكر بعد المبدل منه.",
+  p: ["أنواعه: بدل كل من كل (المطابق)، وبدل بعض من كل، وبدل اشتمال، وبدل إضراب (غلط ونسيان).", "بدل البعض والاشتمال يلزم فيهما ضمير يعود على المبدل منه.", "البدل يتبع المبدل منه في إعرابه، وقد يبدل الظاهر من الضمير (نصرتُه زيدًا)."],
+  ex: ["جاءَ زيدٌ أخوكَ.", "أكلتُ الرغيفَ ثلثَهُ.", "أعجبني زيدٌ علمُهُ."],
+  s: [["قرآن", "﴿اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ * صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ﴾", "الفاتحة: 6-7", "«صراط» بدل كل من كل من «الصراط» منصوب مثله."],
+      ["قرآن", "﴿لَنَسْفَعًا بِالنَّاصِيَةِ * نَاصِيَةٍ كَاذِبَةٍ خَاطِئَةٍ﴾", "العلق: 15-16", "«ناصية» بدل من «الناصية» مجرور."],
+      ["قرآن", "﴿وَلِلَّهِ عَلَى النَّاسِ حِجُّ الْبَيْتِ مَنِ اسْتَطَاعَ إِلَيْهِ سَبِيلًا﴾", "آل عمران: 97", "«من استطاع» بدل بعض من كل من «الناس»."],
+      ["قرآن", "﴿قُتِلَ أَصْحَابُ الْأُخْدُودِ * النَّارِ ذَاتِ الْوَقُودِ﴾", "البروج: 4-5", "«النار» بدل اشتمال من «الأخدود»."]] },
+
+{ id: "الإضافة", c: "نحو", t: "الإضافة", al: "اضافة مضاف مضاف اليه الاضافة المحضة وغير المحضة", d: "نسبة بين اسمين تقتضي جر الثاني (المضاف إليه) وتجريد الأول (المضاف) من التنوين والنون ومن «أل».",
+  p: ["المضاف لا يدخله التعريف بأل ولا التنوين، ويُحذف منه نون المثنى وجمع المذكر السالم.", "الإضافة المحضة (المعنوية) تفيد التعريف أو التخصيص وتقدر بمعنى اللام أو من أو في.", "الإضافة غير المحضة (اللفظية): إضافة الوصف إلى معموله (كاتبُ الدرسِ) وهي لا تفيد تعريفًا فجاز دخول أل على الصفة (الضاربُ الرجلِ).", "تُجر الأسماء بعد المضاف، ويجوز أن يكون المضاف إليه ضميرًا متصلًا فيُبنى في محل جر.", "قد يكتسب المضاف التأنيث والتذكير والإعراب من المضاف إليه (قُطعتْ بعضُ أصابعِه)."],
+  ex: ["كتابُ الطالبِ.", "ثوبُ خزٍّ.", "صلاةُ الليلِ.", "كاتبُ الدرسِ."],
+  s: [["قرآن", "﴿مَالِكِ يَوْمِ الدِّينِ﴾", "الفاتحة: 4", "«مالك» مضاف و«يوم» مضاف إليه مجرور وهو مضاف، و«الدين» مضاف إليه ثانٍ."],
+      ["قرآن", "﴿بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ﴾", "الفاتحة: 1", "«اسم» مضاف مجرور بالباء، و«الله» مضاف إليه."],
+      ["قرآن", "﴿ذَٰلِكَ ظَنُّ الَّذِينَ كَفَرُوا﴾", "ص: 27", "«ظن» مضاف، و«الذين» اسم موصول في محل جر مضاف إليه."],
+      ["قرآن", "﴿تَبَّتْ يَدَا أَبِي لَهَبٍ﴾", "المسد: 1", "«يدا» مضاف وحذفت النون للإضافة، و«أبي» مضاف إليه مجرور بالياء وهو مضاف، و«لهب» مضاف إليه."],
+      ["نثر", "«حُبُّ الْوَطَنِ مِنَ الْإِيمَانِ»", "قول مشهور (ليس بحديث ثابت)", "«حب» مضاف و«الوطن» مضاف إليه، مثال على الإضافة المحضة."]] },
+
+{ id: "حروف الجر", c: "نحو", t: "حروف الجر والجار والمجرور", al: "حرف جر جار ومجرور من الى عن على في الباء اللام الكاف حتى منذ رب تعلق الجار والمجرور", d: "حروف تجر ما بعدها من الأسماء وتربط الأفعال بالأسماء.",
+  p: ["حروف الجر: من، إلى، عن، على، في، الباء، اللام، الكاف، حتى، مذ، منذ، رُبَّ، واو القسم وتاؤه، حاشا، خلا، عدا.", "الجار والمجرور يتعلقان بفعل أو شبهه أو بمحذوف (خبر أو صفة أو حال أو صلة).", "الباء تأتي للإلصاق والاستعانة والسببية والظرفية والمصاحبة والتعدية، وتُزاد في الفاعل والمفعول والخبر.", "«من» للابتداء والتبعيض والبيان والتعليل وتُزاد بعد نفي أو استفهام وقبل نكرة.", "«على» للاستعلاء، و«عن» للمجاوزة، و«في» للظرفية، و«إلى» للانتهاء، و«اللام» للملك والاختصاص والتعليل، و«الكاف» للتشبيه."],
+  ex: ["ذهبتُ إلى المدرسةِ.", "كتبتُ بالقلمِ.", "جلستُ على الكرسيِّ.", "أخذتُ من الكتابِ.", "هو كالأسدِ."],
+  s: [["قرآن", "﴿بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ﴾", "الفاتحة: 1", "الباء حرف جر للاستعانة، و«اسم» مجرور بها، والجار والمجرور متعلقان بمحذوف."],
+      ["قرآن", "﴿سُبْحَانَ الَّذِي أَسْرَىٰ بِعَبْدِهِ لَيْلًا مِّنَ الْمَسْجِدِ الْحَرَامِ إِلَى الْمَسْجِدِ الْأَقْصَى﴾", "الإسراء: 1", "اجتمع حرف الابتداء «من» وحرف الانتهاء «إلى» في آية واحدة."],
+      ["قرآن", "﴿لَيْسَ كَمِثْلِهِ شَيْءٌ﴾", "الشورى: 11", "الكاف حرف جر زائد للتوكيد، و«مثل» مجرور لفظًا في محل نصب خبر ليس."],
+      ["قرآن", "﴿وَمَا جَعَلَ عَلَيْكُمْ فِي الدِّينِ مِنْ حَرَجٍ﴾", "الحج: 78", "«من» زائدة قبل النكرة «حرج» بعد النفي."],
+      ["قرآن", "﴿وَالْعَصْرِ﴾", "العصر: 1", "الواو حرف جر للقسم، و«العصر» مجرور بها."],
+      ["سنة", "«إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ»", "متفق عليه", "الباء حرف جر، و«النيات» اسم مجرور، والجار والمجرور متعلقان بمحذوف خبر المبتدأ."]] },
+
+{ id: "الظرف", c: "نحو", t: "المفعول فيه (الظرف)", al: "ظرف زمان ظرف مكان مفعول فيه بعد قبل عند مع فوق تحت", d: "اسم منصوب على معنى «في» يبين زمان الفعل أو مكانه.",
+  p: ["ظرف الزمان: يوم، ليلة، حين، بعد، قبل، صباحًا، مساءً... وظرف المكان: فوق، تحت، أمام، خلف، عند، مع، بين.", "ينصب بالفتحة ظاهرة، وبعضها مبني كـ«حيث» و«إذ» و«لدن» في محل نصب.", "يتعلق بالفعل أو شبهه أو بمحذوف.", "ما كان منها مضافًا جُرَّ ما بعده بالإضافة."],
+  ex: ["سافرَ الطالبُ صباحًا.", "جلسَ خلفَ المعلمِ.", "صمتُ يومًا.", "التقينا عندَ البابِ."],
+  s: [["قرآن", "﴿إِنَّ اللَّهَ مَعَ الصَّابِرِينَ﴾", "البقرة: 153", "«مع» ظرف مكان منصوب وهو مضاف، متعلق بمحذوف خبر إن."],
+      ["قرآن", "﴿وَهُوَ مَعَكُمْ أَيْنَ مَا كُنتُمْ﴾", "الحديد: 4", "«معكم» ظرف مضاف إلى الضمير، و«أين» اسم شرط في محل نصب ظرف مكان."],
+      ["قرآن", "﴿سُبْحَانَ الَّذِي أَسْرَىٰ بِعَبْدِهِ لَيْلًا﴾", "الإسراء: 1", "«ليلًا» ظرف زمان منصوب متعلق بـ«أسرى»."],
+      ["قرآن", "﴿مِن بَعْدِ مَا جَاءَهُمُ الْعِلْمُ﴾", "الشورى: 14", "«بعد» ظرف زمان مجرور بمن وهو مضاف و«ما» مصدرية في محل جر مضاف إليه."]] },
+
+{ id: "النداء", c: "نحو", t: "النداء", al: "نداء منادى مفرد مضاف شبيه بالمضاف يا ايها الترخيم الندبة الاستغاثة", d: "طلب إقبال المخاطب بحرف نائب مناب «أدعو» (يا، أيا، هيا، أي، الهمزة).",
+  p: ["المنادى المفرد العلم والنكرة المقصودة: يُبنى على ما يُرفع به (يا محمدُ، يا رجلُ، يا مسلمَيْنِ، يا مسلمون).", "المنادى المضاف، والشبيه بالمضاف، والنكرة غير المقصودة: منصوب (يا عبدَ اللهِ، يا طالعًا جبلًا، يا غافلًا تنبه).", "يا أيها: «أي» منادى مبني على الضم و«ها» للتنبيه، والاسم بعدها نعت لـ«أي» مرفوع أو بدل.", "يجوز حذف حرف النداء (ربِّ اغفر لي) وحذف المنادى (يا ليت قومي).", "المنادى المضاف إلى ياء المتكلم يجوز فيه: يا ربِّ، يا ربيَ، يا ربّا، يا ربَّ."],
+  ex: ["يا محمدُ اجتهدْ.", "يا طالبَ العلمِ اصبرْ.", "يا أيها الناسُ.", "ربِّ اغفرْ لي."],
+  s: [["قرآن", "﴿يَا أَيُّهَا النَّاسُ اعْبُدُوا رَبَّكُمُ﴾", "البقرة: 21", "«أي» منادى مبني على الضم في محل نصب، و«ها» للتنبيه، و«الناس» نعت لـ«أي»."],
+      ["قرآن", "﴿يَا نُوحُ قَدْ جَادَلْتَنَا﴾", "هود: 32", "«نوح» منادى علم مفرد مبني على الضم في محل نصب."],
+      ["قرآن", "﴿يَا حَسْرَتَىٰ عَلَى مَا فَرَّطتُ فِي جَنبِ اللَّهِ﴾", "الزمر: 56", "«حسرتا» منادى منصوب مضاف إلى ياء المتكلم المقلوبة ألفًا."],
+      ["قرآن", "﴿يَا أَبَتِ إِنِّي رَأَيْتُ أَحَدَ عَشَرَ كَوْكَبًا﴾", "يوسف: 4", "«أبت» منادى منصوب والتاء عوض عن ياء المتكلم."],
+      ["قرآن", "﴿رَبِّ اغْفِرْ لِي﴾", "نوح: 28", "حُذف حرف النداء، و«رب» منادى منصوب بالفتحة المقدرة وهو مضاف إلى ياء المتكلم."]] },
+
+{ id: "جزم المضارع", c: "نحو", t: "جزم الفعل المضارع", al: "جزم المضارع ادوات الجزم لم لما لا الناهية لام الامر جواب الطلب", d: "المضارع يُجزم بأدوات جازمة، وعلامة جزمه السكون أو حذف النون أو حذف حرف العلة.",
+  p: ["أدوات تجزم فعلًا واحدًا: لم، لما، لا الناهية، لام الأمر.", "أدوات تجزم فعلين (الشرط والجواب): إن، من، ما، مهما، متى، أيان، أين، أنى، حيثما، كيفما، أي.", "علامات الجزم: السكون في الصحيح، وحذف النون في الأفعال الخمسة، وحذف حرف العلة في المعتل الآخر.", "المضارع الواقع في جواب الطلب (أمر، نهي، استفهام، تمنٍّ، عرض) يُجزم بشرط مقدر (ادرسْ تنجحْ).", "«لم» تقلب زمن المضارع إلى الماضي، و«لما» نفي مع توقع."],
+  ex: ["لم يكتبْ.", "لا تكذبْ.", "لتجتهدْ.", "لم يرموا.", "لم يدعُ."],
+  s: [["قرآن", "﴿لَمْ يَلِدْ وَلَمْ يُولَدْ﴾", "الإخلاص: 3", "«لم» حرف نفي وجزم وقلب، و«يلد» مضارع مجزوم بالسكون."],
+      ["قرآن", "﴿وَلَمَّا يَدْخُلِ الْإِيمَانُ فِي قُلُوبِكُمْ﴾", "الحجرات: 14", "«لما» جازمة، و«يدخل» مجزوم بالسكون وحرك بالكسر لالتقاء الساكنين."],
+      ["قرآن", "﴿لَا تَحْزَنْ إِنَّ اللَّهَ مَعَنَا﴾", "التوبة: 40", "«لا» ناهية جازمة، و«تحزن» مجزوم بالسكون."],
+      ["قرآن", "﴿لِيُنفِقْ ذُو سَعَةٍ مِّن سَعَتِهِ﴾", "الطلاق: 7", "اللام لام الأمر، و«ينفق» مجزوم بالسكون."],
+      ["قرآن", "﴿أَلَمْ يَجِدْكَ يَتِيمًا فَآوَىٰ﴾", "الضحى: 6", "«لم» جازمة، و«يجد» مجزوم بالسكون والكاف مفعول."],
+      ["قرآن", "﴿وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ﴾", "الإخلاص: 4", "«يكن» مجزوم بالسكون على النون بعد حذف الواو لالتقاء الساكنين."],
+      ["سنة", "«وَمَنْ لَا يَرْحَمْ لَا يُرْحَمْ»", "متفق عليه", "«من» اسم شرط جازم، و«يرحم» فعل الشرط مجزوم بلا الناهية أو النافية، و«لا يُرحم» جواب الشرط مجزوم."],
+      ["شعر", "قِفَا نَبْكِ مِنْ ذِكْرَى حَبِيبٍ وَمَنْزِلِ", "قائله: امرؤ القيس (معلقته)", "«نبكِ» فعل مضارع مجزوم في جواب الطلب (الأمر «قفا») وعلامة جزمه السكون المقدر وحُرِّك بالكسر للقافية."]] },
+
+{ id: "نصب المضارع", c: "نحو", t: "نصب الفعل المضارع", al: "نصب المضارع ان لن كي اذن حتى لام التعليل لام الجحود فاء السببية واو المعية", d: "المضارع يُنصب بأن ظاهرة أو مضمرة، وعلامة نصبه الفتحة أو حذف النون.",
+  p: ["النواصب الظاهرة: أنْ، لن، كي، إذن.", "تُضمر «أن» وجوبًا بعد: لام الجحود (ما كان ليفعلَ)، وحتى، وأو بمعنى إلى أو إلا، وفاء السببية وواو المعية بعد الطلب والنفي.", "تُضمر جوازًا بعد: لام التعليل، وواو العطف، وثم، وأو إذا سبقت باسم خالص.", "علامات النصب: الفتحة ظاهرة، أو مقدرة للتعذر في المعتل بالألف، وحذف النون في الأفعال الخمسة، وتظهر الفتحة على الياء والواو في المنقوص والمعتل بالواو والياء."],
+  ex: ["لن يكتبَ.", "أريدُ أن أقرأَ.", "جئتُ لأتعلمَ.", "سأنتظرُ حتى تحضرَ.", "لن يرموا."],
+  s: [["قرآن", "﴿لَن تَنَالُوا الْبِرَّ حَتَّىٰ تُنفِقُوا مِمَّا تُحِبُّونَ﴾", "آل عمران: 92", "«لن» تنصب «تنالوا» بحذف النون، و«تنفقوا» منصوب بأن مضمرة بعد حتى وعلامة نصبه حذف النون."],
+      ["قرآن", "﴿وَأَن تَصُومُوا خَيْرٌ لَّكُمْ﴾", "البقرة: 184", "«أن» حرف مصدري ونصب، و«تصوموا» منصوب بحذف النون، والمصدر المؤول مبتدأ."],
+      ["قرآن", "﴿لِتُخْرِجَ النَّاسَ مِنَ الظُّلُمَاتِ إِلَى النُّورِ﴾", "إبراهيم: 1", "اللام لام التعليل، و«تخرج» منصوب بأن مضمرة جوازًا بعدها."],
+      ["قرآن", "﴿كَيْ لَا يَكُونَ دُولَةً بَيْنَ الْأَغْنِيَاءِ مِنكُمْ﴾", "الحشر: 7", "«كي» حرف مصدري ونصب، و«يكون» منصوب بها."],
+      ["قرآن", "﴿لَن نَّبْرَحَ عَلَيْهِ عَاكِفِينَ حَتَّىٰ يَرْجِعَ إِلَيْنَا مُوسَىٰ﴾", "طه: 91", "«نبرح» منصوب بلن، و«يرجع» منصوب بأن مضمرة بعد حتى."],
+      ["قرآن", "﴿وَمَا كَانَ اللَّهُ لِيُعَذِّبَهُمْ وَأَنتَ فِيهِمْ﴾", "الأنفال: 33", "اللام لام الجحود، و«يعذب» منصوب بأن مضمرة وجوبًا بعد لام الجحود."],
+      ["سنة", "«لَا يُؤْمِنُ أَحَدُكُمْ حَتَّى يُحِبَّ لِأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ»", "متفق عليه", "«يحب» منصوب بأن مضمرة بعد حتى وعلامة نصبه الفتحة."],
+      ["شعر", "أَلَا أَيُّهَذَا الزَّاجِرِي أَحْضُرَ الْوَغَى  وَأَنْ أَشْهَدَ اللَّذَّاتِ هَلْ أَنْتَ مُخْلِدِي", "قائله: طرفة بن العبد", "«أحضر» منصوب بأن المحذوفة (أصله: أن أحضر)، وقد عُطف عليه «أن أشهد» الظاهرة."]] },
+
+{ id: "الممنوع من الصرف", c: "نحو", t: "الممنوع من الصرف", al: "ممنوع من الصرف غير منصرف صيغة منتهى الجموع علم اعجمي افعل", d: "اسم لا يُنوَّن ويُجر بالفتحة نيابة عن الكسرة ما لم يُضف أو يُعرَّف بأل.",
+  p: ["أسبابه: العلمية (مع التأنيث أو العجمة أو وزن الفعل أو التركيب المزجي أو زيادة الألف والنون أو العدل)، والوصفية (مع وزن أفعل، أو الألف والنون الزائدتين، أو العدل).", "ما يُمنع لعلة واحدة تقوم مقام علتين: صيغة منتهى الجموع (مساجد، مصابيح)، وألف التأنيث المقصورة (ذكرى) والممدودة (صحراء).", "إذا أُضيف الممنوع من الصرف أو دخلته «أل» جُرَّ بالكسرة (بأفضلِكم، في المساجدِ).", "يجوز صرف الممنوع للضرورة الشعرية."],
+  ex: ["صليتُ في مساجدَ كثيرةٍ.", "سلمتُ على أحمدَ.", "مررتُ بفاطمةَ.", "هذا أفضلُ منهُ."],
+  s: [["قرآن", "﴿وَآتَيْنَا دَاوُودَ زَبُورًا﴾", "النساء: 163", "«داود» علم أعجمي ممنوع من الصرف منصوب بالفتحة دون تنوين."],
+      ["قرآن", "﴿لَّهُدِّمَتْ صَوَامِعُ وَبِيَعٌ وَصَلَوَاتٌ وَمَسَاجِدُ﴾", "الحج: 40", "«صوامع» و«مساجد» ممنوعان من الصرف لأنهما على صيغة منتهى الجموع، مرفوعان بالضمة دون تنوين."],
+      ["قرآن", "﴿لِّيَشْهَدُوا مَنَافِعَ لَهُمْ﴾", "الحج: 28", "«منافع» جمع على صيغة منتهى الجموع منصوب بالفتحة دون تنوين."],
+      ["قرآن", "﴿وَإِذْ قَالَ إِبْرَاهِيمُ رَبِّ اجْعَلْ هَٰذَا الْبَلَدَ آمِنًا﴾", "البقرة: 126", "«إبراهيم» علم أعجمي ممنوع من الصرف مرفوع بالضمة."],
+      ["قرآن", "﴿فِي أَيَّامٍ مَّعْدُودَاتٍ﴾", "البقرة: 203", "للمقارنة: «أيام» جمع تكسير ينصرف لأنه ليس على صيغة منتهى الجموع (على وزن أفعال)."],
+      ["شعر", "وَيَوْمَ دَخَلْتُ الْخِدْرَ خِدْرَ عُنَيْزَةٍ  فَقَالَتْ لَكَ الْوَيْلَاتُ إِنَّكَ مُرْجِلِي", "قائله: امرؤ القيس (معلقته)", "«عنيزة» علم مؤنث ممنوع من الصرف، وقد جُرَّ بالكسرة منونًا للضرورة الشعرية."]] },
+
+{ id: "الأسماء الخمسة", c: "نحو", t: "الأسماء الخمسة", al: "الاسماء الخمسة ابو اخو حمو فو ذو", d: "أسماء ترفع بالواو، وتنصب بالألف، وتجر بالياء بشرط الإضافة.",
+  p: ["هي: أب، أخ، حم، فو (فم)، ذو، وتُرفع بالواو وتُنصب بالألف وتُجر بالياء.", "شروطها: أن تكون مفردة، مكبرة، مضافة لغير ياء المتكلم، وأن تكون «ذو» بمعنى صاحب، و«فو» خالية من الميم.", "إن أُضيفت لياء المتكلم أُعربت بحركات مقدرة (هذا أبي).", "إن كانت مثناة أُعربت إعراب المثنى، وإن جمعت جمع تكسير أُعربت بالحركات (آباء)."],
+  ex: ["جاءَ أبوكَ.", "رأيتُ أباكَ.", "مررتُ بأبيكَ.", "هذا ذو علمٍ."],
+  s: [["قرآن", "﴿وَأَبُونَا شَيْخٌ كَبِيرٌ﴾", "القصص: 23", "«أبونا» مبتدأ مرفوع بالواو لأنه من الأسماء الخمسة، وهو مضاف و«نا» مضاف إليه."],
+      ["قرآن", "﴿إِنَّ لَهُ أَبًا شَيْخًا كَبِيرًا﴾", "يوسف: 78", "«أبًا» اسم إن مؤخر منصوب بالألف لأنه من الأسماء الخمسة."],
+      ["قرآن", "﴿ارْجِعُوا إِلَىٰ أَبِيكُمْ﴾", "يوسف: 81", "«أبيكم» اسم مجرور بإلى وعلامة جره الياء لأنه من الأسماء الخمسة."],
+      ["قرآن", "﴿ذُو الْعَرْشِ الْمَجِيدُ﴾", "البروج: 15", "«ذو» خبر مرفوع بالواو لأنه من الأسماء الخمسة، وهو مضاف."],
+      ["قرآن", "﴿وَيَبْقَىٰ وَجْهُ رَبِّكَ ذُو الْجَلَالِ وَالْإِكْرَامِ﴾", "الرحمن: 27", "«ذو» نعت لـ«وجه» مرفوع بالواو."],
+      ["شعر", "إِنَّ أَبَاهَا وَأَبَا أَبَاهَا  قَدْ بَلَغَا فِي الْمَجْدِ غَايَتَاهَا", "يُنسب إلى أبي النجم ويُنسب إلى رؤبة", "استشهدوا به على لغة من يلزم «الأب» الألف في الأحوال كلها، وعلى لزوم المثنى الألف."]] },
+
+{ id: "المثنى وجمع المذكر السالم", c: "نحو", t: "المثنى وجمع المذكر السالم وجمع المؤنث السالم", al: "مثنى جمع مذكر سالم جمع مؤنث سالم الملحق بالمثنى الملحق بجمع المذكر", d: "المثنى والجمع السالم يُعربان بالحروف نيابة عن الحركات (إلا جمع المؤنث).",
+  p: ["المثنى: يُرفع بالألف ويُنصب ويُجر بالياء، وتكون نونه مكسورة.", "جمع المذكر السالم: يُرفع بالواو ويُنصب ويُجر بالياء، وتكون نونه مفتوحة.", "جمع المؤنث السالم: يُرفع بالضمة وينصب ويجر بالكسرة.", "تُحذف نون المثنى والجمع عند الإضافة (معلمو المدرسةِ، يدا زيدٍ).", "يشترط في جمع المذكر السالم: أن يكون علمًا لمذكر عاقل خاليًا من تاء التأنيث، أو صفة لمذكر عاقل لا تقبل التاء.", "ما ألحق بالمثنى: كلا وكلتا (مضافتين إلى ضمير)، واثنان واثنتان. وما ألحق بجمع المذكر: أولو، وعشرون إلى تسعين، وبنون، وأهلون، وعالمون."],
+  ex: ["جاءَ المعلمانِ.", "رأيتُ المعلمينَ.", "المعلماتُ حاضراتٌ.", "رأيتُ المعلماتِ.", "يدا زيدٍ."],
+  s: [["قرآن", "﴿قَالَ رَجُلَانِ مِنَ الَّذِينَ يَخَافُونَ﴾", "المائدة: 23", "«رجلان» فاعل مرفوع بالألف لأنه مثنى."],
+      ["قرآن", "﴿قَدْ أَفْلَحَ الْمُؤْمِنُونَ﴾", "المؤمنون: 1", "«المؤمنون» فاعل مرفوع بالواو لأنه جمع مذكر سالم."],
+      ["قرآن", "﴿إِنَّ اللَّهَ مَعَ الصَّابِرِينَ﴾", "البقرة: 153", "«الصابرين» مضاف إليه مجرور بالياء لأنه جمع مذكر سالم."],
+      ["قرآن", "﴿وَالْمُؤْمِنُونَ وَالْمُؤْمِنَاتُ بَعْضُهُمْ أَوْلِيَاءُ بَعْضٍ﴾", "التوبة: 71", "«المؤمنات» جمع مؤنث سالم مرفوع بالضمة."],
+      ["قرآن", "﴿فَإِن كَانَتَا اثْنَتَيْنِ﴾", "النساء: 176", "«اثنتين» خبر كان منصوب بالياء لأنه ملحق بالمثنى."],
+      ["قرآن", "﴿خَلَقَ اللَّهُ السَّمَاوَاتِ﴾", "العنكبوت: 44", "«السماوات» جمع مؤنث سالم منصوب بالكسرة نيابة عن الفتحة."]] },
+
+{ id: "الأفعال الخمسة", c: "نحو", t: "الأفعال الخمسة", al: "الافعال الخمسة يفعلان تفعلان يفعلون تفعلون تفعلين ثبوت النون حذف النون", d: "كل فعل مضارع اتصلت به ألف الاثنين أو واو الجماعة أو ياء المخاطبة.",
+  p: ["تُرفع بثبوت النون وتُنصب وتُجزم بحذفها.", "الصيغ: يفعلان، تفعلان، يفعلون، تفعلون، تفعلين.", "نون الأفعال الخمسة تُحذف في النصب والجزم، وتبقى في الرفع.", "إذا اتصلت بنون النسوة (يفعلن) ليست من الأفعال الخمسة وهي مبنية على السكون.", "قد تحذف النون في الرفع تخفيفًا لضرورة أو للتوكيد (تأمرونني: تأمروني بنون واحدة)."],
+  ex: ["الطلابُ يكتبونَ.", "لن يكتبوا.", "لم يكتبوا.", "أنتِ تكتبينَ.", "لن تكتبي."],
+  s: [["قرآن", "﴿يُحِبُّونَ أَن يَتَطَهَّرُوا﴾", "التوبة: 108", "«يحبون» مرفوع بثبوت النون، و«يتطهروا» منصوب بأن وحذف النون."],
+      ["قرآن", "﴿فَإِن لَّمْ تَفْعَلُوا وَلَن تَفْعَلُوا﴾", "البقرة: 24", "«لم» جازمة و«لن» ناصبة، والفعل في الموضعين منصوب أو مجزوم بحذف النون."],
+      ["قرآن", "﴿لَن تَنَالُوا الْبِرَّ حَتَّىٰ تُنفِقُوا﴾", "آل عمران: 92", "حذف النون في «تنالوا» و«تنفقوا» للنصب."],
+      ["قرآن", "﴿وَأَن تَصُومُوا خَيْرٌ لَّكُمْ﴾", "البقرة: 184", "«تصوموا» منصوب بأن وعلامة نصبه حذف النون."],
+      ["قرآن", "﴿قَالَ أَتُحَاجُّونِّي فِي اللَّهِ﴾", "الأنعام: 80", "«تحاجوني» أصله تحاجونني، أدغمت نون الرفع مع نون الوقاية (بإدغام النونين)."]] },
+
+{ id: "أسلوب الشرط", c: "نحو", t: "أسلوب الشرط", al: "الشرط فعل الشرط جواب الشرط ادوات الشرط ان اذا لو لولا من ما مهما اقتران الجواب بالفاء", d: "ربط جملتين بأداة شرط بحيث يتوقف حصول الثانية (الجواب) على حصول الأولى (الشرط).",
+  p: ["أدوات الشرط الجازمة: إن، من، ما، مهما، متى، أيان، أين، أنى، حيثما، كيفما، أي، إذما.", "غير الجازمة: إذا، لو، لولا، لوما، كلما، أما.", "فعلا الشرط والجواب يُجزمان بالأداة الجازمة إن كانا مضارعين، ويُبنيان إن كانا ماضيين وتكون جملتاهما في محل جزم.", "يجب اقتران الجواب بالفاء إذا لم يصلح أن يكون شرطًا: كالجملة الاسمية، والفعلية الطلبية، والمقرونة بقد أو السين أو سوف أو لن أو ما.", "يجوز حذف الجواب إذا دلّ عليه ما قبل الشرط (أنت ناجح إن اجتهدت)."],
+  v: "اختلف النحاة في عامل الجزم في الجواب: قيل الأداة وفعل الشرط معًا، وقيل فعل الشرط وحده، وقيل الأداة وحدها.", ex: ["إن تجتهدْ تنجحْ.", "من يجتهدْ ينجحْ.", "إن اجتهدتَ فأنت ناجحٌ.", "إذا جاءَ الصيفُ سافرنا.", "لو اجتهدتَ لنجحتَ."],
+  s: [["قرآن", "﴿وَإِن تَصْبِرُوا وَتَتَّقُوا لَا يَضُرُّكُمْ كَيْدُهُمْ شَيْئًا﴾", "آل عمران: 120", "«إن» شرطية جازمة، و«تصبروا» و«تتقوا» فعلا الشرط مجزومان بحذف النون، و«لا يضركم» جواب الشرط."],
+      ["قرآن", "﴿مَن يَعْمَلْ سُوءًا يُجْزَ بِهِ﴾", "النساء: 123", "«من» اسم شرط جازم، و«يعمل» فعل الشرط مجزوم، و«يجز» جواب الشرط مجزوم وحذفت الياء للجزم."],
+      ["قرآن", "﴿أَيْنَمَا تَكُونُوا يُدْرِكْكُمُ الْمَوْتُ﴾", "النساء: 78", "«أينما» اسم شرط جازم ظرف مكان، «تكونوا» فعل الشرط و«يدرككم» جوابه."],
+      ["قرآن", "﴿لَوْ كَانَ فِيهِمَا آلِهَةٌ إِلَّا اللَّهُ لَفَسَدَتَا﴾", "الأنبياء: 22", "«لو» حرف شرط غير جازم، واقترن الجواب بالام لأنه ماضٍ مثبت."],
+      ["قرآن", "﴿وَإِن يَمْسَسْكَ اللَّهُ بِضُرٍّ فَلَا كَاشِفَ لَهُ إِلَّا هُوَ﴾", "الأنعام: 17", "اقترن الجواب بالفاء لأنه جملة اسمية."],
+      ["قرآن", "﴿إِذَا جَاءَ نَصْرُ اللَّهِ وَالْفَتْحُ﴾", "النصر: 1", "«إذا» ظرف لما يستقبل من الزمان متضمن معنى الشرط غير جازم، وفعل الشرط ماضٍ."],
+      ["سنة", "«مَنْ يُرِدِ اللَّهُ بِهِ خَيْرًا يُفَقِّهْهُ فِي الدِّينِ»", "متفق عليه", "«من» شرطية، «يرد» فعل الشرط مجزوم، «يفقهه» جوابه مجزوم."],
+      ["سنة", "«مَنْ كَانَ يُؤْمِنُ بِاللَّهِ وَالْيَوْمِ الْآخِرِ فَلْيَقُلْ خَيْرًا أَوْ لِيَصْمُتْ»", "متفق عليه", "اقترن الجواب بالفاء لأنه جملة طلبية (لام الأمر)."],
+      ["شعر", "وَمَهْمَا تَكُنْ عِنْدَ امْرِئٍ مِنْ خَلِيقَةٍ  وَإِنْ خَالَهَا تَخْفَى عَلَى النَّاسِ تُعْلَمِ", "قائله: زهير بن أبي سلمى (معلقته)", "«مهما» اسم شرط جازم في محل رفع مبتدأ، و«تكن» فعل الشرط، و«تعلم» جوابه مجزوم وكُسر للقافية."],
+      ["شعر", "وَمَنْ لَا يَذُدْ عَنْ حَوْضِهِ بِسِلَاحِهِ  يُهَدَّمْ وَمَنْ لَا يَظْلِمِ النَّاسَ يُظْلَمِ", "قائله: زهير بن أبي سلمى (معلقته)", "«من» اسم شرط جازم في الموضعين، والأفعال بعدها مجزومة."]] },
+
+{ id: "التعجب", c: "نحو", t: "التعجب", al: "تعجب ما افعله افعل به", d: "أسلوب يدل على استعظام شيء ظاهر المزية، وله صيغتان قياسيتان: «ما أفعلَهُ» و«أفعِلْ به».",
+  p: ["«ما أفعلَهُ»: «ما» نكرة تامة بمعنى شيء مبتدأ، و«أفعل» فعل ماضٍ جامد، والمتعجَّب منه مفعول به منصوب، والجملة خبر المبتدأ.", "«أفعِلْ به»: «أفعل» فعل ماضٍ جاء على صيغة الأمر، والباء حرف جر زائد، والمجرور فاعل لفظًا مرفوع محلًا.", "شروط التعجب القياسي: فعل ثلاثي تام متصرف مثبت قابل للتفاضل مبني للمعلوم.", "فإن لم تتوفر الشروط توصل إليه بـ«ما أشدَّ» و«أشدد بـ» ثم المصدر (ما أشدَّ استخراجَه)."],
+  ex: ["ما أجملَ السماءَ!", "ما أروعَ العلمَ!", "أجملْ بالربيعِ!", "ما أشدَّ احمرارَهُ!"],
+  s: [["قرآن", "﴿فَمَا أَصْبَرَهُمْ عَلَى النَّارِ﴾", "البقرة: 175", "«ما» تعجبية مبتدأ، و«أصبر» فعل ماضٍ جامد للتعجب، والهاء والميم مفعول به."],
+      ["قرآن", "﴿قُتِلَ الْإِنسَانُ مَا أَكْفَرَهُ﴾", "عبس: 17", "«ما أكفره» جملة تعجب: «ما» مبتدأ و«أكفر» فعل ماضٍ للتعجب والهاء مفعول به."],
+      ["قرآن", "﴿أَسْمِعْ بِهِمْ وَأَبْصِرْ﴾", "مريم: 38", "صيغة التعجب «أفعِلْ به»: «أسمع» فعل ماضٍ جاء بلفظ الأمر، والباء زائدة والهاء والميم فاعل."],
+      ["قرآن", "﴿كَبُرَتْ كَلِمَةً تَخْرُجُ مِنْ أَفْوَاهِهِمْ﴾", "الكهف: 5", "«كبرت» فعل للتعجب على غير القياس بمعنى ما أكبرها."]] },
+
+{ id: "المدح والذم", c: "نحو", t: "أسلوب المدح والذم", al: "نعم بئس حبذا ساء المخصوص بالمدح", d: "أفعال جامدة لإنشاء المدح (نعم، حبذا) والذم (بئس، لا حبذا، ساء).",
+  p: ["بعد «نعم» و«بئس» فاعل مرفوع (معرف بأل أو مضاف إلى معرف بأل أو ضمير مستتر مفسر بتمييز)، ثم المخصوص بالمدح أو الذم.", "المخصوص مبتدأ مؤخر والجملة قبله خبر، أو خبر لمبتدأ محذوف.", "«حبذا»: فعل وفاعل (ذا)، والمخصوص بعدها مبتدأ مؤخر أو خبر لمحذوف."],
+  ex: ["نعمَ الرجلُ زيدٌ.", "بئسَ الخلقُ الكذبُ.", "نعمَ رجلًا زيدٌ.", "حبذا العلمُ."],
+  s: [["قرآن", "﴿نِعْمَ الْعَبْدُ إِنَّهُ أَوَّابٌ﴾", "ص: 30", "«العبد» فاعل نعم، والمخصوص بالمدح محذوف تقديره أيوب."],
+      ["قرآن", "﴿نِعْمَ الْمَوْلَىٰ وَنِعْمَ النَّصِيرُ﴾", "الأنفال: 40", "«المولى» و«النصير» فاعلان معرفان بأل، والمخصوص محذوف تقديره الله."],
+      ["قرآن", "﴿بِئْسَ الشَّرَابُ وَسَاءَتْ مُرْتَفَقًا﴾", "الكهف: 29", "«الشراب» فاعل بئس، و«ساءت» فعل ذم، و«مرتفقًا» تمييز."],
+      ["قرآن", "﴿بِئْسَ لِلظَّالِمِينَ بَدَلًا﴾", "الكهف: 50", "«بدلًا» تمييز، وفاعل بئس ضمير مستتر وجوبًا."],
+      ["سنة", "«نِعْمَ الْمَالُ الصَّالِحُ لِلرَّجُلِ الصَّالِحِ»", "رواه أحمد", "«المال» فاعل نعم، و«الصالح» نعت، والمخصوص بالمدح مقدر."]] },
+
+{ id: "الأسماء الموصولة", c: "نحو", t: "الأسماء الموصولة", al: "الاسم الموصول الذي التي الذين صلة الموصول العائد من ما", d: "أسماء مبنية تحتاج إلى جملة (صلة) وعائد يربطها بها.",
+  p: ["الخاصة: الذي، التي، اللذان، اللتان، الذين، اللاتي، اللواتي.", "المشتركة: من، ما، أي، أل، ذو (الطائية)، وذا بعد «ما» أو «من» الاستفهاميتين.", "صلة الموصول جملة أو شبه جملة لا محل لها من الإعراب، وتشتمل على ضمير عائد على الموصول مطابق له.", "يجوز حذف العائد إذا كان منصوبًا بفعل أو وصف (الذي رأيتُ)، وبشروط في المجرور.", "المثنى منها يُعرب إعراب المثنى (اللذانِ، اللذينِ) والباقي مبني."],
+  ex: ["جاءَ الذي نجحَ.", "رأيتُ الذينَ اجتهدوا.", "أحبُّ ما تحبُّ.", "أكرمتُ من أكرمَني."],
+  s: [["قرآن", "﴿الَّذِي خَلَقَكُمْ مِّن نَّفْسٍ وَاحِدَةٍ﴾", "الأعراف: 189", "«الذي» اسم موصول مبني في محل رفع مبتدأ أو بدل، وجملة «خلقكم» صلته لا محل لها."],
+      ["قرآن", "﴿وَالَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ﴾", "البقرة: 82", "«الذين» اسم موصول في محل رفع مبتدأ، وجملة «آمنوا» صلة لا محل لها."],
+      ["قرآن", "﴿وَمَا تُقَدِّمُوا لِأَنفُسِكُم مِّنْ خَيْرٍ تَجِدُوهُ عِندَ اللَّهِ﴾", "البقرة: 110", "«ما» اسم شرط جازم مفعول به مقدم، وليست موصولة، فيُقارن بين الشرطية والموصولة."],
+      ["قرآن", "﴿وَمَن يَتَّقِ اللَّهَ يَجْعَل لَّهُ مَخْرَجًا﴾", "الطلاق: 2", "«من» اسم شرط جازم، وقد تكون موصولة في نحو: ومن في السماوات."],
+      ["قرآن", "﴿أَرَأَيْتَ الَّذِي يُكَذِّبُ بِالدِّينِ﴾", "الماعون: 1", "«الذي» مفعول به أول، وجملة «يكذب» صلته."]] },
+
+{ id: "الضمائر", c: "نحو", t: "الضمائر", al: "ضمير منفصل متصل مستتر الضمائر", d: "الضمير اسم جامد مبني يدل على متكلم أو مخاطب أو غائب.",
+  p: ["المنفصلة للرفع: أنا، نحن، أنتَ، أنتِ، أنتما، أنتم، أنتنَّ، هو، هي، هما، هم، هنَّ.", "المنفصلة للنصب: إياي، إيانا، إياك، إياكما، إياكم، إياه، إياها...", "المتصلة: تاء الفاعل، ألف الاثنين، واو الجماعة، نون النسوة، ياء المخاطبة (رفع فقط)؛ نا (رفع ونصب وجر)؛ كاف وهاء وياء (نصب وجر).", "المستتر: وجوبًا (أقوم، نقوم، تقوم أنتَ، قم) أو جوازًا (محمد يكتب: هو)."],
+  ex: ["أنا طالبٌ.", "أكرمتُكَ.", "كتابُهُ.", "إياكَ نعبدُ.", "يكتبُ."],
+  s: [["قرآن", "﴿إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ﴾", "الفاتحة: 5", "«إياك» ضمير منفصل في محل نصب مفعول به مقدم."],
+      ["قرآن", "﴿قُلْ هُوَ اللَّهُ أَحَدٌ﴾", "الإخلاص: 1", "«هو» ضمير شأن في محل رفع مبتدأ."],
+      ["قرآن", "﴿ذَٰلِكَ الْكِتَابُ لَا رَيْبَ فِيهِ﴾", "البقرة: 2", "الهاء ضمير متصل في محل جر بحرف الجر، يعود على الكتاب."],
+      ["قرآن", "﴿وَإِنَّا لَهُ لَحَافِظُونَ﴾", "الحجر: 9", "«نا» ضمير متصل في محل نصب اسم إن."]] },
+
+{ id: "أسماء الإشارة", c: "نحو", t: "أسماء الإشارة", al: "اسم اشارة هذا هذه ذلك تلك هؤلاء اولئك", d: "أسماء مبنية تدل على معين بإشارة حسية أو معنوية.",
+  p: ["للقريب: هذا، هذه، هذان، هاتان، هؤلاء. وللمتوسط: ذاك، ذلك (بالكاف). وللبعيد: ذلك، تلك، أولئك (باللام والكاف).", "المثنى منها يُعرب إعراب المثنى (هذانِ، هذينِ) والباقي مبني.", "يأتي بعد اسم الإشارة اسم معرف بأل يُعرب نعتًا أو بدلًا أو عطف بيان (هذا الرجلُ)."],
+  ex: ["هذا كتابٌ.", "ذلكَ الكتابُ.", "أولئكَ المؤمنونَ.", "هاتانِ طالبتانِ."],
+  s: [["قرآن", "﴿ذَٰلِكَ الْكِتَابُ لَا رَيْبَ فِيهِ﴾", "البقرة: 2", "«ذلك» اسم إشارة في محل رفع مبتدأ، و«الكتاب» خبر أو بدل."],
+      ["قرآن", "﴿أُولَٰئِكَ عَلَىٰ هُدًى مِّن رَّبِّهِمْ﴾", "البقرة: 5", "«أولئك» اسم إشارة مبني في محل رفع مبتدأ."],
+      ["قرآن", "﴿إِنَّ هَٰذَانِ لَسَاحِرَانِ﴾", "طه: 63", "«هذان» اسم إن بلغة الألف (قراءة)، وبالتشديد «إنّ هذين» في قراءة أخرى."],
+      ["قرآن", "﴿هَٰذَا بَيَانٌ لِّلنَّاسِ﴾", "آل عمران: 138", "«هذا» اسم إشارة مبتدأ، و«بيان» خبر."]] },
+
+/* ---- الصرف ---- */
+{ id: "الميزان الصرفي", c: "صرف", t: "الميزان الصرفي", al: "الميزان الصرفي وزن الكلمة ف ع ل الاصل والزائد", d: "ميزان تُعرف به أحرف الكلمة الأصلية والزائدة وهيئتها بمقابلتها بحروف «فعل».",
+  p: ["الحرف الأول من الكلمة يقابل الفاء، والثاني العين، والثالث اللام؛ وما زاد على ثلاثة أصول كرر لامه (فَعْلَلَ).", "الأحرف الزائدة تُذكر في الميزان بلفظها (كاتب: فاعل، استخرج: استفعل).", "الحرف المبدل أو المحذوف يوزن كما لو كان موجودًا بالأصل (قال: فَعَلَ، يد: فَعْ).", "حروف الزيادة مجموعة في «سألتمونيها»."],
+  ex: ["كتب: فَعَلَ", "كاتب: فاعل", "مكتوب: مفعول", "استخرج: استفعل", "مسجد: مَفْعِل"],
+  s: [["قرآن", "﴿فَاسْتَغْفِرْ لَهُمْ﴾", "آل عمران: 159", "«استغفر»: استفعل، السين والتاء زائدتان وجذره (غ ف ر)."],
+      ["قرآن", "﴿وَهُوَ الَّذِي يَقْبَلُ التَّوْبَةَ عَنْ عِبَادِهِ﴾", "الشورى: 25", "«يقبل»: يفعل، «التوبة»: الفعلة، «عباده»: فِعاله."],
+      ["نثر", "«قَامَ وَقَعَدَ وَأَكَلَ وَشَرِبَ»", "من أمثلة العرب في الأفعال", "كل فعل منها على وزن «فَعَلَ» أو «فَعِلَ»، وهما بابان في الثلاثي المجرد."]] },
+
+{ id: "الفعل المجرد والمزيد", c: "صرف", t: "الفعل المجرد والمزيد", al: "المجرد المزيد افعل فعل فاعل تفعل انفعل افتعل استفعل الثلاثي الرباعي", d: "المجرد: ما كانت أحرفه كلها أصلية. والمزيد: ما زيد على أصوله حرف أو أكثر.",
+  p: ["الثلاثي المجرد ستة أبواب بحسب حركة عين الماضي والمضارع: فَعَلَ يَفْعُلُ، فَعَلَ يَفْعِلُ، فَعَلَ يَفْعَلُ، فَعِلَ يَفْعَلُ، فَعِلَ يَفْعِلُ، فَعُلَ يَفْعُلُ.", "المزيد بحرف: أفعل (أكرم)، فعّل (علّم)، فاعل (قاتل).", "المزيد بحرفين: انفعل (انكسر)، افتعل (اجتهد)، افعلّ (احمرّ)، تفعّل (تعلّم)، تفاعل (تقابل).", "المزيد بثلاثة: استفعل (استخرج)، افعوعل (اخشوشن)، افعالّ (احمارّ)، افعوّل (اجلوّذ).", "الرباعي المجرد: فعلل (دحرج)، ومزيده: تفعلل (تدحرج)، افعنلل (احرنجم)."],
+  ex: ["كتبَ، أكرمَ، علّمَ، قاتلَ، انكسرَ، اجتهدَ، تعلّمَ، تقابلَ، استخرجَ، دحرجَ."],
+  s: [["قرآن", "﴿أَنزَلَ اللَّهُ﴾", "البقرة: 90", "«أنزل» على وزن أفعل: ثلاثي مزيد بالهمزة، وجذره (ن ز ل)."],
+      ["قرآن", "﴿وَعَلَّمَ آدَمَ الْأَسْمَاءَ﴾", "البقرة: 31", "«علّم» على وزن فعّل: ثلاثي مزيد بتضعيف العين."],
+      ["قرآن", "﴿إِنَّ الَّذِينَ آمَنُوا وَالَّذِينَ هَادُوا﴾", "البقرة: 62", "«آمنوا» من أمن على وزن أفعل (الهمزة المدّية)."],
+      ["قرآن", "﴿وَاسْتَغْفِرُوا اللَّهَ﴾", "البقرة: 199", "«استغفروا» على وزن استفعلوا، مزيد بثلاثة أحرف."],
+      ["قرآن", "﴿ثُمَّ ارْتَدُّوا عَلَىٰ أَدْبَارِهِمْ﴾", "محمد: 25", "«ارتدّوا» على وزن افتعلوا من ردّ، مزيد بالألف والتاء."]] },
+
+{ id: "الإعلال", c: "صرف", t: "الإعلال (بالقلب والحذف والتسكين)", al: "اعلال بالقلب بالحذف بالتسكين قال باع دعا رمى حروف العلة", d: "تغيير يلحق حرف العلة (الألف والواو والياء) بقلبه أو حذفه أو تسكينه لتخفيف النطق.",
+  p: ["الإعلال بالقلب: تقلب الواو والياء ألفًا إذا تحركتا وانفتح ما قبلهما (قول → قال، بيع → باع).", "تقلب الواو ياءً إذا سكنت بعد كسرة (ميزان من وزن)، وتقلب الياء واوًا إذا سكنت بعد ضمة (موقن من يقن).", "الإعلال بالحذف: يُحذف حرف العلة عند الجزم أو التقاء الساكنين (لم يقلْ، لم يدعُ، قلتُ).", "الإعلال بالتسكين: تُسكَّن الواو والياء المتحركتان المضموم أو المكسور ما قبلهما (يقولُ: يَقْوُلُ → يَقُولُ، يرمي: يَرْمِيُ → يَرْمِي).", "في الماضي الأجوف إذا اتصل به ضمير رفع متحرك حُذفت عينه: قال → قلتُ (بضم القاف)، باع → بعتُ (بكسر الباء)."],
+  ex: ["قالَ ← قَوَلَ", "باعَ ← بَيَعَ", "ميزانٌ ← مِوْزانٌ", "يقولُ", "قُلْتُ"],
+  s: [["قرآن", "﴿قَالَ رَبِّ إِنِّي دَعَوْتُ قَوْمِي لَيْلًا وَنَهَارًا﴾", "نوح: 5", "«قال» أصله قَوَلَ فقلبت الواو ألفًا، و«دعوت» ناقص واوي رُدَّت واوه عند اتصاله بتاء الفاعل."],
+      ["قرآن", "﴿وَقَالَتِ الْيَهُودُ يَدُ اللَّهِ مَغْلُولَةٌ﴾", "المائدة: 64", "«قالت» أصله قَوَلَتْ، قلبت الواو ألفًا لتحركها وانفتاح ما قبلها."],
+      ["قرآن", "﴿وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ﴾", "الإخلاص: 4", "«يكن» أصلها يكون، حذفت الواو عند الجزم لالتقاء الساكنين."],
+      ["قرآن", "﴿يَوْمَ يَدْعُو الدَّاعِ﴾", "القمر: 6", "«الداع» حُذفت ياؤه تخفيفًا في الوقف أو للفاصلة، وهو اسم فاعل من دعا ناقص."],
+      ["قرآن", "﴿أَلَمْ يَجِدْكَ يَتِيمًا فَآوَىٰ﴾", "الضحى: 6", "«آوى» ناقص قلبت ياؤه ألفًا لتحركها وانفتاح ما قبلها."]] },
+
+{ id: "الإبدال", c: "صرف", t: "الإبدال", al: "ابدال ابدال التاء طاء افتعل اصطبر ازدجر اتعد", d: "جعل حرف مكان آخر مع بقاء بقية حروف الكلمة، ويُقصد به غالبًا التسهيل.",
+  p: ["حروف الإبدال: «هدأتَ موطيًا».", "إبدال تاء الافتعال طاءً بعد حروف الإطباق (ص، ض، ط، ظ): اصطبر، اضطرب، اطّلب.", "إبدالها دالًا بعد الدال والذال والزاي: ازدحم، ادّكر، ادّان.", "إبدال الفاء المعتلة تاءً: اتّعد (من وعد)، اتّصل (من وصل).", "إبدال الهمزة واوًا أو ياءً: آمن، أومن، إيمان."],
+  ex: ["اصْتَبَرَ ← اصطبرَ", "ازْتَحَمَ ← ازدحمَ", "اوْتَعَدَ ← اتّعدَ"],
+  s: [["قرآن", "﴿وَاصْطَبِرْ لِعِبَادَتِهِ﴾", "مريم: 65", "«اصطبر» أصله اصتبر، أبدلت تاء الافتعال طاءً لوقوعها بعد الصاد المطبقة."],
+      ["قرآن", "﴿وَقَالُوا مَجْنُونٌ وَازْدُجِرَ﴾", "القمر: 9", "«ازدجر» أصله ازتجر، أبدلت التاء دالًا بعد الزاي."],
+      ["قرآن", "﴿وَادَّكَرَ بَعْدَ أُمَّةٍ﴾", "يوسف: 45", "«ادّكر» أصله اذتكر، أبدلت التاء دالًا ثم أدغمت الذال في الدال."],
+      ["قرآن", "﴿ثُمَّ اتَّخَذْتُمُ الْعِجْلَ﴾", "البقرة: 51", "«اتخذتم» أصله ائتخذ، أبدلت الهمزة تاءً وأدغمت."]] },
+
+{ id: "الإدغام", c: "صرف", t: "الإدغام", al: "ادغام مدّ ردّ المضعف ادغام المثلين", d: "إدخال حرف في حرف مثله أو مقاربه بحيث يصيران حرفًا واحدًا مشددًا.",
+  p: ["يجب الإدغام في المضعف إذا تحرك الثاني (مدَّ، يمدُّ) ما لم يتصل به ضمير رفع متحرك.", "يمتنع الإدغام إذا اتصل بالفعل ضمير رفع متحرك (مددتُ، مددنا) أو نون النسوة.", "يجوز الإدغام وفكه في المجزوم (لم يمدَّ / لم يمدُدْ) وفي الأمر (مُدَّ / امدُدْ).", "الإدغام الكبير: إدغام متحرك في متحرك (يمدُّ)، والصغير: إدغام ساكن في متحرك."],
+  ex: ["مدَّ، يمدُّ، مُدَّ.", "مددتُ.", "اشتدَّ.", "لم يمدَّ / لم يمدُدْ."],
+  s: [["قرآن", "﴿وَمَن يُشَاقِّ اللَّهَ﴾", "الأنفال: 13", "«يشاقّ» مجزوم بالسكون المقدر، وقد أُدغم المثلان مع الجزم."],
+      ["قرآن", "﴿وَمَن يَرْتَدِدْ مِنكُمْ عَن دِينِهِ﴾", "البقرة: 217", "فُكَّ الإدغام في المجزوم: «يرتدد»."],
+      ["قرآن", "﴿وَمَن يَرْتَدَّ مِنكُمْ عَن دِينِهِ﴾", "المائدة: 54", "قراءة بالإدغام في المجزوم: «يرتدّ»."],
+      ["قرآن", "﴿مَدَّ الظِّلَّ﴾", "الفرقان: 45", "«مدَّ» مضعف أدغمت دالاه."]] },
+
+{ id: "اسم الفاعل واسم المفعول", c: "صرف", t: "اسم الفاعل واسم المفعول", al: "اسم الفاعل اسم المفعول صيغ المبالغة الصفة المشبهة اسم التفضيل", d: "مشتقان يدلان على من قام بالفعل (الفاعل) ومن وقع عليه الفعل (المفعول).",
+  p: ["اسم الفاعل من الثلاثي على وزن فاعل (كاتب)، ومن غيره على وزن المضارع بميم مضمومة وكسر ما قبل الآخر (مُكرِم، مُستخرِج).", "اسم المفعول من الثلاثي على وزن مفعول (مكتوب)، ومن غيره بميم مضمومة وفتح ما قبل الآخر (مُكرَم، مستخرَج).", "الصفة المشبهة تدل على ثبوت الصفة: فَعِل (فرِح)، أفعل (أحمر)، فعيل (جميل)، فعلان (عطشان).", "صيغ المبالغة: فعّال، فعول، مفعال، فعيل، فعِل.", "اسم التفضيل على وزن أفعل (أكبر)، وصيغته للمؤنث فُعلى (كبرى)، ويُصاغ بشروط التعجب نفسها."],
+  ex: ["كتبَ ← كاتبٌ ← مكتوبٌ", "أكرمَ ← مُكرِمٌ ← مُكرَمٌ", "غفرَ ← غفورٌ", "كبُرَ ← أكبرُ"],
+  s: [["قرآن", "﴿وَاللَّهُ غَفُورٌ رَّحِيمٌ﴾", "البقرة: 173", "«غفور» صيغة مبالغة على فعول، و«رحيم» صفة مشبهة على فعيل."],
+      ["قرآن", "﴿وَهُوَ الْخَلَّاقُ الْعَلِيمُ﴾", "الحجر: 86", "«الخلاق» صيغة مبالغة على فعّال."],
+      ["قرآن", "﴿إِنَّ اللَّهَ فَالِقُ الْحَبِّ وَالنَّوَىٰ﴾", "الأنعام: 95", "«فالق» اسم فاعل من فلق، مضاف إلى «الحب»."],
+      ["قرآن", "﴿أَنَا أَكْثَرُ مِنكَ مَالًا﴾", "الكهف: 34", "«أكثر» اسم تفضيل على وزن أفعل، و«مالًا» تمييز."],
+      ["قرآن", "﴿ذَٰلِكَ يَوْمٌ مَّجْمُوعٌ لَّهُ النَّاسُ﴾", "هود: 103", "«مجموع» اسم مفعول من جمع، و«الناس» نائب فاعل له."]] },
+
+{ id: "المصدر", c: "صرف", t: "المصدر وأنواعه", al: "مصدر مصدر صريح مصدر مؤول مصدر ميمي مصدر مرة مصدر هيئة", d: "اسم يدل على الحدث مجردًا من الزمان، وهو أصل الاشتقاق عند البصريين.",
+  p: ["مصادر الثلاثي سماعية كثيرة الأوزان: فَعْل، فُعُول، فِعالة، فَعَلان، فُعال، ...", "مصادر غير الثلاثي قياسية: أفعل → إفعال، فعّل → تفعيل، فاعل → مفاعلة، تفعّل → تفعّل، استفعل → استفعال.", "المصدر الميمي: ميم زائدة في أوله (مَضرِب، مَكتب).", "مصدر المرة على فَعْلة (ضربة)، ومصدر الهيئة على فِعْلة (جِلسة).", "المصدر المؤول: أن + الفعل، أو أنّ + اسمها وخبرها، أو ما المصدرية."],
+  ex: ["كتبَ كتابةً.", "أكرمَ إكرامًا.", "علّمَ تعليمًا.", "جلستُ جِلسةَ المتعبِ.", "يسرُّني أن تنجحَ."],
+  s: [["قرآن", "﴿وَكَلَّمَ اللَّهُ مُوسَىٰ تَكْلِيمًا﴾", "النساء: 164", "«تكليمًا» مصدر فعّل على تفعيل."],
+      ["قرآن", "﴿وَتَبَتَّلْ إِلَيْهِ تَبْتِيلًا﴾", "المزمل: 8", "«تبتيلًا» مصدر تفعّل، جاء على تفعيل خلافًا للقياس."],
+      ["قرآن", "﴿وَأَنبَتَهَا نَبَاتًا حَسَنًا﴾", "آل عمران: 37", "«نباتًا» اسم مصدر نائب عن إنبات."],
+      ["قرآن", "﴿وَأَن تَصُومُوا خَيْرٌ لَّكُمْ﴾", "البقرة: 184", "«أن تصوموا» مصدر مؤول في محل رفع مبتدأ، تقديره: صومكم."],
+      ["قرآن", "﴿وَقُل رَّبِّ أَدْخِلْنِي مُدْخَلَ صِدْقٍ﴾", "الإسراء: 80", "«مدخل» مصدر ميمي من أدخل."]] },
+
+{ id: "جمع التكسير", c: "صرف", t: "جمع التكسير", al: "جمع تكسير جموع القلة والكثرة صيغة منتهى الجموع افعال افعلة فعال فعول", d: "جمع يتغير فيه بناء المفرد، وهو سماعي في غالبه.",
+  p: ["جموع القلة (من 3 إلى 10): أفعُل (أكلب)، أفعال (أقلام)، أفعِلة (أطعمة)، فِعلة (فتية).", "جموع الكثرة: فُعُل (كتب)، فِعال (رجال)، فُعول (قلوب)، فُعَلاء (علماء)، أفعلاء (أصدقاء)، فَعالِل ومفاعل ومفاعيل (صيغ منتهى الجموع).", "صيغ منتهى الجموع (مفاعل ومفاعيل) تمنع من الصرف.", "يجمع المفرد جمعًا مكسرًا فيعامل معاملة المفرد المؤنث في الإعراب أحيانًا (الكتبُ جديدةٌ)."],
+  ex: ["قلم ← أقلام", "كتاب ← كتب", "رجل ← رجال", "مسجد ← مساجد", "مصباح ← مصابيح"],
+  s: [["قرآن", "﴿وَلِلَّهِ الْأَسْمَاءُ الْحُسْنَىٰ﴾", "الأعراف: 180", "«أسماء» جمع اسم على أفعال (جمع قلة)."],
+      ["قرآن", "﴿إِنَّ الْمُلُوكَ إِذَا دَخَلُوا قَرْيَةً أَفْسَدُوهَا﴾", "النمل: 34", "«ملوك» جمع ملك على فُعول (جمع كثرة)."],
+      ["قرآن", "﴿وَزَيَّنَّا السَّمَاءَ الدُّنْيَا بِمَصَابِيحَ﴾", "فصلت: 12", "«مصابيح» على صيغة منتهى الجموع (مفاعيل)، ممنوع من الصرف مجرور بالفتحة."],
+      ["قرآن", "﴿وَأُحْضِرَتِ الْأَنفُسُ الشُّحَّ﴾", "النساء: 128", "«الأنفس» جمع نفس على أفعُل (جمع قلة)."]] },
+
+{ id: "التصغير", c: "صرف", t: "التصغير", al: "تصغير فعيل فعيعل فعيعيل", d: "تغيير في بنية الاسم يفيد التقليل أو التحقير أو التحبب أو التقريب.",
+  p: ["الثلاثي على وزن فُعَيل (قلم → قُلَيم).", "الرباعي على وزن فُعَيعِل (جعفر → جُعَيفِر).", "الخماسي على وزن فُعَيعيل (مصباح → مُصَيبيح).", "تُرد الألف والواو المنقلبتان إلى أصلهما (باب → بُوَيب)، وتُحذف ياء المنقوص الأخيرة، وتُقلب الألف الزائدة واوًا (كاتب → كُوَيتب).", "إذا كان الاسم مؤنثًا ثلاثيًّا بلا علامة زيدت تاء (شمس → شُمَيسة، عين → عُيَينة)."],
+  ex: ["كتاب ← كُتَيِّب", "رجل ← رُجَيل", "شمس ← شُمَيسة", "مسجد ← مُسَيجد"],
+  s: [["قرآن", "﴿وَإِذْ قَالَ لُقْمَانُ لِابْنِهِ وَهُوَ يَعِظُهُ يَا بُنَيَّ لَا تُشْرِكْ بِاللَّهِ﴾", "لقمان: 13", "«بُنَيّ» تصغير «ابن» على فُعَيل للتحبب والشفقة، وهو منادى منصوب بالفتحة المقدرة."],
+      ["قرآن", "﴿يَا بُنَيَّ أَقِمِ الصَّلَاةَ وَأْمُرْ بِالْمَعْرُوفِ﴾", "لقمان: 17", "تصغير التحبب في «بُنَيّ» وقد أضيف إلى ياء المتكلم المحذوفة."]] },
+
+{ id: "النسب", c: "صرف", t: "النسب", al: "نسب ياء النسبة المنسوب", d: "إلحاق ياء مشددة بآخر الاسم مع كسر ما قبلها لنسبته إلى شيء.",
+  p: ["تُزاد ياء مشددة في آخر الاسم ويُكسر ما قبلها (مصر → مصري).", "تُحذف تاء التأنيث والياء المشددة والألف والواو (مكة → مكي).", "الاسم المقصور: الألف الثالثة تُقلب واوًا (فتى → فتوي) والرابعة تُحذف (حبارى → حباري).", "الاسم الثلاثي المكسور العين تُفتح عينه (نمِر → نمَري)."],
+  ex: ["مصرُ ← مصريٌّ", "مكةُ ← مكيٌّ", "عربٌ ← عربيٌّ", "الشافعيّ.", "نمر ← نمريّ"],
+  s: [["قرآن", "﴿إِنَّا أَنزَلْنَاهُ قُرْآنًا عَرَبِيًّا لَّعَلَّكُمْ تَعْقِلُونَ﴾", "يوسف: 2", "«عربيًّا» منسوب إلى «عرب» بياء النسب المشددة، وهو نعت منصوب لـ«قرآنًا»."],
+      ["قرآن", "﴿مَا كَانَ إِبْرَاهِيمُ يَهُودِيًّا وَلَا نَصْرَانِيًّا﴾", "آل عمران: 67", "«يهوديًّا» و«نصرانيًّا» منسوبان إلى يهود ونصارى، وهما خبرا كان منصوبان."],
+      ["نثر", "«الْإِمَامُ الشَّافِعِيُّ وَالْبُخَارِيُّ وَالنَّسَائِيُّ»", "أسماء نسب مشهورة في كتب التراجم", "ياء النسب في الشافعي (إلى شافع)، والبخاري (إلى بخارى)، والنسائي (إلى نسا)."]] },
+
+{ id: "المقصور والمنقوص والممدود", c: "صرف", t: "المقصور والمنقوص والممدود", al: "مقصور منقوص ممدود الاسم المقصور الاسم المنقوص الممدود", d: "تقسيم الأسماء المعربة بحسب آخرها: ألف لازمة، أو ياء لازمة قبلها كسرة، أو همزة بعد ألف زائدة.",
+  p: ["المقصور: اسم معرب آخره ألف لازمة (فتى، عصا، مستشفى). تُقدر عليه الحركات الثلاث للتعذر.", "المنقوص: اسم معرب آخره ياء لازمة قبلها كسرة (القاضي، الداعي). تُقدَّر عليه الضمة والكسرة للثقل وتظهر الفتحة.", "الممدود: اسم معرب آخره همزة قبلها ألف زائدة (سماء، صحراء). تظهر عليه الحركات.", "يُحذف التنوين من الياء في المنقوص النكرة رفعًا وجرًّا (قاضٍ) ويظهر نصبًا (قاضيًا)."],
+  ex: ["جاءَ الفتى.", "رأيتُ الفتى.", "مررتُ بالفتى.", "جاءَ القاضي.", "رأيتُ القاضيَ.", "مررتُ بالقاضي."],
+  s: [["قرآن", "﴿وَاسْتَوَتْ عَلَى الْجُودِيِّ﴾", "هود: 44", "«الجودي» اسم منسوب منقوص مجرور بكسرة مقدرة على الياء."],
+      ["قرآن", "﴿فَأَلْقَىٰ عَصَاهُ فَإِذَا هِيَ ثُعْبَانٌ مُّبِينٌ﴾", "الأعراف: 107", "«عصاه» مفعول به منصوب بفتحة مقدرة على الألف للتعذر وهو مضاف."],
+      ["قرآن", "﴿سَمِعْنَا مُنَادِيًا يُنَادِي لِلْإِيمَانِ﴾", "آل عمران: 193", "«منادي» اسم منقوص منصوب بفتحة ظاهرة على الياء، وجملة «ينادي» نعت."],
+      ["قرآن", "﴿وَمَا جَعَلَهُ اللَّهُ إِلَّا بُشْرَىٰ لَكُمْ﴾", "آل عمران: 126", "«بشرى» اسم مقصور منصوب بفتحة مقدرة على الألف للتعذر."]] },
+
+{ id: "الهمزة", c: "صرف", t: "كتابة الهمزة", al: "الهمزة همزة الوصل همزة القطع الهمزة المتوسطة المتطرفة", d: "قواعد كتابة الهمزة على الألف أو الواو أو الياء أو منفردة بحسب حركتها وحركة ما قبلها.",
+  p: ["همزة القطع: تُنطق وتُكتب في كل موضع (أخذ، أكرم، إنّ). وهمزة الوصل: تُنطق في الابتداء فقط (اكتب، استخرج، ابن، اسم، ال).", "الهمزة في أول الكلمة: على ألف (فوقها إن كانت مفتوحة أو مضمومة وتحتها إن كانت مكسورة).", "في الوسط: تُكتب على حرف يناسب أقوى الحركتين (حركة الهمزة وحركة ما قبلها): الكسرة ثم الضمة ثم الفتحة؛ فالكسرة ياء، والضمة واو، والفتحة ألف.", "في الآخر: تُكتب على حرف يناسب حركة ما قبلها، فإن سُبقت بساكن كتبت منفردة (جزء، سماء، شيء).", "أدوات الاستفهام والنداء والمتكلم (أنا، أنتَ) همزتها قطع."],
+  ex: ["سأل، سُئِل، يسأل، مسؤول، رئيس، قراءة، جزء، شيء، سماء، قارئ، مبدؤه."],
+  s: [["قرآن", "﴿اقْرَأْ وَرَبُّكَ الْأَكْرَمُ﴾", "العلق: 3", "«اقرأ» بهمزة وصل في الأول وهمزة قطع على الألف في الآخر، و«الأكرم» همزة قطع على الألف."],
+      ["قرآن", "﴿وَاسْأَلُوا اللَّهَ مِن فَضْلِهِ﴾", "النساء: 32", "«اسألوا» همزة وصل في أوله، وهمزة قطع متوسطة مفتوحة بعد ساكن فتُكتب على الألف."],
+      ["قرآن", "﴿وَمَا يَعْلَمُ تَأْوِيلَهُ إِلَّا اللَّهُ﴾", "آل عمران: 7", "«تأويله»: همزة متوسطة ساكنة بعد مفتوح تُكتب على الألف."],
+      ["قرآن", "﴿فَمَا لَكُمْ فِي الْمُنَافِقِينَ فِئَتَيْنِ﴾", "النساء: 88", "«فئتين»: همزة مكسورة بعد مفتوح، فتُكتب على الياء لأن الكسرة أقوى."]] }
+];
+
+
+(function () {
+  "use strict";
+  var $ = function (s) { return document.querySelector(s); };
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  var out = $("#out");
+  var KINDS = [{ k: "قرآن", l: "من القرآن الكريم", c: "q" }, { k: "سنة", l: "من السنة النبوية", c: "h" }, { k: "شعر", l: "من كلام العرب شعرًا", c: "p" }, { k: "نثر", l: "من كلام العرب نثرًا", c: "n" }];
+  var norm = AR.norm;
+  RULES.forEach(function (r) {
+    r.s = (r.s || []).filter(function (x) { return Array.isArray(x) && x.length === 4 && x.every(function (y) { return typeof y === "string" && y && y !== "—"; }); });
+  });
+  var BYID = {}; RULES.forEach(function (r) { BYID[r.id] = r; });
+  var ALIAS = { "إنّما": "إنّ وأخواتها", "ما النافية": "المبتدأ والخبر", "الضمائر": "الضمائر", "الأسماء الموصولة": "الأسماء الموصولة" };
+
+  function enabledKinds() { var o = {}; Array.prototype.forEach.call(document.querySelectorAll(".ev:checked"), function (c) { o[c.dataset.k] = 1; }); return o; }
+
+  function renderRule(r, host) {
+    host.textContent = "";
+    var card = el("div", "rcard");
+    var h = el("h2", null, r.t); card.append(h);
+    var b = el("span", "badge", r.c); h.append(b);
+    card.append(el("p", null, r.d));
+    if (r.p && r.p.length) { var ul = el("ul"); r.p.forEach(function (x) { ul.append(el("li", null, x)); }); card.append(ul); }
+    if (r.x) { var p1 = el("p"); p1.append(el("b", null, "المستثنيات: "), document.createTextNode(r.x)); card.append(p1); }
+    if (r.v) { var p2 = el("p"); p2.append(el("b", null, "الخلاف: "), document.createTextNode(r.v)); card.append(p2); }
+    if (r.ex && r.ex.length) { card.append(el("b", null, "أمثلة:")); var u2 = el("ul"); r.ex.forEach(function (x) { u2.append(el("li", null, x)); }); card.append(u2); }
+    host.append(card);
+    var on = enabledKinds();
+    KINDS.forEach(function (K) {
+      var list = r.s.filter(function (x) { return x[0] === K.k; });
+      if (!list.length || !on[K.k]) return;
+      var sec = el("section", "rsec"); sec.append(el("h3", "rsec-h", K.l + " (" + list.length + ")"));
+      list.forEach(function (x) {
+        var c = el("div", "rcard sh " + K.c);
+        c.append(el("div", "sh-text", x[1]), el("div", "sh-src", x[2]));
+        var w = el("div", "sh-why"); w.append(el("b", null, "وجه الاستشهاد: "), document.createTextNode(x[3])); c.append(w);
+        sec.append(c);
+      });
+      host.append(sec);
+    });
+  }
+  function ruleFor(topic) {
+    var id = ALIAS[topic] || topic;
+    return BYID[id] || null;
+  }
+
+  // حالة الاتصال وتبديل المظهر؛ لا يتدخلان في خوارزميات الإعراب والتصريف.
+  var netBox = document.getElementById("net-state");
+  function updateNetState() {
+    if (!netBox) return;
+    var online = navigator.onLine;
+    netBox.className = "net-state " + (online ? "online" : "offline");
+    netBox.lastElementChild.textContent = online ? "الاتصال بالإنترنت متاح" : "تعمل دون اتصال";
+    netBox.title = online ? "الشبكة متاحة؛ سيُستخدم التحليل الخارجي إذا ضُبط عنوان الخدمة" : "سيستمر المحرك المحلي والنتائج المحفوظة في العمل";
+  }
+  window.addEventListener("online", updateNetState);
+  window.addEventListener("offline", updateNetState);
+  updateNetState();
+  var themeBtn = document.getElementById("theme-toggle");
+  if (themeBtn) {
+    var savedTheme = "";
+    try { savedTheme = localStorage.getItem("ridwan-arabic-theme") || ""; } catch (_) {}
+    if (savedTheme === "dark" || savedTheme === "light") document.documentElement.setAttribute("data-theme", savedTheme);
+    themeBtn.addEventListener("click", function () {
+      var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      try { localStorage.setItem("ridwan-arabic-theme", next); } catch (_) {}
+    });
+  }
+
+  // ---- التبويبات ----
+  var cur = "analyze";
+  function setTab(t) {
+    cur = t;
+    Array.prototype.forEach.call(document.querySelectorAll(".tab"), function (b) { b.setAttribute("aria-selected", String(b.dataset.t === t)); });
+    ["analyze", "sarf", "rules"].forEach(function (x) { $("#p-" + x).hidden = x !== t; });
+    out.textContent = "";
+  }
+  Array.prototype.forEach.call(document.querySelectorAll(".tab"), function (b) { b.onclick = function () { setTab(b.dataset.t); }; });
+
+  // ---- إعراب ----
+  var EXA = ["إِنَّ اللَّهَ مَعَ الصَّابِرِينَ", "يَكْتُبُ الطَّالِبُ الدَّرْسَ", "ذَهَبَ الطَّالِبُ إِلَى الْمَدْرَسَةِ", "كَانَ اللَّهُ غَفُورًا رَحِيمًا", "لَمْ يَحْضُرِ الطَّالِبُ", "جَاءَ الْحَقُّ وَزَهَقَ الْبَاطِلُ", "اسْتَخْرَجَ الْعُلَمَاءُ الْمَعَادِنَ", "مَا أَجْمَلَ السَّمَاءَ"];
+  EXA.forEach(function (s) { var b = el("button", "chip", s); b.type = "button"; b.onclick = function () { $("#in-a").value = s; runA(); }; $("#ex-a").append(b); });
+
+  function table(t) {
+    var w = el("div", "tblwrap"), tb = el("table");
+    if (t.title) tb.append(el("caption", null, t.title));
+    var th = el("thead"), tr = el("tr"); t.cols.forEach(function (c) { tr.append(el("th", null, c)); }); th.append(tr); tb.append(th);
+    var body = el("tbody"); t.rows.forEach(function (r) { var q = el("tr"); r.forEach(function (c) { q.append(el("td", null, String(c))); }); body.append(q); });
+    tb.append(body); w.append(tb); return w;
+  }
+
+  // تخزين دائم للنتائج الإلكترونية والمحلية في IndexedDB، مع fallback إلى localStorage.
+  var CACHE_DB = "ridwan-arabic-results-v1", CACHE_STORE = "analyses";
+  function openCache() { return new Promise(function(resolve) { try { var req=indexedDB.open(CACHE_DB,1); req.onupgradeneeded=function(){ if(!req.result.objectStoreNames.contains(CACHE_STORE)) req.result.createObjectStore(CACHE_STORE,{keyPath:"key"}); }; req.onsuccess=function(){resolve(req.result);}; req.onerror=function(){resolve(null);}; } catch(e){resolve(null);} }); }
+  function cacheKey(text, tables) { return "a:" + (tables?"1":"0") + ":" + text.replace(/[\u064B-\u065F\u0670\u0640]/g,"").replace(/\s+/g," ").trim(); }
+  async function cacheGet(key) { var db=await openCache(); if(db) return new Promise(function(resolve){var r=db.transaction(CACHE_STORE,"readonly").objectStore(CACHE_STORE).get(key);r.onsuccess=function(){resolve(r.result||null);};r.onerror=function(){resolve(null);};}); try{return JSON.parse(localStorage.getItem("ridwan-cache-"+key)||"null");}catch(e){return null;} }
+  async function cachePut(item) { var db=await openCache(); if(db) return new Promise(function(resolve){var tx=db.transaction(CACHE_STORE,"readwrite");tx.objectStore(CACHE_STORE).put(item);tx.oncomplete=function(){resolve(true);};tx.onerror=function(){resolve(false);};}); try{localStorage.setItem("ridwan-cache-"+item.key,JSON.stringify(item));return true;}catch(e){return false;} }
+  function validRemote(r) { return !!(r && Array.isArray(r.words) && Array.isArray(r.jumal) && Array.isArray(r.notes) && typeof r.kind === "string" && r.words.every(function(w){return w && typeof w.w === "string" && typeof w.i3rab === "string";})); }
+  function setApiMessage(t) { var m=$("#api-msg"); if(m)m.textContent=t; }
+  var apiField=$("#api-endpoint"); try{apiField.value=localStorage.getItem("ridwan-arabic-api")||"";}catch(e){}
+  $("#settings-toggle").addEventListener("click",function(){var box=$("#connection-settings");box.hidden=!box.hidden;this.setAttribute("aria-expanded",String(!box.hidden));});
+  $("#save-api").addEventListener("click",function(){var v=apiField.value.trim();try{if(v)localStorage.setItem("ridwan-arabic-api",v);else localStorage.removeItem("ridwan-arabic-api");setApiMessage("تم حفظ إعدادات الربط على الجهاز.");}catch(e){setApiMessage("تعذر حفظ الإعدادات على هذا المتصفح.");}});
+  $("#clear-api").addEventListener("click",function(){apiField.value="";try{localStorage.removeItem("ridwan-arabic-api");}catch(e){}setApiMessage("تم مسح عنوان الخدمة.");});
+
+  var testApiBtn = document.getElementById("test-api");
+  if (testApiBtn) testApiBtn.addEventListener("click", async function () {
+    var endpoint = (apiField && apiField.value || "").trim();
+    if (!endpoint) { setApiMessage("أدخل عنوان API أولًا."); return; }
+    var healthUrl = endpoint.replace(/\/api\/analyze\/?$/, "/health");
+    testApiBtn.disabled = true; setApiMessage("جارٍ اختبار الخادم…");
+    try {
+      var r = await fetch(healthUrl, { method: "GET", headers: { "Accept": "application/json" }, cache: "no-store" });
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      var h = await r.json();
+      if (!h || h.ok !== true || h.parser_ready !== true) throw new Error("الخادم متاح لكن محرك التحليل غير جاهز");
+      setApiMessage("الاتصال ناجح؛ محرك " + (h.model || "التحليل") + " جاهز.");
+    } catch (e) { setApiMessage("تعذر الاتصال: " + (e.message || "تحقق من العنوان وإعدادات CORS")); }
+    finally { testApiBtn.disabled = false; }
+  });
+
+  function renderAnalysis(res, sourceLabel) {
+    out.textContent = "";
+    var sb = el("div", "sentblock"), strip = el("div", "strip"), cards = el("div", "cards");
+    sb.append(el("span", "badge", sourceLabel));
+    sb.append(strip);
+    var lg = el("div", "legend"); lg.append(el("span", null, "اسم"), el("span", "v", "فعل"), el("span", "p", "حرف")); sb.append(lg);
+    sb.append(el("p", "meta", "جملة " + res.kind));
+    out.append(sb, cards);
+    res.words.forEach(function (w) {
+      var pc = w.pos === "فعل" ? "verb" : w.pos === "حرف" ? "part" : "noun";
+      var btn = el("button", "wbtn " + pc, w.w); btn.type = "button"; strip.append(btn);
+      var card = el("article", "wcard " + pc);
+      var head = el("div", "whead"); head.append(el("span", "wnum", String(w.i)), el("span", "wword", w.w), el("span", "wsub", w.sub)); card.append(head);
+      var dl = el("dl", "facts");
+      function fact(l, v, m) { if (!v) return; dl.append(el("dt", null, l), el("dd", m ? "main" : null, v)); }
+      fact("الإعراب", w.i3rab, true); fact("الجذر", w.root); fact("الوزن", w.wazn); fact("التحليل الصرفي", w.sarf);
+      card.append(dl);
+      if (w.why) card.append(el("div", "warn", w.why));
+      (w.tables || []).forEach(function (t) { card.append(table(t)); });
+      var holder = el("div", "inline-rule"); holder.hidden = true;
+      var tps = (w.topics || []).filter(function (x) { return ruleFor(x); });
+      if (tps.length) {
+        var row = el("div", "row");
+        tps.forEach(function (tp) {
+          var rb = el("button", "btn ghost small", "قاعدة: " + tp); rb.type = "button";
+          var shown = null;
+          rb.onclick = function () {
+            if (shown === tp && !holder.hidden) { holder.hidden = true; shown = null; return; }
+            renderRule(ruleFor(tp), holder); holder.hidden = false; shown = tp;
+          };
+          row.append(rb);
+        });
+        card.append(row, holder);
+      }
+      cards.append(card);
+      btn.onclick = function () { card.scrollIntoView({ behavior: "smooth", block: "start" }); card.classList.add("flash"); setTimeout(function () { card.classList.remove("flash"); }, 1200); };
+    });
+    if (res.jumal.length) { var jb = el("div", "cards"); jb.append(el("h3", "rsec-h", "الجمل وأشباه الجمل")); res.jumal.forEach(function (j) { var d = el("div", "jumal"); d.append(el("b", null, j.text), document.createElement("br"), document.createTextNode(j.mahal)); jb.append(d); }); out.append(jb); }
+    res.notes.forEach(function (n) { out.append(el("div", "note", n)); });
+  }
+  async function runA() {
+    var text=$("#in-a").value.trim(), tables=$("#tables").checked;
+    out.textContent=""; if(!text)return;
+    var key=cacheKey(text,tables), cached=await cacheGet(key), endpoint="";
+    try{endpoint=localStorage.getItem("ridwan-arabic-api")||"";}catch(e){}
+    if(navigator.onLine && endpoint) {
+      out.append(el("div","note","جارٍ طلب تحليل إلكتروني حديث…"));
+      try {
+        var response=await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify({text:text,tables:tables}),cache:"no-store"});
+        if(!response.ok) throw new Error("HTTP "+response.status);
+        var remote=await response.json(); if(!validRemote(remote)) throw new Error("صيغة استجابة الخدمة غير متوافقة");
+        var saved=await cachePut({key:key,text:text,tables:tables,result:remote,source:"online",savedAt:Date.now()});
+        renderAnalysis(remote,"تحليل إلكتروني حديث"+(saved?" • حُفظ على الجهاز":" • تعذر حفظ النسخة المحلية")); return;
+      } catch(e) {
+        if(cached && cached.result) { renderAnalysis(cached.result,"نتيجة إلكترونية محفوظة • تعذر التحديث الآن"); return; }
+        // فشل الاتصال بالخدمة لا يمنع التحليل المحلي.
+      }
+    } else if(cached && cached.result) {
+      renderAnalysis(cached.result,cached.source==="online"?"نتيجة إلكترونية محفوظة دون إنترنت":"نتيجة محلية محفوظة"); return;
+    }
+    var local;
+    try{local=ANA.analyze(text,{tables:tables});}catch(e){out.textContent="";out.append(el("div","panel err","تعذر تحليل هذه الجملة: "+e.message));return;}
+    await cachePut({key:key,text:text,tables:tables,result:local,source:"local",savedAt:Date.now()});
+    renderAnalysis(local,"تحليل المحرك المحلي • قد يحتاج إلى مراجعة في التراكيب المعقدة");
+  }
+  $("#go-a").onclick = runA;
+  $("#in-a").addEventListener("keydown", function (e) { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); runA(); } });
+
+  // ---- تصريف ----
+  ["كَتَبَ", "قَالَ", "بَاعَ", "دَعَا", "رَمَى", "وَعَدَ", "مَدَّ", "أَكَلَ", "عَلَّمَ", "اسْتَخْرَجَ", "انْكَسَرَ", "تَقَابَلَ"].forEach(function (s) {
+    var b = el("button", "chip", s); b.type = "button"; b.onclick = function () { $("#in-s").value = s; $("#s-form").value = ""; $("#s-pv").value = ""; $("#s-prv").value = ""; $("#s-root").value = ""; runS(); }; $("#ex-s").append(b);
+  });
+  function runS() {
+    var w = $("#in-s").value.trim();
+    out.textContent = "";
+    if (!w) return;
+    var key = norm(w), hit = (ANA.VF[key] || []).filter(function (h) { return h.t === "past" && h.p === 0; })[0];
+    var v = null, note = "";
+    var formSel = $("#s-form").value, pvSel = $("#s-pv").value, prvSel = $("#s-prv").value, rootSel = $("#s-root").value.replace(/[^ء-ي]/g, "");
+    if (hit && !formSel && !rootSel) { v = hit.v; note = "الفعل في المعجم المضمّن، وأبوابه محققة."; }
+    else {
+      var g = AR.guessVerb(w);
+      var root = rootSel ? rootSel.split("") : g && g.root;
+      if (!root || root.length !== 3) { out.append(el("div", "panel err", "تعذر استنباط الجذر. اكتب الجذر ثلاثة أحرف في خانة الجذر، أو اختر الصيغة.")); return; }
+      root = root.map(function (c) { return /[أإآ]/.test(c) ? "ء" : c; });
+      v = { root: root, form: formSel || (g && g.form) || "I", pv: pvSel || "a", prv: prvSel || "u", masdar: "" };
+      v.conj = AR.conjugate(v);
+      note = "الفعل خارج المعجم: الجذر والصيغة مستنبطان من الشكل، وحركة عين الماضي والمضارع " + (pvSel && prvSel ? "كما اخترتَ" : "افتراضية (فَعَلَ يَفْعُلُ) فغيّرها من الخيارات عند الحاجة") + ".";
+    }
+    var c = v.conj || AR.conjugate(v);
+    var card = el("div", "rcard");
+    var h = el("h2", null, (v.w || w) + " "); h.append(el("span", "badge", "الجذر: " + v.root.join(" ")), el("span", "badge", "الوزن: " + c.formName), el("span", "badge", c.typeAr || ""));
+    card.append(h);
+    if (c.meaning && v.form !== "I") card.append(el("p", "meta", "معنى الصيغة: " + c.meaning));
+    card.append(el("p", "meta", note));
+    out.append(card);
+    if (c.unsupported) out.append(el("div", "note", c.unsupported));
+    if (c.past) {
+      var rows = []; for (var q = 0; q < 14; q++) rows.push([AR.LABELS[q], c.past[q], c.pres[q]]);
+      out.append(table({ title: "الماضي والمضارع", cols: ["الضمير", "الماضي", "المضارع"], rows: rows }));
+      var r2 = []; AR.IMP_IDX.forEach(function (ix, k) { r2.push([AR.LABELS[ix], c.imp[k]]); });
+      out.append(table({ title: "الأمر", cols: ["الضمير", "الأمر"], rows: r2 }));
+    }
+    if (c.extras) out.append(table({ title: "المصدر والمشتقات والمبني للمجهول", cols: ["الصيغة", "الكلمة"], rows: c.extras }));
+    var rr = ruleFor("الفعل المجرد والمزيد");
+    if (rr) { var hb = el("button", "btn ghost small", "قاعدة: الفعل المجرد والمزيد"); hb.type = "button"; var host = el("div", "inline-rule"); host.hidden = true; hb.onclick = function () { if (host.hidden) { renderRule(rr, host); host.hidden = false; } else host.hidden = true; }; out.append(hb, host); }
+  }
+  $("#go-s").onclick = runS;
+  $("#in-s").addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); runS(); } });
+
+  // ---- القواعد ----
+  function fillTopics(id, cat) {
+    RULES.filter(function (r) { return r.c === cat; }).forEach(function (r) {
+      var b = el("button", "chip", r.t); b.type = "button"; b.dataset.id = r.id;
+      b.onclick = function () { openRule(r.id, b); }; $(id).append(b);
+    });
+  }
+  fillTopics("#t-nahw", "نحو"); fillTopics("#t-sarf", "صرف");
+  var openId = null;
+  function openRule(id, btn) {
+    openId = id;
+    Array.prototype.forEach.call(document.querySelectorAll("#p-rules .chip"), function (c) { c.setAttribute("aria-pressed", String(c.dataset.id === id)); });
+    out.textContent = ""; var host = el("div", "cards"); out.append(host); renderRule(BYID[id], host);
+  }
+  Array.prototype.forEach.call(document.querySelectorAll(".ev"), function (c) { c.onchange = function () { if (cur === "rules" && openId && out.firstChild && out.firstChild.className === "cards") openRule(openId); }; });
+
+  var STOP = { "في": 1, "من": 1, "على": 1, "ما": 1, "هل": 1, "هو": 1, "هي": 1, "كيف": 1, "متى": 1, "لماذا": 1, "الى": 1, "عن": 1, "ان": 1, "هذا": 1, "التي": 1, "الذي": 1, "ماذا": 1, "اين": 1, "او": 1, "ثم": 1, "قاعده": 1, "شرح": 1, "اعراب": 1 };
+  function search(q) {
+    var toks = norm(q).split(/[\s،؟?!.,:؛]+/).filter(function (x) { return x && !STOP[x]; });
+    toks = toks.map(function (t) { return t.replace(/^(ال|وال|بال|لل)/, ""); }).filter(function (t) { return t.length > 1; });
+    if (!toks.length) return [];
+    var res = RULES.map(function (r) {
+      var title = norm(r.t), al = norm(r.al || ""), body = norm(r.d + " " + r.p.join(" ") + " " + (r.x || "") + " " + (r.v || "") + " " + r.ex.join(" "));
+      var sc = 0;
+      toks.forEach(function (t) {
+        if (title.indexOf(t) >= 0) sc += 6;
+        if (al.indexOf(t) >= 0) sc += 4;
+        if (body.indexOf(t) >= 0) sc += 1;
+      });
+      return { r: r, sc: sc };
+    }).filter(function (x) { return x.sc > 0; }).sort(function (a, b) { return b.sc - a.sc; });
+    return res.slice(0, 6);
+  }
+  var qi = $("#q"), tm = null;
+  qi.addEventListener("input", function () {
+    clearTimeout(tm);
+    tm = setTimeout(function () {
+      var q = qi.value.trim(); out.textContent = "";
+      if (!q) return;
+      var hits = search(q);
+      if (!hits.length) { out.append(el("div", "note", "لا توجد قاعدة مطابقة في المكتبة المضمّنة. جرّب كلمة مفتاحية أخرى (مثل: الحال، الشرط، الإبدال).")); return; }
+      hits.forEach(function (h, i) {
+        var b = el("button", "hit"); b.type = "button";
+        b.append(el("b", null, h.r.t), el("span", null, h.r.d));
+        b.onclick = function () { openRule(h.r.id); };
+        out.append(b);
+      });
+      if (hits.length === 1 || hits[0].sc >= 10 && (!hits[1] || hits[0].sc > hits[1].sc * 1.6)) {
+        var host = el("div", "cards"); renderRule(hits[0].r, host); out.append(host);
+      }
+    }, 200);
+  });
+  setTab("analyze");
+  $("#in-a").value = "إِنَّ اللَّهَ مَعَ الصَّابِرِينَ";
+  runA();
+})();
+
+</script>
+</body>
+</html>
